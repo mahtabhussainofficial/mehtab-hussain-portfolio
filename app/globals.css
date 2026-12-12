@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #ffffff;
+  --surface-hover: #f4f4f5;
+  --border-card: #e4e4e7;
+}
+
+.dark {
+  --surface: #0f1015;
+  --surface-hover: #15171f;
+  --border-card: #1c1e26;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-[#FAFAFA] text-[#0A0A0A] dark:bg-[#050507] dark:text-white transition-colors duration-300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #9CE231;
+    color: #0A0A0A;
+  }
+}
+
+@layer utilities {
+  .text-stroke-clean {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(10, 10, 10, 0.85);
+    paint-order: stroke fill;
+    text-rendering: geometricPrecision;
+  }
+
+  .dark .text-stroke-clean {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #ffffff;
+  }
+
+  @media (min-width: 640px) {
+    .text-stroke-clean {
+      -webkit-text-stroke: 2px rgba(10, 10, 10, 0.85);
+    }
+
+    .dark .text-stroke-clean {
+      -webkit-text-stroke: 2px #ffffff;
+    }
+  }
+
+  .dev-card {
+    border: 1px solid var(--border-card);
+    background-color: var(--surface);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .dev-card:hover {
+    background-color: var(--surface-hover);
+    border-color: rgba(156, 226, 49, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .section-divider {
+    @apply border-t border-neutral-200 dark:border-white/[0.06];
+  }
+
+  .btn-sweep-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: none;
+    outline: none;
+    background-color: #9CE231;
+    color: #0A0A0A;
+    font-weight: 700;
+    transition: background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-sweep-primary::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background-color: #e4e4e7;
+    transform: translateY(104%);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+
+  .dark .btn-sweep-primary::before {
+    background-color: #1e2028;
+  }
+
+  .btn-sweep-primary:hover::before {
+    transform: translateY(0%);
+  }
+
+  .btn-sweep-primary:hover {
+    background-color: #e4e4e7;
+    color: #0A0A0A;
+  }
+
+  .dark .btn-sweep-primary:hover {
+    background-color: #1e2028;
+    color: #ffffff;
+  }
+
+  .btn-sweep-primary > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-sweep-outline {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: none;
+    outline: none;
+    background-color: #e4e4e7;
+    color: #0A0A0A;
+    font-weight: 600;
+    transition: background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark .btn-sweep-outline {
+    background-color: #1e2028;
+    color: #ffffff;
+  }
+
+  .btn-sweep-outline::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background-color: #9CE231;
+    transform: translateY(104%);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+
+  .btn-sweep-outline:hover::before {
+    transform: translateY(0%);
+  }
+
+  .btn-sweep-outline:hover,
+  .dark .btn-sweep-outline:hover {
+    background-color: #9CE231;
+    color: #0A0A0A;
+  }
+
+  .btn-sweep-outline > * {
+    position: relative;
+    z-index: 1;
+  }
+}

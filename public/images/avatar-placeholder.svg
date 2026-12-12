@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" rx="48" fill="#121212" />
+  <rect x="4" y="4" width="232" height="232" rx="44" stroke="#9CE231" stroke-opacity="0.45" stroke-width="2" />
+  <circle cx="120" cy="94" r="36" fill="#9CE231" fill-opacity="0.18" stroke="#9CE231" stroke-width="2.5" />
+  <path
+    d="M58 194C58 160.863 84.8629 134 118 134H122C155.137 134 182 160.863 182 194"
+    stroke="#9CE231"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <text
+    x="120"
+    y="102"
+    text-anchor="middle"
+    fill="#9CE231"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="22"
+    font-weight="700"
+  >
+    MH
+  </text>
+</svg>
