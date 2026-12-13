@@ -126,10 +126,26 @@ export default function ProjectsSection() {
                     </div>
                   </div>
 
-                  {/* LAPTOP / DESKTOP (lg+): Default State + Silky Hover Reveal */}
+                  {/* LAPTOP / DESKTOP (lg+): Default State + Silky Image-Backed Hover Reveal */}
                   <div className="hidden lg:block">
+                    {/* HOVER BACKGROUND IMAGE (stays visible softly under hover text) */}
+                    <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100">
+                      <Image
+                        src={project.image}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="50vw"
+                        className="scale-110 object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-white/[0.96] via-white/[0.88] to-white/[0.58] dark:from-[#0f1015]/[0.96] dark:via-[#0f1015]/[0.88] dark:to-[#0f1015]/[0.55]"
+                      />
+                    </div>
+
                     {/* DEFAULT STATE */}
-                    <div className="absolute inset-0 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-none group-hover:-translate-y-4 group-hover:scale-[0.98] group-hover:opacity-0">
+                    <div className="absolute inset-0 flex flex-col justify-between transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-none group-hover:-translate-y-3 group-hover:opacity-0">
                       {/* Edge-to-Edge Top Image with Curved Bottom */}
                       <div className="relative h-[260px] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12]">
                         <Image
@@ -137,7 +153,7 @@ export default function ProjectsSection() {
                           alt={project.title}
                           fill
                           sizes="50vw"
-                          className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                          className="object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                         />
 
                         <div
@@ -176,13 +192,13 @@ export default function ProjectsSection() {
                     </div>
 
                     {/* HOVER STATE */}
-                    <div className="pointer-events-none absolute inset-0 flex translate-y-5 flex-col justify-between p-7 opacity-0 transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="pointer-events-none absolute inset-0 z-10 flex translate-y-4 flex-col justify-between p-7 opacity-0 transition-all duration-700 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
                       <div>
-                        <div className="flex items-center justify-between gap-3 border-b border-neutral-200 pb-4 dark:border-white/[0.08]">
+                        <div className="flex items-center justify-between gap-3 border-b border-neutral-200/80 pb-4 dark:border-white/[0.1]">
                           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#456E09] dark:text-[#9CE231]">
                             {subCat}
                           </span>
-                          <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300">
+                          <span className="rounded-full border border-neutral-200 bg-white/70 px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 backdrop-blur-sm dark:border-white/15 dark:bg-black/40 dark:text-zinc-200">
                             {project.filterGroup}
                           </span>
                         </div>
@@ -191,11 +207,11 @@ export default function ProjectsSection() {
                           {project.title}
                         </h3>
 
-                        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300">
+                        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-neutral-700 dark:text-zinc-200">
                           {project.shortDesc}
                         </p>
 
-                        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-neutral-600 dark:text-zinc-400">
+                        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-neutral-600 dark:text-zinc-300">
                           {project.problemSolved}
                         </p>
                       </div>
@@ -205,7 +221,7 @@ export default function ProjectsSection() {
                           {project.techStack.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 font-mono text-[11px] font-medium text-neutral-800 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-200"
+                              className="rounded-full border border-neutral-200 bg-white/75 px-3 py-1 font-mono text-[11px] font-medium text-neutral-800 backdrop-blur-sm dark:border-white/[0.14] dark:bg-black/45 dark:text-zinc-200"
                             >
                               {tech}
                             </span>

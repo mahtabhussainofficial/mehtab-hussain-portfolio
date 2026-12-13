@@ -1,201 +1,256 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { workflowSteps } from '@/data/portfolioData';
 
 const EASE = [0.22, 1, 0.36, 1];
 
+const STEP_IMAGES = [
+  '/images/services/business-analytics.jpg',
+  '/images/services/web-design.jpg',
+  '/images/services/application-development.jpg',
+  '/images/services/custom-software-development.jpg',
+];
+
 export default function ProcessSection() {
-  const containerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    let rafId = null;
-
-    const handleScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = null;
-        const el = containerRef.current;
-        if (!el) return;
-
-        const rect = el.getBoundingClientRect();
-        const stickyTop = window.innerWidth < 640 ? 56 : 80; // matches top-14 on mobile, top-20 on sm+
-        const scrollableDistance = rect.height - (window.innerHeight - stickyTop);
-
-        if (scrollableDistance <= 0) return;
-
-        const scrolled = stickyTop - rect.top;
-        const rawProgress = Math.max(0, Math.min(1, scrolled / scrollableDistance));
-
-        setProgress(rawProgress);
-
-        const total = workflowSteps.length;
-        const nextIndex = Math.min(total - 1, Math.floor(rawProgress * total));
-        setActiveIndex(nextIndex);
-      });
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const currentStep = workflowSteps[activeIndex];
 
   return (
     <section
       id="process"
-      ref={containerRef}
-      className="section-divider relative h-[200vh] scroll-mt-16 py-0 sm:scroll-mt-24 lg:h-[210vh]"
+      className="section-divider scroll-mt-24 py-16 sm:py-20 lg:py-24"
     >
-      <div className="sticky top-14 mx-auto max-w-6xl px-4 py-3 sm:top-20 sm:px-6 sm:py-8 lg:flex lg:min-h-[calc(100vh-5rem)] lg:flex-col lg:justify-center lg:px-8 lg:py-6">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231] sm:text-xs">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
               Workflow
             </p>
           </div>
-          <h2 className="mt-1 font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:mt-3 sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
             How I build systems.
           </h2>
-          <p className="mt-1 hidden text-xs leading-relaxed text-neutral-600 dark:text-zinc-400 sm:mt-3 sm:block sm:text-base">
-            Scroll down to step through the delivery cycle from scoping to
-            production launch.
+          <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base">
+            From initial scoping to production launch — every stage is structured
+            for clarity and long-term reliability.
           </p>
         </div>
 
-        {/* Interactive Connected Progress Track */}
-        <div className="mt-3.5 sm:mt-8 lg:mt-9">
-          {/* Horizontal Track Line (Driven Smoothly by Scroll on all screens) */}
-          <div className="relative">
-            <div className="h-[2px] w-full bg-neutral-200 dark:bg-white/[0.08]" />
-            <div
-              style={{ width: `${progress * 100}%` }}
-              className="absolute left-0 top-0 h-[2px] bg-[#9CE231] transition-[width] duration-75 ease-out"
-            />
-          </div>
+        {/* Desktop: Silky Horizontal Expanding Blade Showcase (lg+) */}
+        <div className="mt-10 hidden h-[430px] gap-3 lg:flex">
+          {workflowSteps.map((item, index) => {
+            const isActive = activeIndex === index;
+            const imgSrc = STEP_IMAGES[index] || STEP_IMAGES[0];
 
-          {/* 4 Phase Nodes (Clean numbered step pills on mobile/tablet, full nodes on lg+) */}
-          <div className="-mt-[9px] grid grid-cols-4 gap-2 sm:gap-4 lg:gap-6">
-            {workflowSteps.map((item, index) => {
-              const isActive = activeIndex === index;
-              const isPassed = index <= activeIndex;
-
-              return (
-                <button
-                  key={item.title}
-                  type="button"
-                  aria-label={`${item.phase}: ${item.title}`}
-                  aria-current={isActive ? 'step' : undefined}
-                  onClick={() => {
+            return (
+              <div
+                key={item.step}
+                role="button"
+                tabIndex={0}
+                aria-expanded={isActive}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
                     setActiveIndex(index);
-                    setProgress(index / (workflowSteps.length - 1));
-                  }}
-                  className="group text-left"
-                >
-                  {/* Node Dot on Track */}
-                  <div className="flex items-center">
-                    <span
-                      className={`h-4 w-4 rounded-full border-2 transition-all duration-300 ${
-                        isActive
-                          ? 'scale-110 border-[#9CE231] bg-[#9CE231]'
-                          : isPassed
-                          ? 'border-[#9CE231] bg-[#FAFAFA] dark:bg-[#050507]'
-                          : 'border-neutral-300 bg-[#FAFAFA] group-hover:border-neutral-400 dark:border-zinc-700 dark:bg-[#050507]'
-                      }`}
-                    />
-                  </div>
+                  }
+                }}
+                style={{ flexGrow: isActive ? 3.6 : 0.85 }}
+                className="group relative flex basis-0 cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-neutral-200 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] dark:border-white/[0.08]"
+              >
+                {/* Real Background Image with Smooth Scale */}
+                <Image
+                  src={imgSrc}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className={`object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isActive ? 'scale-100' : 'scale-110 grayscale-[35%]'
+                  }`}
+                />
 
-                  {/* Mobile / Tablet Compact Step Pill (No truncated text) */}
-                  <div className="mt-1.5 lg:hidden">
-                    <span
-                      className={`inline-flex items-center rounded-full px-2 py-0.5 font-mono text-[10px] font-bold transition-colors sm:px-2.5 sm:text-[11px] ${
-                        isActive
-                          ? 'bg-[#9CE231] text-[#0A0A0A]'
-                          : isPassed
-                          ? 'bg-[#9CE231]/15 text-[#456E09] dark:text-[#9CE231]'
-                          : 'bg-neutral-100 text-neutral-500 dark:bg-white/[0.05] dark:text-zinc-400'
-                      }`}
-                    >
-                      Phase 0{index + 1}
-                    </span>
-                  </div>
+                {/* Smooth Theme-Aware Gradient Overlay */}
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isActive
+                      ? 'bg-gradient-to-r from-white via-white/[0.94] to-white/45 dark:from-[#0f1015] dark:via-[#0f1015]/[0.93] dark:to-[#0f1015]/40'
+                      : 'bg-white/90 group-hover:bg-white/80 dark:bg-[#0b0c10]/85 dark:group-hover:bg-[#0b0c10]/75'
+                  }`}
+                />
 
-                  {/* Desktop Full Node Label */}
-                  <div className="mt-4 hidden lg:block">
-                    <p
-                      className={`text-xs font-semibold transition-colors ${
-                        isActive
-                          ? 'text-[#456E09] dark:text-[#9CE231]'
-                          : 'text-neutral-600 dark:text-zinc-400'
-                      }`}
-                    >
+                {/* Top Step Number */}
+                <div className="relative z-10 flex items-center justify-between p-7 pb-0">
+                  <span
+                    className={`font-mono text-sm font-bold transition-colors duration-500 ${
+                      isActive
+                        ? 'text-[#456E09] dark:text-[#9CE231]'
+                        : 'text-neutral-500 dark:text-zinc-400'
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+
+                  <span
+                    className={`h-2 w-2 rounded-full transition-all duration-500 ${
+                      isActive
+                        ? 'scale-100 bg-[#9CE231]'
+                        : 'scale-0 bg-transparent'
+                    }`}
+                  />
+                </div>
+
+                {/* Content Layer: Crossfades smoothly without unmounting */}
+                <div className="relative z-10 flex flex-1 flex-col justify-end p-7">
+                  {/* Expanded Content */}
+                  <div
+                    className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? 'pointer-events-auto translate-y-0 opacity-100 delay-150'
+                        : 'pointer-events-none absolute inset-x-7 bottom-7 translate-y-3 opacity-0 delay-0'
+                    }`}
+                  >
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                       {item.phase}
                     </p>
-                    <h3
-                      className={`mt-1 font-display text-lg font-bold tracking-tight transition-colors ${
-                        isActive
-                          ? 'text-[#0A0A0A] dark:text-white'
-                          : 'text-neutral-500 group-hover:text-[#0A0A0A] dark:text-zinc-400 dark:group-hover:text-white'
-                      }`}
-                    >
+
+                    <h3 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
                       {item.title}
                     </h3>
+
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-neutral-700 dark:text-zinc-300">
+                      {item.description}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5 border-t border-neutral-200/80 pt-5 dark:border-white/[0.1]">
+                      {item.checkpoints.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-center gap-2.5 text-sm font-medium text-neutral-800 dark:text-zinc-200"
+                        >
+                          <Check className="h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                </button>
-              );
-            })}
-          </div>
+
+                  {/* Collapsed Title */}
+                  <div
+                    className={`transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive
+                        ? 'pointer-events-none translate-y-2 opacity-0'
+                        : 'translate-y-0 opacity-100 delay-100'
+                    }`}
+                  >
+                    <h3 className="font-display text-lg font-bold leading-snug text-[#0A0A0A] dark:text-white">
+                      {item.title}
+                    </h3>
+                    <ArrowUpRight className="mt-3 h-4 w-4 text-neutral-500 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 dark:text-zinc-400" />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Active Phase Stage */}
-        <div className="mt-3 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#0f1015] sm:mt-6 sm:rounded-3xl sm:p-8 lg:mt-7">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentStep.title}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: EASE }}
-              className="grid items-center gap-3.5 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
-            >
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231] sm:text-xs">
-                  {currentStep.phase}
-                </p>
-                <h3 className="mt-1 font-display text-lg font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:mt-2.5 sm:text-3xl">
-                  {currentStep.title}
-                </h3>
-                <p className="mt-1.5 max-w-xl text-xs leading-snug text-neutral-600 dark:text-zinc-400 sm:mt-3 sm:text-base sm:leading-7">
-                  {currentStep.description}
-                </p>
-              </div>
+        {/* Mobile & Tablet: Smooth Vertical Accordion Blades with Image (< lg) */}
+        <div className="mt-8 space-y-3 lg:hidden">
+          {workflowSteps.map((item, index) => {
+            const isActive = activeIndex === index;
+            const imgSrc = STEP_IMAGES[index] || STEP_IMAGES[0];
 
-              <ul className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
-                {currentStep.checkpoints.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-center gap-2 py-2 text-[11px] font-medium text-neutral-700 dark:text-zinc-200 sm:gap-3 sm:py-3.5 sm:text-sm"
+            return (
+              <div
+                key={item.step}
+                className="overflow-hidden rounded-2xl border border-neutral-200 bg-white dark:border-white/[0.08] dark:bg-[#0f1015]"
+              >
+                <button
+                  type="button"
+                  aria-expanded={isActive}
+                  onClick={() => setActiveIndex(index)}
+                  className="flex w-full items-center justify-between gap-4 p-4 text-left sm:p-5"
+                >
+                  <div className="flex min-w-0 items-center gap-4">
+                    <span
+                      className={`font-mono text-sm font-bold transition-colors ${
+                        isActive
+                          ? 'text-[#456E09] dark:text-[#9CE231]'
+                          : 'text-neutral-400 dark:text-zinc-500'
+                      }`}
+                    >
+                      {item.step}
+                    </span>
+
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400">
+                        {item.phase}
+                      </p>
+                      <h3 className="truncate font-display text-lg font-bold text-[#0A0A0A] dark:text-white">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <span
+                    className={`font-mono text-base font-bold transition-transform duration-300 ${
+                      isActive
+                        ? 'rotate-45 text-[#456E09] dark:text-[#9CE231]'
+                        : 'text-neutral-400 dark:text-zinc-500'
+                    }`}
                   >
-                    <Check className="h-3.5 w-3.5 shrink-0 text-[#456E09] dark:text-[#9CE231] sm:h-4 sm:w-4" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          </AnimatePresence>
+                    +
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isActive && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.36, ease: EASE }}
+                      className="overflow-hidden"
+                    >
+                      <div className="border-t border-neutral-200 px-4 pb-5 pt-4 dark:border-white/[0.08] sm:px-5">
+                        <div className="relative mb-4 h-36 w-full overflow-hidden rounded-xl border border-neutral-200 dark:border-white/[0.08] sm:h-44">
+                          <Image
+                            src={imgSrc}
+                            alt={item.title}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover"
+                          />
+                        </div>
+
+                        <p className="text-sm leading-relaxed text-neutral-600 dark:text-zinc-400">
+                          {item.description}
+                        </p>
+
+                        <ul className="mt-4 space-y-2.5">
+                          {item.checkpoints.map((point) => (
+                            <li
+                              key={point}
+                              className="flex items-start gap-2.5 text-xs font-medium text-neutral-700 dark:text-zinc-200 sm:text-sm"
+                            >
+                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

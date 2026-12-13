@@ -161,7 +161,7 @@ export default function Navbar() {
           <ThemeToggle />
 
           <Link
-            href="/#contact"
+            href="/contact"
             className="btn-sweep-primary group hidden px-6 py-2.5 text-sm md:inline-flex"
           >
             <span>Contact</span>
@@ -216,7 +216,7 @@ export default function Navbar() {
               })}
 
               <Link
-                href="/#contact"
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="btn-sweep-primary mt-2 w-full px-6 py-3 text-sm"
               >
