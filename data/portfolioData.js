@@ -4,9 +4,9 @@ export const profileData = {
   location: 'Lahore, Pakistan (UTC+5)',
   availability: 'Available for Freelance & Contract Projects',
   github: 'https://github.com/mahtabhussainofficial',
-  linkedin: 'https://www.linkedin.com/in/mehtab--hussain/',
-  email: 'mehtab.dev@example.com',
-  whatsapp: '+92 300 0000000',
+  linkedin: 'https://www.linkedin.com/in/mahtabhussainofficial/',
+  email: 'mahtabhussainofficial@gmail.com',
+  whatsapp: '+92 325 5513300',
   avatar: '/images/mehtab-portrait.jpg',
   tagline:
     'Building scalable web applications, reliable backend APIs, and data-driven software tailored for growing businesses.',
@@ -327,6 +327,34 @@ export const techStackGroups = [
   },
 ];
 
+export const techDetailsMap = {
+  Python: 'Core backend and scripting language for APIs, data pipelines, and automation utilities.',
+  FastAPI: 'High-performance async REST APIs with automatic OpenAPI docs and strict type validation.',
+  Flask: 'Lightweight server-rendered web apps, role-based dashboards, and modular blueprints.',
+  Pydantic: 'Runtime request/response schema validation and clean data serialization.',
+  'REST APIs': 'Predictable, well-documented HTTP endpoints with JWT auth and proper status handling.',
+  JavaScript: 'Interactive client logic, state management, and modern ES6+ web applications.',
+  HTML5: 'Semantic, accessible document structure optimized for SEO and screen readers.',
+  CSS3: 'Responsive layouts, custom animations, and crisp cross-browser styling.',
+  Jinja2: 'Dynamic server-side HTML templating for Flask web applications.',
+  'Tailwind CSS': 'Utility-first design systems with dark/light theming and consistent spacing.',
+  'React.js': 'Component-driven user interfaces, interactive dashboards, and Next.js applications.',
+  PostgreSQL: 'Primary relational database for structured schemas, joins, and production persistence.',
+  SQLite: 'Lightweight embedded SQL database for local tools and rapid prototyping.',
+  SQLAlchemy: 'Clean ORM data modeling, relationships, and query composition in Python.',
+  Alembic: 'Version-controlled database schema migrations for safe production updates.',
+  Pytest: 'Automated unit and integration test suites to verify API and business logic.',
+  Postman: 'End-to-end API collection testing, environment variables, and endpoint verification.',
+  Git: 'Clean branching workflows, code reviews, and collaborative version control.',
+  'GitHub Actions': 'Automated CI/CD pipelines for linting, testing, and deployment.',
+  Docker: 'Containerized application environments for consistent local and cloud runs.',
+  'Microsoft Azure': 'Cloud hosting, environment configuration, and production app deployment.',
+  Pandas: 'Data cleaning, transformation, aggregation, and tabular analysis in Python.',
+  NumPy: 'Fast numerical computations, array operations, and statistical preprocessing.',
+  Matplotlib: 'Clear trend charts, distribution plots, and analytical visualizations.',
+  Jupyter: 'Reproducible exploratory data analysis notebooks with documented findings.',
+};
+
 export const workflowSteps = [
   {
     step: '01',
@@ -334,6 +362,11 @@ export const workflowSteps = [
     description:
       'Clarify business goals, user workflows, technical constraints, and delivery milestones before writing code.',
     phase: 'Discovery & Scoping',
+    checkpoints: [
+      'Requirements & core user-flow mapping',
+      'Feature prioritization & technical feasibility check',
+      'Clear milestone schedule & delivery plan',
+    ],
   },
   {
     step: '02',
@@ -341,6 +374,11 @@ export const workflowSteps = [
     description:
       'Model relational database schemas, API contracts, and responsive UI architecture for clean scalability.',
     phase: 'Architecture & Design',
+    checkpoints: [
+      'PostgreSQL schema & SQLAlchemy data modeling',
+      'REST API contracts & role-based auth design',
+      'Responsive UI structure & component hierarchy',
+    ],
   },
   {
     step: '03',
@@ -348,6 +386,11 @@ export const workflowSteps = [
     description:
       'Develop modular backend and frontend features backed by automated Pytest suites and API verification.',
     phase: 'Engineering & QA',
+    checkpoints: [
+      'Iterative frontend & API implementation',
+      'Automated Pytest & Postman endpoint verification',
+      'Staging previews for continuous client feedback',
+    ],
   },
   {
     step: '04',
@@ -355,6 +398,11 @@ export const workflowSteps = [
     description:
       'Ship via Docker and CI/CD pipelines with clear documentation, clean repos, and post-launch support.',
     phase: 'Production Launch',
+    checkpoints: [
+      'Dockerized production build & cloud deployment',
+      'Environment hardening, logging & monitoring',
+      'Clean Git repository & technical handover docs',
+    ],
   },
 ];
 

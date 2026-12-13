@@ -1,21 +1,40 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Check, Copy, Mail, MessageSquare, Send } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Github,
+  Linkedin,
+  Mail,
+  MessageSquare,
+} from 'lucide-react';
 import { profileData, servicesData } from '@/data/portfolioData';
 
 const EASE = [0.22, 1, 0.36, 1];
+const TOTAL_STEPS = 4;
+
+const serviceOptions = [
+  ...servicesData.map((s) => s.title),
+  'Custom / Other',
+];
 
 export default function ContactSection() {
   const whatsappClean = profileData.whatsapp.replace(/[^0-9]/g, '');
   const [copied, setCopied] = useState(false);
+  const [step, setStep] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
   const [formData, setFormData] = useState({
+    service: servicesData[0].title,
     name: '',
     email: '',
-    service: servicesData[0].title,
     message: '',
   });
 
@@ -29,19 +48,79 @@ export default function ContactSection() {
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+  const validateCurrentStep = () => {
+    if (step === 1 && !formData.name.trim()) {
+      setError('Please enter your name to continue.');
+      return false;
+    }
+    if (step === 2) {
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
+      if (!emailOk) {
+        setError('Please enter a valid email address.');
+        return false;
+      }
+    }
+    if (step === 3 && !formData.message.trim()) {
+      setError('Please share a short brief about your project.');
+      return false;
+    }
+    setError('');
+    return true;
+  };
+
+  const handleNext = () => {
+    if (!validateCurrentStep()) return;
+    if (step < TOTAL_STEPS - 1) {
+      setDirection(1);
+      setStep((prev) => prev + 1);
+    } else {
+      setSubmitted(true);
+    }
+  };
+
+  const handleBack = () => {
+    setError('');
+    if (submitted) {
+      setSubmitted(false);
       return;
     }
-    setSubmitted(true);
+    if (step > 0) {
+      setDirection(-1);
+      setStep((prev) => prev - 1);
+    }
   };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && step !== 3) {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
+  const handleReset = () => {
+    setSubmitted(false);
+    setStep(0);
+    setDirection(-1);
+    setError('');
+    setFormData({
+      service: servicesData[0].title,
+      name: '',
+      email: '',
+      message: '',
+    });
+  };
+
+  const inquiryText = `Hi Mehtab,\n\nService: ${formData.service}\nName: ${formData.name}\nEmail: ${formData.email}\n\nProject Brief:\n${formData.message}`;
 
   const mailtoHref = `mailto:${profileData.email}?subject=${encodeURIComponent(
     `Project Inquiry: ${formData.service} — ${formData.name || 'Client'}`
-  )}&body=${encodeURIComponent(
-    `Hi Mehtab,\n\nName: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.service}\n\nProject Details:\n${formData.message}`
+  )}&body=${encodeURIComponent(inquiryText)}`;
+
+  const whatsappHref = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(
+    inquiryText
   )}`;
+
+  const progressPercent = ((step + 1) / TOTAL_STEPS) * 100;
 
   return (
     <section
@@ -50,207 +129,379 @@ export default function ContactSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="dev-card relative overflow-hidden rounded-3xl border border-neutral-200 bg-white p-8 dark:border-zinc-800/80 dark:bg-[#0c0d12] sm:p-12 lg:p-14"
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.15fr] lg:gap-14"
         >
-          {/* Top-right subtle ambient glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#9CE231]/10 blur-3xl dark:bg-[#9CE231]/5"
-          />
+          {/* Left Column: Open Editorial Pitch + Direct Channels */}
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
+              <p className="text-xs font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                Get In Touch
+              </p>
+            </div>
 
-          <div className="relative z-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-            {/* Left Column: Pitch & Direct Channels */}
-            <div className="flex flex-col justify-between">
-              <div>
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1 text-xs font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#9CE231] opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#9CE231]" />
-                  </span>
-                  <span>Get In Touch</span>
+            <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl lg:text-[2.75rem]">
+              Let&apos;s build something reliable together.
+            </h2>
+
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base sm:leading-7">
+              {profileData.availability}. Answer four quick steps on the right,
+              or reach out directly via email or WhatsApp.
+            </p>
+
+            {/* Hairline Direct Contact List */}
+            <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="group flex w-full items-center justify-between py-4 text-left transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <Mail className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                  <div>
+                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
+                      Email
+                    </p>
+                    <p className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
+                      {profileData.email}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-[#5C8D12] dark:text-zinc-400 dark:group-hover:text-[#9CE231]">
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#5C8D12] dark:text-[#9CE231]" />
+                      <span className="text-[#5C8D12] dark:text-[#9CE231]">
+                        Copied
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </span>
+              </button>
+
+              <a
+                href={`https://wa.me/${whatsappClean}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between py-4 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <MessageSquare className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                  <div>
+                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
+                      WhatsApp &amp; Phone
+                    </p>
+                    <p className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
+                      {profileData.whatsapp}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5C8D12] dark:group-hover:text-[#9CE231]" />
+              </a>
+            </div>
+
+            {/* Clean Social Links */}
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium text-neutral-600 dark:text-zinc-400">
+              <a
+                href={profileData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
+              >
+                <Github className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={profileData.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
+              >
+                <Linkedin className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Single Step-by-Step Interactive Card */}
+          <div className="rounded-3xl border border-neutral-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8">
+            {submitted ? (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: EASE }}
+                className="py-2"
+              >
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#9CE231] text-[#0A0A0A]">
+                  <Check className="h-5 w-5" />
+                </span>
+
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
+                  Ready to send, {formData.name}
+                </h3>
+
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400">
+                  Your inquiry for{' '}
+                  <span className="font-semibold text-[#0A0A0A] dark:text-white">
+                    {formData.service}
+                  </span>{' '}
+                  is pre-filled. Choose how you&apos;d like to send it:
+                </p>
+
+                <div className="mt-6 space-y-2 border-y border-neutral-200 py-4 text-xs text-neutral-600 dark:border-white/[0.08] dark:text-zinc-400">
+                  <p>
+                    <span className="font-semibold text-[#0A0A0A] dark:text-white">
+                      From:
+                    </span>{' '}
+                    {formData.name} ({formData.email})
+                  </p>
+                  <p className="line-clamp-3">
+                    <span className="font-semibold text-[#0A0A0A] dark:text-white">
+                      Brief:
+                    </span>{' '}
+                    {formData.message}
+                  </p>
                 </div>
 
-                <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl lg:text-5xl">
-                  Let&apos;s build something reliable together.
-                </h2>
-
-                <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base sm:leading-7">
-                  {profileData.availability}. Share your goals, timeline, or
-                  technical specs and I&apos;ll reply within 24 hours.
-                </p>
-              </div>
-
-              <div className="mt-8 space-y-3">
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:border-[#9CE231]/60 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-200"
-                  >
-                    <Mail className="h-3.5 w-3.5 text-[#5C8D12] dark:text-[#9CE231]" />
-                    <span>{profileData.email}</span>
-                    {copied ? (
-                      <Check className="h-3.5 w-3.5 text-[#5C8D12] dark:text-[#9CE231]" />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5 opacity-60" />
-                    )}
-                  </button>
-
+                <div className="mt-6 flex flex-wrap gap-3">
                   <a
-                    href={`https://wa.me/${whatsappClean}`}
+                    href={mailtoHref}
+                    className="btn-sweep-primary px-6 py-3 text-xs sm:text-sm"
+                  >
+                    <span>Send via Email</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-4 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:border-[#9CE231]/60 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-200"
+                    className="btn-sweep-outline px-6 py-3 text-xs sm:text-sm"
                   >
-                    <MessageSquare className="h-3.5 w-3.5 text-[#5C8D12] dark:text-[#9CE231]" />
-                    <span>{profileData.whatsapp}</span>
+                    <span>Send via WhatsApp</span>
+                    <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
 
-                <div className="pt-2">
-                  <Link
-                    href="/#services"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 transition-colors hover:text-[#5C8D12] dark:text-zinc-400 dark:hover:text-[#9CE231]"
+                <div className="mt-5 flex items-center gap-5 text-xs font-semibold text-neutral-500 dark:text-zinc-400">
+                  <button
+                    type="button"
+                    onClick={handleBack}
+                    className="transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
                   >
-                    <span>Explore all freelance services</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                    Edit brief
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
+                  >
+                    Start new inquiry
+                  </button>
                 </div>
-              </div>
-            </div>
-
-            {/* Right Column: Interactive Quick Inquiry Form */}
-            <div className="rounded-2xl border border-neutral-200 bg-neutral-50/80 p-6 dark:border-white/[0.08] dark:bg-[#12131a]">
-              {submitted ? (
-                <div className="flex h-full flex-col items-start justify-center py-6">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#9CE231] text-[#0A0A0A]">
-                    <Check className="h-5 w-5" />
-                  </span>
-                  <h3 className="mt-4 text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
-                    Inquiry Ready to Send
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400">
-                    Thanks, {formData.name}. Click below to open your email
-                    client with your project details pre-filled, or message
-                    directly on WhatsApp.
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <a
-                      href={mailtoHref}
-                      className="btn-sweep-primary px-6 py-2.5 text-xs"
-                    >
-                      <span>Open Email Draft</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => setSubmitted(false)}
-                      className="btn-sweep-outline px-5 py-2.5 text-xs"
-                    >
-                      <span>Edit Inquiry</span>
-                    </button>
+              </motion.div>
+            ) : (
+              <div onKeyDown={handleKeyDown}>
+                {/* Step Progress Header */}
+                <div className="mb-6">
+                  <div className="flex items-center justify-between text-xs font-semibold text-neutral-500 dark:text-zinc-400">
+                    <span>
+                      Step {step + 1} of {TOTAL_STEPS}
+                    </span>
+                    {step > 0 && step < 3 && (
+                      <span className="hidden text-neutral-400 dark:text-zinc-500 sm:inline">
+                        Press Enter ↵
+                      </span>
+                    )}
                   </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400"
-                      >
-                        Your Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) =>
-                          setFormData({ ...formData, name: e.target.value })
-                        }
-                        placeholder="Ali Raza"
-                        className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] dark:border-white/[0.08] dark:bg-[#0c0d12] dark:text-white"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) =>
-                          setFormData({ ...formData, email: e.target.value })
-                        }
-                        placeholder="you@company.com"
-                        className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] dark:border-white/[0.08] dark:bg-[#0c0d12] dark:text-white"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-service"
-                      className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400"
-                    >
-                      Service Needed
-                    </label>
-                    <select
-                      id="contact-service"
-                      value={formData.service}
-                      onChange={(e) =>
-                        setFormData({ ...formData, service: e.target.value })
-                      }
-                      className="w-full rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] dark:border-white/[0.08] dark:bg-[#0c0d12] dark:text-white"
-                    >
-                      {servicesData.map((s) => (
-                        <option key={s.slug} value={s.title}>
-                          {s.title} ({s.timeline})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="contact-message"
-                      className="mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-400"
-                    >
-                      Project Brief
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      rows={3}
-                      required
-                      value={formData.message}
-                      onChange={(e) =>
-                        setFormData({ ...formData, message: e.target.value })
-                      }
-                      placeholder="Tell me about your product, goals, and timeline..."
-                      className="w-full resize-none rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] dark:border-white/[0.08] dark:bg-[#0c0d12] dark:text-white"
+                  <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-neutral-100 dark:bg-white/[0.06]">
+                    <motion.div
+                      className="h-full rounded-full bg-[#9CE231]"
+                      initial={false}
+                      animate={{ width: `${progressPercent}%` }}
+                      transition={{ duration: 0.35, ease: EASE }}
                     />
                   </div>
+                </div>
+
+                {/* Single Active Question */}
+                <div className="min-h-[210px]">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {step === 0 && (
+                      <motion.div
+                        key="step-0"
+                        initial={{ opacity: 0, x: direction * 18 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: direction * -18 }}
+                        transition={{ duration: 0.25, ease: EASE }}
+                      >
+                        <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
+                          What would you like to build?
+                        </h3>
+                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                          Select the service that best fits your project.
+                        </p>
+
+                        <div className="mt-5 flex flex-wrap gap-2.5">
+                          {serviceOptions.map((title) => {
+                            const active = formData.service === title;
+                            return (
+                              <button
+                                key={title}
+                                type="button"
+                                onClick={() =>
+                                  setFormData({ ...formData, service: title })
+                                }
+                                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                                  active
+                                    ? 'border-[#9CE231] bg-[#9CE231] text-[#0A0A0A]'
+                                    : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-300 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/20'
+                                }`}
+                              >
+                                {title}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+
+                    {step === 1 && (
+                      <motion.div
+                        key="step-1"
+                        initial={{ opacity: 0, x: direction * 18 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: direction * -18 }}
+                        transition={{ duration: 0.25, ease: EASE }}
+                      >
+                        <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
+                          What&apos;s your name?
+                        </h3>
+                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                          So I know who I&apos;m speaking with.
+                        </p>
+
+                        <input
+                          type="text"
+                          autoFocus
+                          value={formData.name}
+                          onChange={(e) => {
+                            setError('');
+                            setFormData({ ...formData, name: e.target.value });
+                          }}
+                          placeholder="e.g. Ali Raza"
+                          className="mt-6 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 text-base text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] focus:bg-white dark:border-white/[0.08] dark:bg-[#050507] dark:text-white dark:focus:border-[#9CE231]"
+                        />
+                      </motion.div>
+                    )}
+
+                    {step === 2 && (
+                      <motion.div
+                        key="step-2"
+                        initial={{ opacity: 0, x: direction * 18 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: direction * -18 }}
+                        transition={{ duration: 0.25, ease: EASE }}
+                      >
+                        <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
+                          Where can I reach you, {formData.name.trim() || 'friend'}?
+                        </h3>
+                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                          Enter your email address for the reply.
+                        </p>
+
+                        <input
+                          type="email"
+                          autoFocus
+                          value={formData.email}
+                          onChange={(e) => {
+                            setError('');
+                            setFormData({ ...formData, email: e.target.value });
+                          }}
+                          placeholder="you@company.com"
+                          className="mt-6 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 text-base text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] focus:bg-white dark:border-white/[0.08] dark:bg-[#050507] dark:text-white dark:focus:border-[#9CE231]"
+                        />
+                      </motion.div>
+                    )}
+
+                    {step === 3 && (
+                      <motion.div
+                        key="step-3"
+                        initial={{ opacity: 0, x: direction * 18 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: direction * -18 }}
+                        transition={{ duration: 0.25, ease: EASE }}
+                      >
+                        <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
+                          Tell me about your project
+                        </h3>
+                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                          Share your goals, key features, or target timeline.
+                        </p>
+
+                        <textarea
+                          rows={4}
+                          autoFocus
+                          value={formData.message}
+                          onChange={(e) => {
+                            setError('');
+                            setFormData({
+                              ...formData,
+                              message: e.target.value,
+                            });
+                          }}
+                          placeholder="I'm looking to build..."
+                          className="mt-5 w-full resize-none rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] focus:bg-white dark:border-white/[0.08] dark:bg-[#050507] dark:text-white dark:focus:border-[#9CE231]"
+                        />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {error && (
+                    <p className="mt-3 text-xs font-medium text-red-500 dark:text-red-400">
+                      {error}
+                    </p>
+                  )}
+                </div>
+
+                {/* Step Controls */}
+                <div className="mt-6 flex items-center justify-between border-t border-neutral-200 pt-5 dark:border-white/[0.08]">
+                  {step > 0 ? (
+                    <button
+                      type="button"
+                      onClick={handleBack}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-600 transition-colors hover:text-[#0A0A0A] dark:text-zinc-400 dark:hover:text-white sm:text-sm"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                      <span>Back</span>
+                    </button>
+                  ) : (
+                    <span className="text-xs text-neutral-400 dark:text-zinc-500">
+                      Takes under 1 min
+                    </span>
+                  )}
 
                   <button
-                    type="submit"
-                    className="btn-sweep-primary w-full px-6 py-3 text-sm"
+                    type="button"
+                    onClick={handleNext}
+                    className="btn-sweep-primary px-6 py-3 text-xs sm:text-sm"
                   >
-                    <Send className="h-4 w-4" />
-                    <span>Send Project Inquiry</span>
+                    <span>
+                      {step === TOTAL_STEPS - 1 ? 'Review & Send' : 'Continue'}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
                   </button>
-                </form>
-              )}
-            </div>
+                </div>
+              </div>
+            )}
           </div>
         </motion.div>
       </div>
