@@ -26,7 +26,7 @@ export default function ProjectsSection() {
             <div className="max-w-2xl">
               <div className="flex items-center gap-2.5">
                 <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                   Featured Work
                 </p>
               </div>
@@ -148,13 +148,13 @@ export default function ProjectsSection() {
                       {/* Clean Bottom Strip */}
                       <div className="flex flex-1 items-center justify-between gap-4 px-6 py-5">
                         <div className="min-w-0">
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231]">
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#456E09] dark:text-[#9CE231]">
                             {subCat}
                           </p>
                           <h3 className="mt-1 truncate font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
                             {project.title}
                           </h3>
-                          <p className="mt-1 truncate text-xs text-neutral-500 dark:text-zinc-400">
+                          <p className="mt-1 truncate text-xs text-neutral-600 dark:text-zinc-400">
                             {project.shortDesc}
                           </p>
                         </div>
@@ -169,7 +169,7 @@ export default function ProjectsSection() {
                     <div className="pointer-events-none absolute inset-0 flex translate-y-5 flex-col justify-between p-7 opacity-0 transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
                       <div>
                         <div className="flex items-center justify-between gap-3 border-b border-neutral-200 pb-4 dark:border-white/[0.08]">
-                          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231]">
+                          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#456E09] dark:text-[#9CE231]">
                             {subCat}
                           </span>
                           <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300">
@@ -185,7 +185,7 @@ export default function ProjectsSection() {
                           {project.shortDesc}
                         </p>
 
-                        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-neutral-500 dark:text-zinc-400">
+                        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-neutral-600 dark:text-zinc-400">
                           {project.problemSolved}
                         </p>
                       </div>

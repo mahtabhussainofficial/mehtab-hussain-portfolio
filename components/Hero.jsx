@@ -62,7 +62,7 @@ export default function Hero() {
             {/* Accent Role Heading */}
             <motion.h2
               variants={itemVariants}
-              className="mt-5 text-xl font-bold tracking-tight text-[#5C8D12] dark:text-[#9CE231] sm:text-2xl lg:text-[1.75rem]"
+              className="mt-5 text-xl font-bold tracking-tight text-[#456E09] dark:text-[#9CE231] sm:text-2xl lg:text-[1.75rem]"
             >
               {profileData.role}
             </motion.h2>
@@ -108,6 +108,7 @@ export default function Hero() {
                 alt={profileData.name}
                 fill
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 640px) 264px, (max-width: 1024px) 304px, 352px"
                 className="object-cover object-top"
               />

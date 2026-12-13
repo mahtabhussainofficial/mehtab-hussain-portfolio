@@ -31,9 +31,16 @@ export const metadata = {
     default: `${profileData.name} — ${profileData.role}`,
     template: `%s | ${profileData.name}`,
   },
-  description: profileData.tagline,
+  description:
+    'Official portfolio of Mehtab Hussain (Mahtab Hussain / Mehtab Buttar) — Full-Stack Web Developer building scalable web applications, reliable backend APIs, and data-driven software.',
   keywords: [
     'Mehtab Hussain',
+    'Mahtab Hussain',
+    'Mehtab Hussain Official',
+    'Mahtab Hussain Official',
+    'Mehtab Buttar',
+    'Mahtab Buttar',
+    'Buttar',
     'Full-Stack Web Developer',
     'Freelance Web Developer',
     'Next.js Developer',
@@ -90,6 +97,16 @@ const structuredData = {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,
       name: profileData.name,
+      alternateName: [
+        'Mahtab Hussain',
+        'Mehtab Hussain Official',
+        'Mahtab Hussain Official',
+        'Mehtab Buttar',
+        'Mahtab Buttar',
+        'Buttar',
+      ],
+      givenName: 'Mehtab',
+      familyName: 'Buttar',
       jobTitle: profileData.role,
       description: profileData.tagline,
       url: SITE_URL,
@@ -142,6 +159,12 @@ const structuredData = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: `${profileData.name} — ${profileData.role}`,
+      alternateName: [
+        'Mahtab Hussain',
+        'Mehtab Hussain Official',
+        'Mahtab Hussain Official',
+        'Mehtab Buttar',
+      ],
       description: profileData.tagline,
       publisher: { '@id': `${SITE_URL}/#person` },
     },
@@ -163,6 +186,14 @@ const structuredData = {
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Core technologies include Next.js, React, JavaScript, Tailwind CSS on the frontend, and Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, Docker, and Microsoft Azure on the backend.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Who is Mehtab Hussain (Mahtab Hussain / Mehtab Buttar)?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Mehtab Hussain (also known as Mahtab Hussain, Mehtab Buttar, and Mahtab Hussain Official) is a Full-Stack Web Developer based in Lahore, Pakistan, specializing in Next.js, React, FastAPI, Python, and PostgreSQL.',
           },
         },
         {
@@ -193,10 +224,17 @@ export default function RootLayout({ children }) {
           className="pointer-events-none absolute inset-x-0 top-0 h-[500px] bg-[radial-gradient(ellipse_60%_400px_at_50%_-50px,rgba(156,226,49,0.06),transparent)] dark:bg-[radial-gradient(ellipse_60%_400px_at_50%_-50px,rgba(156,226,49,0.04),transparent)]"
         />
 
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#9CE231] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0A0A0A]"
+        >
+          Skip to main content
+        </a>
+
         <ThemeProvider>
           <div className="relative flex min-h-screen flex-col">
             <Navbar />
-            <main className="flex-1">
+            <main id="main-content" className="flex-1">
               <PageTransition>{children}</PageTransition>
             </main>
             <Footer />

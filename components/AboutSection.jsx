@@ -45,7 +45,7 @@ export default function AboutSection() {
           <div>
             <div className="flex items-center gap-2.5">
               <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                 {aboutData.eyebrow}
               </p>
             </div>
@@ -62,11 +62,11 @@ export default function AboutSection() {
             {/* Clean Meta Lines (No Mini Boxes) */}
             <div className="mt-6 space-y-2.5 text-xs font-medium text-neutral-600 dark:text-zinc-400 sm:text-sm">
               <div className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                <MapPin className="h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
                 <span>{profileData.location}</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Globe className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                <Globe className="h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
                 <span>{profileData.availability} · Remote Worldwide</span>
               </div>
             </div>
@@ -108,9 +108,11 @@ export default function AboutSection() {
                   return (
                     <button
                       key={tab.id}
+                      id={`about-tab-${tab.id}`}
                       type="button"
                       role="tab"
                       aria-selected={isActive}
+                      aria-controls={`about-tabpanel-${tab.id}`}
                       onClick={() => setActiveTab(tab.id)}
                       className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:shrink-0 sm:rounded-full sm:px-3.5 sm:py-2 ${
                         isActive
@@ -134,7 +136,12 @@ export default function AboutSection() {
             </div>
 
             {/* Single Clean Content Card */}
-            <div className="mt-3 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8">
+            <div
+              role="tabpanel"
+              id={`about-tabpanel-${activeTab}`}
+              aria-labelledby={`about-tab-${activeTab}`}
+              className="mt-3 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8"
+            >
               <AnimatePresence mode="wait">
                 {activeTab === 'overview' && (
                   <motion.div
@@ -144,7 +151,7 @@ export default function AboutSection() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2, ease: EASE }}
                   >
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                       Overview
                     </p>
                     <div className="mt-4 space-y-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-[15px] sm:leading-7">
@@ -163,7 +170,7 @@ export default function AboutSection() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2, ease: EASE }}
                   >
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                       Work Experience
                     </p>
 
@@ -184,17 +191,17 @@ export default function AboutSection() {
                             </div>
 
                             {exp.current ? (
-                              <span className="rounded-full bg-[#9CE231]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#4c780d] dark:bg-[#9CE231]/15 dark:text-[#9CE231]">
+                              <span className="rounded-full bg-[#9CE231]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#3F6607] dark:bg-[#9CE231]/15 dark:text-[#9CE231]">
                                 Present
                               </span>
                             ) : (
-                              <span className="font-mono text-[11px] text-neutral-500 dark:text-zinc-400">
+                              <span className="font-mono text-[11px] text-neutral-600 dark:text-zinc-400">
                                 {exp.period}
                               </span>
                             )}
                           </div>
 
-                          <p className="mt-1 font-mono text-[11px] text-neutral-500 dark:text-zinc-400">
+                          <p className="mt-1 font-mono text-[11px] text-neutral-600 dark:text-zinc-400">
                             {exp.period} · {exp.location}
                           </p>
 
@@ -223,7 +230,7 @@ export default function AboutSection() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2, ease: EASE }}
                   >
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                       Education
                     </p>
 
@@ -237,7 +244,7 @@ export default function AboutSection() {
                             <span
                               className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                                 edu.inProgress
-                                  ? 'bg-[#9CE231]/20 text-[#4c780d] dark:bg-[#9CE231]/15 dark:text-[#9CE231]'
+                                  ? 'bg-[#9CE231]/20 text-[#3F6607] dark:bg-[#9CE231]/15 dark:text-[#9CE231]'
                                   : 'border border-neutral-200 bg-neutral-50 text-neutral-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300'
                               }`}
                             >
@@ -247,7 +254,7 @@ export default function AboutSection() {
                           <p className="mt-1 text-sm text-neutral-600 dark:text-zinc-300">
                             {edu.degree}
                           </p>
-                          <p className="mt-1 font-mono text-[11px] text-neutral-500 dark:text-zinc-400">
+                          <p className="mt-1 font-mono text-[11px] text-neutral-600 dark:text-zinc-400">
                             {edu.period}
                           </p>
                         </div>
@@ -264,7 +271,7 @@ export default function AboutSection() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2, ease: EASE }}
                   >
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                    <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                       Verified Certifications
                     </p>
 
@@ -274,7 +281,7 @@ export default function AboutSection() {
                           key={cert.title}
                           className="flex items-start gap-3 py-4 first:pt-0 last:pb-0"
                         >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
                           <div>
                             <h3 className="text-sm font-bold text-[#0A0A0A] dark:text-white">
                               {cert.title}

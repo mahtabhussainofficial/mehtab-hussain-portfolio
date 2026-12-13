@@ -63,7 +63,7 @@ export default function ProcessSection() {
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-            <p className="text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231] sm:text-xs">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231] sm:text-xs">
               Workflow
             </p>
           </div>
@@ -97,11 +97,13 @@ export default function ProcessSection() {
                 <button
                   key={item.title}
                   type="button"
+                  aria-label={`${item.phase}: ${item.title}`}
+                  aria-current={isActive ? 'step' : undefined}
                   onClick={() => {
                     setActiveIndex(index);
                     setProgress(index / (workflowSteps.length - 1));
                   }}
-                  className="group text-left focus:outline-none"
+                  className="group text-left"
                 >
                   {/* Node Dot on Track */}
                   <div className="flex items-center">
@@ -123,7 +125,7 @@ export default function ProcessSection() {
                         isActive
                           ? 'bg-[#9CE231] text-[#0A0A0A]'
                           : isPassed
-                          ? 'bg-[#9CE231]/15 text-[#5C8D12] dark:text-[#9CE231]'
+                          ? 'bg-[#9CE231]/15 text-[#456E09] dark:text-[#9CE231]'
                           : 'bg-neutral-100 text-neutral-500 dark:bg-white/[0.05] dark:text-zinc-400'
                       }`}
                     >
@@ -136,8 +138,8 @@ export default function ProcessSection() {
                     <p
                       className={`text-xs font-semibold transition-colors ${
                         isActive
-                          ? 'text-[#5C8D12] dark:text-[#9CE231]'
-                          : 'text-neutral-400 dark:text-zinc-500'
+                          ? 'text-[#456E09] dark:text-[#9CE231]'
+                          : 'text-neutral-600 dark:text-zinc-400'
                       }`}
                     >
                       {item.phase}
@@ -170,7 +172,7 @@ export default function ProcessSection() {
               className="grid items-center gap-3.5 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
             >
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231] sm:text-xs">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231] sm:text-xs">
                   {currentStep.phase}
                 </p>
                 <h3 className="mt-1 font-display text-lg font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:mt-2.5 sm:text-3xl">
@@ -187,7 +189,7 @@ export default function ProcessSection() {
                     key={point}
                     className="flex items-center gap-2 py-2 text-[11px] font-medium text-neutral-700 dark:text-zinc-200 sm:gap-3 sm:py-3.5 sm:text-sm"
                   >
-                    <Check className="h-3.5 w-3.5 shrink-0 text-[#5C8D12] dark:text-[#9CE231] sm:h-4 sm:w-4" />
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#456E09] dark:text-[#9CE231] sm:h-4 sm:w-4" />
                     <span>{point}</span>
                   </li>
                 ))}

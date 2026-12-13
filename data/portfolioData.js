@@ -22,7 +22,7 @@ export const aboutData = {
   eyebrow: 'About Me',
   heading: 'Full-stack engineering, built end to end.',
   bioParagraphs: [
-    "I'm a Full-Stack Web Developer based in Lahore, Pakistan, building complete web applications from the user interface down to the database layer. I handle every stage of delivery — UI engineering, RESTful API design, relational data modeling, and cloud deployment.",
+    "I'm Mehtab Hussain (also known as Mahtab Hussain / Mehtab Buttar), a Full-Stack Web Developer based in Lahore, Pakistan, building complete web applications from the user interface down to the database layer. I handle every stage of delivery — UI engineering, RESTful API design, relational data modeling, and cloud deployment.",
     'On the frontend, I craft fast, responsive interfaces with React, Next.js, JavaScript, and Tailwind CSS. On the backend, I engineer secure, maintainable systems using Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, Pydantic, and JWT authentication — backed by Pytest, Docker, and Microsoft Azure.',
   ],
   stats: [

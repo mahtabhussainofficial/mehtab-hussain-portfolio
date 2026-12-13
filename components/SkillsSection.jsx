@@ -29,7 +29,7 @@ export default function SkillsSection() {
             <div className="max-w-2xl">
               <div className="flex items-center gap-2.5">
                 <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-                <p className="text-xs font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                   Technical Stack
                 </p>
               </div>
@@ -85,13 +85,13 @@ export default function SkillsSection() {
                     <h3
                       className={`font-display text-lg font-bold tracking-tight transition-colors duration-200 sm:text-xl ${
                         isRowHovered
-                          ? 'text-[#5C8D12] dark:text-[#9CE231]'
+                          ? 'text-[#456E09] dark:text-[#9CE231]'
                           : 'text-[#0A0A0A] dark:text-white'
                       }`}
                     >
                       {group.category}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-neutral-500 dark:text-zinc-400">
+                    <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-zinc-400">
                       {group.summary}
                     </p>
                   </div>
@@ -105,6 +105,7 @@ export default function SkillsSection() {
                           <button
                             key={item}
                             type="button"
+                            aria-pressed={isSkillActive}
                             onMouseEnter={() => {
                               setHoveredRow(group.category);
                               setActiveSkill(item);

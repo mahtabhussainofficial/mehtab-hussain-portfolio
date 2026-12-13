@@ -32,7 +32,7 @@ export default function ServicesSection() {
             <div className="max-w-2xl">
               <div className="flex items-center gap-2.5">
                 <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                   Capabilities
                 </p>
               </div>
@@ -75,6 +75,7 @@ export default function ServicesSection() {
                       <button
                         type="button"
                         aria-expanded={isSelected}
+                        aria-controls={`service-panel-${service.slug}`}
                         onClick={() => setActiveIndex(index)}
                         className="flex w-full items-center justify-between gap-4 py-5 text-left"
                       >
@@ -109,6 +110,7 @@ export default function ServicesSection() {
                       </button>
 
                       <div
+                        id={`service-panel-${service.slug}`}
                         className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isSelected
                             ? 'grid-rows-[1fr] pb-5 opacity-100'
@@ -128,7 +130,7 @@ export default function ServicesSection() {
                             </div>
 
                             <div className="mt-4 flex items-center justify-between gap-2">
-                              <span className="rounded-full bg-[#9CE231]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#4c780d] dark:text-[#9CE231]">
+                              <span className="rounded-full bg-[#9CE231]/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#3F6607] dark:text-[#9CE231]">
                                 {service.timeline}
                               </span>
                             </div>
@@ -208,6 +210,7 @@ export default function ServicesSection() {
 
                       {/* Smooth Hover-Reveal Summary */}
                       <div
+                        id={`service-panel-${service.slug}`}
                         className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           showDesktopDetails
                             ? 'mt-3 grid-rows-[1fr] opacity-100'
@@ -262,10 +265,10 @@ export default function ServicesSection() {
                     transition={{ duration: 0.2, ease: EASE }}
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#5C8D12] dark:text-white dark:group-hover:text-[#9CE231]">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#456E09] dark:text-white dark:group-hover:text-[#9CE231]">
                         {activeService.title}
                       </h3>
-                      <span className="font-mono text-xs font-medium text-neutral-500 dark:text-zinc-400">
+                      <span className="font-mono text-xs font-medium text-neutral-600 dark:text-zinc-400">
                         {activeService.timeline}
                       </span>
                     </div>

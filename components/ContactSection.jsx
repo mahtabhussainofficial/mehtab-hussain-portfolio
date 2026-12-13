@@ -139,7 +139,7 @@ export default function ContactSection() {
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <div className="flex items-center gap-2.5">
               <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-              <p className="text-xs font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#456E09] dark:text-[#9CE231]">
                 Get In Touch
               </p>
             </div>
@@ -213,7 +213,7 @@ export default function ContactSection() {
                   </a>
                 </div>
 
-                <div className="mt-5 flex items-center gap-5 text-xs font-semibold text-neutral-500 dark:text-zinc-400">
+                <div className="mt-5 flex items-center gap-5 text-xs font-semibold text-neutral-600 dark:text-zinc-400">
                   <button
                     type="button"
                     onClick={handleBack}
@@ -234,12 +234,12 @@ export default function ContactSection() {
               <div onKeyDown={handleKeyDown}>
                 {/* Step Progress Header */}
                 <div className="mb-6">
-                  <div className="flex items-center justify-between text-xs font-semibold text-neutral-500 dark:text-zinc-400">
+                  <div className="flex items-center justify-between text-xs font-semibold text-neutral-600 dark:text-zinc-400">
                     <span>
                       Step {step + 1} of {TOTAL_STEPS}
                     </span>
                     {step > 0 && step < 3 && (
-                      <span className="hidden text-neutral-400 dark:text-zinc-500 sm:inline">
+                      <span className="hidden text-neutral-600 dark:text-zinc-400 sm:inline">
                         Press Enter ↵
                       </span>
                     )}
@@ -268,7 +268,7 @@ export default function ContactSection() {
                         <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
                           What would you like to build?
                         </h3>
-                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                        <p className="mt-1.5 text-sm text-neutral-600 dark:text-zinc-400">
                           Select the service that best fits your project.
                         </p>
 
@@ -279,6 +279,7 @@ export default function ContactSection() {
                               <button
                                 key={title}
                                 type="button"
+                                aria-pressed={active}
                                 onClick={() =>
                                   setFormData({ ...formData, service: title })
                                 }
@@ -307,12 +308,13 @@ export default function ContactSection() {
                         <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
                           What&apos;s your name?
                         </h3>
-                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                        <p className="mt-1.5 text-sm text-neutral-600 dark:text-zinc-400">
                           So I know who I&apos;m speaking with.
                         </p>
 
                         <input
                           type="text"
+                          aria-label="Your name"
                           autoFocus
                           value={formData.name}
                           onChange={(e) => {
@@ -336,12 +338,13 @@ export default function ContactSection() {
                         <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
                           Where can I reach you, {formData.name.trim() || 'friend'}?
                         </h3>
-                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                        <p className="mt-1.5 text-sm text-neutral-600 dark:text-zinc-400">
                           Enter your email address for the reply.
                         </p>
 
                         <input
                           type="email"
+                          aria-label="Email address"
                           autoFocus
                           value={formData.email}
                           onChange={(e) => {
@@ -365,12 +368,13 @@ export default function ContactSection() {
                         <h3 className="font-display text-xl font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-2xl">
                           Tell me about your project
                         </h3>
-                        <p className="mt-1.5 text-sm text-neutral-500 dark:text-zinc-400">
+                        <p className="mt-1.5 text-sm text-neutral-600 dark:text-zinc-400">
                           Share your goals, key features, or target timeline.
                         </p>
 
                         <textarea
                           rows={4}
+                          aria-label="Project brief"
                           autoFocus
                           value={formData.message}
                           onChange={(e) => {
@@ -388,7 +392,10 @@ export default function ContactSection() {
                   </AnimatePresence>
 
                   {error && (
-                    <p className="mt-3 text-xs font-medium text-red-500 dark:text-red-400">
+                    <p
+                      role="alert"
+                      className="mt-3 text-xs font-medium text-red-600 dark:text-red-400"
+                    >
                       {error}
                     </p>
                   )}
@@ -406,7 +413,7 @@ export default function ContactSection() {
                       <span>Back</span>
                     </button>
                   ) : (
-                    <span className="text-xs text-neutral-400 dark:text-zinc-500">
+                    <span className="text-xs text-neutral-600 dark:text-zinc-400">
                       Takes under 1 min
                     </span>
                   )}
@@ -435,9 +442,9 @@ export default function ContactSection() {
                 className="group flex w-full items-center justify-between gap-3 py-4 text-left transition-colors"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <Mail className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
+                    <p className="text-xs font-medium text-neutral-600 dark:text-zinc-400">
                       Email
                     </p>
                     <p className="truncate text-sm font-semibold text-[#0A0A0A] dark:text-white">
@@ -445,11 +452,11 @@ export default function ContactSection() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-[#5C8D12] dark:text-zinc-400 dark:group-hover:text-[#9CE231]">
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-[#456E09] dark:text-zinc-400 dark:group-hover:text-[#9CE231]">
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#5C8D12] dark:text-[#9CE231]" />
-                      <span className="text-[#5C8D12] dark:text-[#9CE231]">
+                      <Check className="h-3.5 w-3.5 text-[#456E09] dark:text-[#9CE231]" />
+                      <span className="text-[#456E09] dark:text-[#9CE231]">
                         Copied
                       </span>
                     </>
@@ -469,9 +476,9 @@ export default function ContactSection() {
                 className="group flex items-center justify-between py-4 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <MessageSquare className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                  <MessageSquare className="h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
                   <div>
-                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
+                    <p className="text-xs font-medium text-neutral-600 dark:text-zinc-400">
                       WhatsApp &amp; Phone
                     </p>
                     <p className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
@@ -479,7 +486,7 @@ export default function ContactSection() {
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5C8D12] dark:group-hover:text-[#9CE231]" />
+                <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#456E09] dark:group-hover:text-[#9CE231]" />
               </a>
             </div>
 

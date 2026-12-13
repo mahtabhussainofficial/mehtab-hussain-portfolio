@@ -45,7 +45,7 @@ export default function Footer() {
             <div className="mt-2.5 flex flex-col gap-1 text-sm text-neutral-600 dark:text-zinc-400">
               <a
                 href={`mailto:${profileData.email}`}
-                className="w-fit transition-colors hover:text-[#5C8D12] dark:hover:text-[#9CE231]"
+                className="w-fit transition-colors hover:text-[#456E09] dark:hover:text-[#9CE231]"
               >
                 {profileData.email}
               </a>
@@ -53,7 +53,7 @@ export default function Footer() {
                 href={`https://wa.me/${whatsappClean}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit transition-colors hover:text-[#5C8D12] dark:hover:text-[#9CE231]"
+                className="w-fit transition-colors hover:text-[#456E09] dark:hover:text-[#9CE231]"
               >
                 {profileData.whatsapp}
               </a>
@@ -119,7 +119,7 @@ export default function Footer() {
 
           {/* Col 3: Circular Social Icon Buttons */}
           <div>
-            <p className="text-xs font-semibold text-neutral-500 dark:text-zinc-400">
+            <p className="text-xs font-semibold text-neutral-600 dark:text-zinc-400">
               Connect
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
@@ -165,11 +165,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-neutral-200 pt-8 text-sm text-neutral-500 dark:border-white/[0.08] dark:text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-4 border-t border-neutral-200 pt-8 text-sm text-neutral-600 dark:border-white/[0.08] dark:text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {profileData.name}</p>
           <a
             href="#home"
-            className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-neutral-600 transition-colors hover:text-[#5C8D12] dark:text-zinc-400 dark:hover:text-[#9CE231]"
+            className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-neutral-600 transition-colors hover:text-[#456E09] dark:text-zinc-400 dark:hover:text-[#9CE231]"
           >
             <span>Back to top</span>
             <span
