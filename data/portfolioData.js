@@ -220,6 +220,8 @@ export const projectsData = [
     liveUrl: 'https://gupshup-demo.example.com',
     githubUrl: 'https://github.com/mahtabhussainofficial/gupshup',
     featured: true,
+    filterGroup: 'Web Apps',
+    image: '/images/projects/gupshup.jpg',
   },
   {
     slug: 'business-expense-tracker',
@@ -241,6 +243,8 @@ export const projectsData = [
     liveUrl: 'https://expense-tracker-demo.example.com',
     githubUrl: 'https://github.com/mahtabhussainofficial/business-expense-tracker',
     featured: true,
+    filterGroup: 'Web Apps',
+    image: '/images/projects/business-expense-tracker.jpg',
   },
   {
     slug: 'real-estate-data-analysis',
@@ -262,6 +266,8 @@ export const projectsData = [
     liveUrl: 'https://real-estate-analysis-demo.example.com',
     githubUrl: 'https://github.com/mahtabhussainofficial/real-estate-data-analysis',
     featured: true,
+    filterGroup: 'Data & Python',
+    image: '/images/projects/real-estate-data-analysis.jpg',
   },
   {
     slug: 'smart-file-organizer',
@@ -283,6 +289,8 @@ export const projectsData = [
     liveUrl: 'https://smart-file-organizer-demo.example.com',
     githubUrl: 'https://github.com/mahtabhussainofficial/smart-file-organizer',
     featured: true,
+    filterGroup: 'Data & Python',
+    image: '/images/projects/smart-file-organizer.jpg',
   },
 ];
 
