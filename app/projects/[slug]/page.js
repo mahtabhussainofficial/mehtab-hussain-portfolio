@@ -105,12 +105,12 @@ export default async function ProjectDetailPage({ params }) {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sweep-primary px-6 py-3 text-sm"
+                className="btn-sweep-primary w-full px-6 py-3 text-sm sm:w-auto"
               >
                 <span>Live Demo</span>
                 <ExternalLink className="h-4 w-4" />
@@ -120,7 +120,7 @@ export default async function ProjectDetailPage({ params }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sweep-outline px-6 py-3 text-sm"
+                className="btn-sweep-outline w-full px-6 py-3 text-sm sm:w-auto"
               >
                 <Github className="h-4 w-4" />
                 <span>View Source</span>
@@ -128,7 +128,7 @@ export default async function ProjectDetailPage({ params }) {
             </div>
           </div>
 
-          <div className="relative min-h-[240px] w-full overflow-hidden bg-[#0b0d12] lg:min-h-[340px]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d12] lg:aspect-auto lg:min-h-[340px]">
             <Image
               src={project.image}
               alt={project.title}
@@ -200,7 +200,7 @@ export default async function ProjectDetailPage({ params }) {
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
               More Projects
             </h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {otherProjects.map((other) => (
                 <Link
                   key={other.slug}

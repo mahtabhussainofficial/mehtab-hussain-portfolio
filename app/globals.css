@@ -17,6 +17,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -24,6 +25,7 @@
 
   body {
     @apply bg-[#FAFAFA] text-[#0A0A0A] dark:bg-[#050507] dark:text-white transition-colors duration-300;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -76,7 +78,9 @@
   .section-divider {
     @apply border-t border-neutral-200 dark:border-white/[0.06];
   }
+}
 
+@layer components {
   .btn-sweep-primary {
     position: relative;
     display: inline-flex;

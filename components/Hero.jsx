@@ -35,32 +35,21 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative scroll-mt-24 pb-12 pt-6 sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10"
+      className="relative scroll-mt-24 pb-12 pt-6 sm:pb-14 sm:pt-8 lg:pb-16 lg:pt-8 xl:pb-20 xl:pt-10"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14"
+          className="grid items-center gap-8 sm:gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12 xl:gap-14"
         >
           {/* Left Column */}
-          <div>
-            {/* Availability Status Pill */}
-            <motion.div variants={itemVariants}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#9CE231] opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#9CE231]" />
-                </span>
-                <span>{profileData.availability}</span>
-              </div>
-            </motion.div>
-
+          <div className="min-w-0">
             {/* Stacked Solid + Crisp Outlined Name (Asymmetric Scale) */}
             <motion.h1
               variants={itemVariants}
-              className="mt-4 flex flex-col font-display leading-[0.94] tracking-[-0.035em]"
+              className="flex flex-col font-display leading-[0.94] tracking-[-0.035em]"
             >
               <span className="text-5xl font-extrabold text-[#0A0A0A] dark:text-white sm:text-7xl lg:text-[5.75rem]">
                 Mehtab
@@ -111,7 +100,7 @@ export default function Hero() {
           {/* Right Column: Edge-to-Edge 4:5 Studio Portrait */}
           <motion.div
             variants={itemVariants}
-            className="mx-auto w-full max-w-[20rem] lg:max-w-[22rem] lg:justify-self-end"
+            className="mx-auto w-full max-w-[16.5rem] sm:max-w-[19rem] lg:max-w-[20.5rem] lg:justify-self-end xl:max-w-[22rem]"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-neutral-200 bg-[#0a0a0c] dark:border-zinc-800/80">
               <Image
@@ -119,7 +108,7 @@ export default function Hero() {
                 alt={profileData.name}
                 fill
                 priority
-                sizes="(max-width: 1024px) 320px, 352px"
+                sizes="(max-width: 640px) 264px, (max-width: 1024px) 304px, 352px"
                 className="object-cover object-top"
               />
             </div>

@@ -133,10 +133,10 @@ export default function ContactSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.45, ease: EASE }}
-          className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.15fr] lg:gap-14"
+          className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8"
         >
-          {/* Left Column: Open Editorial Pitch + Direct Channels */}
-          <div>
+          {/* Intro Block (Top on Mobile, Left-Top on Laptop) */}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <div className="flex items-center gap-2.5">
               <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
               <p className="text-xs font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
@@ -149,91 +149,13 @@ export default function ContactSection() {
             </h2>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base sm:leading-7">
-              {profileData.availability}. Answer four quick steps on the right,
-              or reach out directly via email or WhatsApp.
+              Answer four quick steps to share your project brief, or reach out
+              directly via email or WhatsApp.
             </p>
-
-            {/* Hairline Direct Contact List */}
-            <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="group flex w-full items-center justify-between py-4 text-left transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
-                  <div>
-                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
-                      Email
-                    </p>
-                    <p className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
-                      {profileData.email}
-                    </p>
-                  </div>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-[#5C8D12] dark:text-zinc-400 dark:group-hover:text-[#9CE231]">
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#5C8D12] dark:text-[#9CE231]" />
-                      <span className="text-[#5C8D12] dark:text-[#9CE231]">
-                        Copied
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </span>
-              </button>
-
-              <a
-                href={`https://wa.me/${whatsappClean}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between py-4 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <MessageSquare className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
-                  <div>
-                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
-                      WhatsApp &amp; Phone
-                    </p>
-                    <p className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
-                      {profileData.whatsapp}
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5C8D12] dark:group-hover:text-[#9CE231]" />
-              </a>
-            </div>
-
-            {/* Clean Social Links */}
-            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium text-neutral-600 dark:text-zinc-400">
-              <a
-                href={profileData.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
-              >
-                <Github className="h-4 w-4" />
-                <span>GitHub</span>
-              </a>
-              <a
-                href={profileData.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
-              >
-                <Linkedin className="h-4 w-4" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
           </div>
 
-          {/* Right Column: Single Step-by-Step Interactive Card */}
-          <div className="rounded-3xl border border-neutral-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8">
+          {/* Interactive Card (2nd on Mobile, Right Column on Laptop) */}
+          <div className="min-w-0 rounded-3xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             {submitted ? (
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -272,10 +194,10 @@ export default function ContactSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <a
                     href={mailtoHref}
-                    className="btn-sweep-primary px-6 py-3 text-xs sm:text-sm"
+                    className="btn-sweep-primary w-full px-6 py-3 text-sm sm:w-auto"
                   >
                     <span>Send via Email</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -284,7 +206,7 @@ export default function ContactSection() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-sweep-outline px-6 py-3 text-xs sm:text-sm"
+                    className="btn-sweep-outline w-full px-6 py-3 text-sm sm:w-auto"
                   >
                     <span>Send via WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -333,7 +255,7 @@ export default function ContactSection() {
                 </div>
 
                 {/* Single Active Question */}
-                <div className="min-h-[210px]">
+                <div className="min-h-[210px] overflow-hidden">
                   <AnimatePresence mode="wait" initial={false}>
                     {step === 0 && (
                       <motion.div
@@ -360,7 +282,7 @@ export default function ContactSection() {
                                 onClick={() =>
                                   setFormData({ ...formData, service: title })
                                 }
-                                className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                                className={`rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors sm:py-2 sm:text-sm ${
                                   active
                                     ? 'border-[#9CE231] bg-[#9CE231] text-[#0A0A0A]'
                                     : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-300 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/20'
@@ -459,7 +381,7 @@ export default function ContactSection() {
                             });
                           }}
                           placeholder="I'm looking to build..."
-                          className="mt-5 w-full resize-none rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 text-sm text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] focus:bg-white dark:border-white/[0.08] dark:bg-[#050507] dark:text-white dark:focus:border-[#9CE231]"
+                          className="mt-5 w-full resize-none rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3.5 text-base text-[#0A0A0A] outline-none transition-colors focus:border-[#9CE231] focus:bg-white dark:border-white/[0.08] dark:bg-[#050507] dark:text-white dark:focus:border-[#9CE231]"
                         />
                       </motion.div>
                     )}
@@ -502,6 +424,85 @@ export default function ContactSection() {
                 </div>
               </div>
             )}
+          </div>
+
+          {/* Direct Channels (Below Form on Mobile, Left-Bottom on Laptop) */}
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+            <div className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="group flex w-full items-center justify-between gap-3 py-4 text-left transition-colors"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <Mail className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
+                      Email
+                    </p>
+                    <p className="truncate text-sm font-semibold text-[#0A0A0A] dark:text-white">
+                      {profileData.email}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-[#5C8D12] dark:text-zinc-400 dark:group-hover:text-[#9CE231]">
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[#5C8D12] dark:text-[#9CE231]" />
+                      <span className="text-[#5C8D12] dark:text-[#9CE231]">
+                        Copied
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </span>
+              </button>
+
+              <a
+                href={`https://wa.me/${whatsappClean}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between py-4 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <MessageSquare className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                  <div>
+                    <p className="text-xs font-medium text-neutral-500 dark:text-zinc-400">
+                      WhatsApp &amp; Phone
+                    </p>
+                    <p className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
+                      {profileData.whatsapp}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#5C8D12] dark:group-hover:text-[#9CE231]" />
+              </a>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium text-neutral-600 dark:text-zinc-400">
+              <a
+                href={profileData.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
+              >
+                <Github className="h-4 w-4" />
+                <span>GitHub</span>
+              </a>
+              <a
+                href={profileData.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 transition-colors hover:text-[#0A0A0A] dark:hover:text-white"
+              >
+                <Linkedin className="h-4 w-4" />
+                <span>LinkedIn</span>
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>

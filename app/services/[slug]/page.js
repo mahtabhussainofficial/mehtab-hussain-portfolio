@@ -94,10 +94,10 @@ export default async function ServiceDetailPage({ params }) {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Link
                 href="/#contact"
-                className="btn-sweep-primary group px-7 py-3 text-sm"
+                className="btn-sweep-primary group w-full px-7 py-3 text-sm sm:w-auto"
               >
                 <span>Start This Project</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -105,14 +105,14 @@ export default async function ServiceDetailPage({ params }) {
 
               <Link
                 href="/#projects"
-                className="btn-sweep-outline px-6 py-3 text-sm"
+                className="btn-sweep-outline w-full px-6 py-3 text-sm sm:w-auto"
               >
                 <span>View Related Work</span>
               </Link>
             </div>
           </div>
 
-          <div className="relative min-h-[240px] w-full overflow-hidden bg-[#0b0d12] lg:min-h-[340px]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d12] lg:aspect-auto lg:min-h-[340px]">
             <Image
               src={service.image}
               alt={service.title}
@@ -181,7 +181,7 @@ export default async function ServiceDetailPage({ params }) {
         <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
           Other Services
         </h2>
-        <div className="mt-6 grid gap-5 sm:grid-cols-3">
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {otherServices.map((other) => (
             <Link
               key={other.slug}

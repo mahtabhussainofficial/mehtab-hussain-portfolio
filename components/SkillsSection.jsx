@@ -38,13 +38,13 @@ export default function SkillsSection() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base">
                 The languages, frameworks, and infrastructure I use to ship
-                reliable web products.
+                reliable web products — tap any skill to see how I use it.
               </p>
             </div>
 
             <Link
               href="/#contact"
-              className="btn-sweep-outline group w-fit shrink-0 whitespace-nowrap px-6 py-3 text-sm"
+              className="btn-sweep-outline group hidden w-fit shrink-0 whitespace-nowrap px-6 py-3 text-sm sm:inline-flex"
             >
               <span>Start a project</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -76,7 +76,7 @@ export default function SkillsSection() {
                       setActiveSkill(null);
                     }
                   }}
-                  className={`grid items-start gap-5 py-7 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid-cols-[260px_1fr] md:gap-12 md:py-8 ${
+                  className={`grid items-start gap-4 py-6 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid-cols-[220px_1fr] md:gap-8 md:py-7 lg:grid-cols-[260px_1fr] lg:gap-12 lg:py-8 ${
                     isDimmed ? 'opacity-35' : 'opacity-100'
                   }`}
                 >
@@ -160,6 +160,17 @@ export default function SkillsSection() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Mobile Bottom CTA */}
+          <div className="mt-8 sm:hidden">
+            <Link
+              href="/#contact"
+              className="btn-sweep-outline group w-full px-7 py-3.5 text-sm"
+            >
+              <span>Start a project</span>
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
           </div>
         </motion.div>
       </div>

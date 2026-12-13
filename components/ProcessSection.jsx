@@ -22,11 +22,8 @@ export default function ProcessSection() {
         const el = containerRef.current;
         if (!el) return;
 
-        // Only run scroll-driven progression at md+ where sticky is active
-        if (window.innerWidth < 768) return;
-
         const rect = el.getBoundingClientRect();
-        const stickyTop = 80; // matches top-20
+        const stickyTop = window.innerWidth < 640 ? 56 : 80; // matches top-14 on mobile, top-20 on sm+
         const scrollableDistance = rect.height - (window.innerHeight - stickyTop);
 
         if (scrollableDistance <= 0) return;
@@ -59,30 +56,30 @@ export default function ProcessSection() {
     <section
       id="process"
       ref={containerRef}
-      className="section-divider relative scroll-mt-24 py-16 sm:py-20 md:h-[230vh] md:py-0"
+      className="section-divider relative h-[200vh] scroll-mt-16 py-0 sm:scroll-mt-24 lg:h-[210vh]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 md:sticky md:top-20 md:flex md:min-h-[calc(100vh-5rem)] md:flex-col md:justify-center lg:px-8">
+      <div className="sticky top-14 mx-auto max-w-6xl px-4 py-3 sm:top-20 sm:px-6 sm:py-8 lg:flex lg:min-h-[calc(100vh-5rem)] lg:flex-col lg:justify-center lg:px-8 lg:py-6">
         {/* Header */}
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
-            <p className="text-xs font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231] sm:text-xs">
               Workflow
             </p>
           </div>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
+          <h2 className="mt-1 font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:mt-3 sm:text-4xl">
             How I build systems.
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base">
+          <p className="mt-1 hidden text-xs leading-relaxed text-neutral-600 dark:text-zinc-400 sm:mt-3 sm:block sm:text-base">
             Scroll down to step through the delivery cycle from scoping to
             production launch.
           </p>
         </div>
 
         {/* Interactive Connected Progress Track */}
-        <div className="mt-10 md:mt-12">
-          {/* Horizontal Track Line (Driven Smoothly by Scroll) */}
-          <div className="relative hidden md:block">
+        <div className="mt-3.5 sm:mt-8 lg:mt-9">
+          {/* Horizontal Track Line (Driven Smoothly by Scroll on all screens) */}
+          <div className="relative">
             <div className="h-[2px] w-full bg-neutral-200 dark:bg-white/[0.08]" />
             <div
               style={{ width: `${progress * 100}%` }}
@@ -90,8 +87,8 @@ export default function ProcessSection() {
             />
           </div>
 
-          {/* 4 Phase Nodes */}
-          <div className="grid grid-cols-2 gap-4 md:-mt-[9px] md:grid-cols-4 md:gap-6">
+          {/* 4 Phase Nodes (Clean numbered step pills on mobile/tablet, full nodes on lg+) */}
+          <div className="-mt-[9px] grid grid-cols-4 gap-2 sm:gap-4 lg:gap-6">
             {workflowSteps.map((item, index) => {
               const isActive = activeIndex === index;
               const isPassed = index <= activeIndex;
@@ -107,7 +104,7 @@ export default function ProcessSection() {
                   className="group text-left focus:outline-none"
                 >
                   {/* Node Dot on Track */}
-                  <div className="hidden items-center md:flex">
+                  <div className="flex items-center">
                     <span
                       className={`h-4 w-4 rounded-full border-2 transition-all duration-300 ${
                         isActive
@@ -119,13 +116,23 @@ export default function ProcessSection() {
                     />
                   </div>
 
-                  <div
-                    className={`mt-0 rounded-2xl border p-4 transition-all duration-200 md:mt-4 md:border-0 md:bg-transparent md:p-0 md:dark:bg-transparent ${
-                      isActive
-                        ? 'border-[#9CE231] bg-white dark:border-[#9CE231]/60 dark:bg-[#0f1015]'
-                        : 'border-neutral-200 bg-white/60 dark:border-white/[0.06] dark:bg-[#0f1015]/60'
-                    }`}
-                  >
+                  {/* Mobile / Tablet Compact Step Pill (No truncated text) */}
+                  <div className="mt-1.5 lg:hidden">
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 font-mono text-[10px] font-bold transition-colors sm:px-2.5 sm:text-[11px] ${
+                        isActive
+                          ? 'bg-[#9CE231] text-[#0A0A0A]'
+                          : isPassed
+                          ? 'bg-[#9CE231]/15 text-[#5C8D12] dark:text-[#9CE231]'
+                          : 'bg-neutral-100 text-neutral-500 dark:bg-white/[0.05] dark:text-zinc-400'
+                      }`}
+                    >
+                      Phase 0{index + 1}
+                    </span>
+                  </div>
+
+                  {/* Desktop Full Node Label */}
+                  <div className="mt-4 hidden lg:block">
                     <p
                       className={`text-xs font-semibold transition-colors ${
                         isActive
@@ -136,7 +143,7 @@ export default function ProcessSection() {
                       {item.phase}
                     </p>
                     <h3
-                      className={`mt-1 font-display text-base font-bold tracking-tight transition-colors sm:text-lg ${
+                      className={`mt-1 font-display text-lg font-bold tracking-tight transition-colors ${
                         isActive
                           ? 'text-[#0A0A0A] dark:text-white'
                           : 'text-neutral-500 group-hover:text-[#0A0A0A] dark:text-zinc-400 dark:group-hover:text-white'
@@ -152,7 +159,7 @@ export default function ProcessSection() {
         </div>
 
         {/* Active Phase Stage */}
-        <div className="mt-8 rounded-3xl border border-neutral-200 bg-white p-7 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-10">
+        <div className="mt-3 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#0f1015] sm:mt-6 sm:rounded-3xl sm:p-8 lg:mt-7">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentStep.title}
@@ -160,16 +167,16 @@ export default function ProcessSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.24, ease: EASE }}
-              className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
+              className="grid items-center gap-3.5 sm:gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"
             >
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231] sm:text-xs">
                   {currentStep.phase}
                 </p>
-                <h3 className="mt-2.5 font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:text-3xl">
+                <h3 className="mt-1 font-display text-lg font-extrabold tracking-tight text-[#0A0A0A] dark:text-white sm:mt-2.5 sm:text-3xl">
                   {currentStep.title}
                 </h3>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base sm:leading-7">
+                <p className="mt-1.5 max-w-xl text-xs leading-snug text-neutral-600 dark:text-zinc-400 sm:mt-3 sm:text-base sm:leading-7">
                   {currentStep.description}
                 </p>
               </div>
@@ -178,9 +185,9 @@ export default function ProcessSection() {
                 {currentStep.checkpoints.map((point) => (
                   <li
                     key={point}
-                    className="flex items-center gap-3 py-3.5 text-sm font-medium text-neutral-700 dark:text-zinc-200"
+                    className="flex items-center gap-2 py-2 text-[11px] font-medium text-neutral-700 dark:text-zinc-200 sm:gap-3 sm:py-3.5 sm:text-sm"
                   >
-                    <Check className="h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
+                    <Check className="h-3.5 w-3.5 shrink-0 text-[#5C8D12] dark:text-[#9CE231] sm:h-4 sm:w-4" />
                     <span>{point}</span>
                   </li>
                 ))}

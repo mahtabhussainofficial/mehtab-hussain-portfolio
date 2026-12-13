@@ -79,7 +79,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-neutral-200/80 bg-[#FAFAFA]/85 backdrop-blur-xl transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#050507]/85">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
         {/* Left: Clean Brand Wordmark */}
         <Link
           href="/#home"
@@ -87,7 +87,7 @@ export default function Navbar() {
             setActiveSection('home');
             setMobileOpen(false);
           }}
-          className="flex shrink-0 items-baseline gap-0.5 text-base font-bold tracking-tight text-[#0A0A0A] transition-opacity hover:opacity-85 dark:text-white"
+          className="flex shrink-0 items-baseline gap-0.5 text-sm font-bold tracking-tight text-[#0A0A0A] transition-opacity hover:opacity-85 dark:text-white sm:text-base"
           aria-label="Mehtab Hussain — Home"
         >
           <span>Mehtab Hussain</span>
@@ -97,7 +97,7 @@ export default function Navbar() {
         {/* Center: Clean Links with Active & Hover Underline */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-0.5 md:flex lg:gap-1"
         >
           {navLinks.map((link) => {
             const active = isLinkActive(link);
@@ -107,7 +107,7 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setActiveSection(link.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 hover:bg-neutral-900/[0.05] hover:text-[#0A0A0A] dark:hover:bg-white/[0.07] dark:hover:text-white ${
+                className={`group relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 hover:bg-neutral-900/[0.05] hover:text-[#0A0A0A] dark:hover:bg-white/[0.07] dark:hover:text-white lg:px-4 ${
                   active
                     ? 'text-[#0A0A0A] dark:text-white'
                     : 'text-neutral-600 dark:text-zinc-400'
@@ -116,7 +116,7 @@ export default function Navbar() {
                 <span className="relative z-10">{link.label}</span>
                 <span
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-4 bottom-1 h-[2px] origin-left rounded-full bg-[#9CE231] transition-transform duration-200 ${
+                  className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] origin-left rounded-full bg-[#9CE231] transition-transform duration-200 lg:inset-x-4 ${
                     active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
@@ -125,13 +125,13 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Right: Theme Toggle + Larger Contact CTA + Mobile Trigger */}
-        <div className="flex shrink-0 items-center gap-3">
+        {/* Right: Theme Toggle + Desktop Contact CTA + Mobile Trigger */}
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <ThemeToggle />
 
           <Link
             href="/#contact"
-            className="btn-sweep-primary group hidden px-6 py-2.5 text-sm sm:inline-flex"
+            className="btn-sweep-primary group hidden px-6 py-2.5 text-sm md:inline-flex"
           >
             <span>Contact</span>
             <ArrowUpRight className="h-4 w-4 stroke-[2.25] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -143,7 +143,7 @@ export default function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-900 transition-colors hover:border-[#9CE231] dark:border-white/10 dark:bg-[#111111] dark:text-zinc-200 dark:hover:border-[#9CE231] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-900 transition-colors hover:border-[#9CE231] dark:border-white/10 dark:bg-[#111111] dark:text-zinc-200 dark:hover:border-[#9CE231] sm:h-10 sm:w-10 md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

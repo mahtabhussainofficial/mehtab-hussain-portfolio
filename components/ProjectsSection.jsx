@@ -34,14 +34,14 @@ export default function ProjectsSection() {
                 Recent Projects.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base">
-                Hover any card to inspect the project brief and stack, or click
-                to open the full case study.
+                Explore recent builds — tap any project to read the full case
+                study.
               </p>
             </div>
 
             <Link
               href="/#contact"
-              className="btn-sweep-outline group w-fit shrink-0 whitespace-nowrap px-6 py-3 text-sm"
+              className="btn-sweep-outline group hidden w-fit shrink-0 whitespace-nowrap px-6 py-3 text-sm sm:inline-flex"
             >
               <span>Discuss a project</span>
               <span
@@ -63,101 +63,171 @@ export default function ProjectsSection() {
                 <Link
                   key={project.slug}
                   href={`/projects/${project.slug}`}
-                  className="dev-card group relative block h-[390px] overflow-hidden rounded-3xl sm:h-[405px]"
+                  className="dev-card group relative block overflow-hidden rounded-3xl lg:h-[405px]"
                 >
-                  {/* DEFAULT STATE */}
-                  <div className="absolute inset-0 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-none group-hover:-translate-y-4 group-hover:scale-[0.98] group-hover:opacity-0">
-                    {/* Edge-to-Edge Top Image with Curved Bottom */}
-                    <div className="relative h-[245px] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12] sm:h-[260px]">
+                  {/* MOBILE / TABLET (< lg): Always-readable natural-height card */}
+                  <div className="flex flex-col lg:hidden">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12]">
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                        className="object-cover object-center"
                       />
-
                       <div
                         aria-hidden="true"
                         className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent"
                       />
-
-                      <div className="absolute inset-x-5 top-4 flex items-center justify-between gap-3">
-                        <span className="font-display text-sm font-bold tracking-tight text-white">
-                          {project.title}
+                      <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-3">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9CE231]">
+                          {subCat}
                         </span>
-                        <span className="rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
+                        <span className="rounded-full border border-white/20 bg-black/55 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
                           {project.filterGroup}
                         </span>
                       </div>
                     </div>
 
-                    {/* Clean Bottom Strip (No Duplicate Title / No Cluttered Pills) */}
-                    <div className="flex flex-1 items-center justify-between gap-4 px-6 py-5">
-                      <div className="min-w-0">
-                        <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231]">
-                          {subCat}
-                        </p>
-                        <h3 className="mt-1 truncate font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
+                    <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
+                      <div>
+                        <h3 className="font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
                           {project.title}
                         </h3>
-                        <p className="mt-1 truncate text-xs text-neutral-500 dark:text-zinc-400">
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400">
                           {project.shortDesc}
                         </p>
+                        <div className="mt-3.5 flex flex-wrap gap-1.5">
+                          {project.techStack.slice(0, 4).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-full border border-neutral-200 bg-neutral-50 px-2.5 py-0.5 font-mono text-[11px] font-medium text-neutral-700 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-300"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
 
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#9CE231] text-[#0A0A0A]">
-                        <ArrowUpRight className="h-5 w-5 stroke-[2.25]" />
-                      </span>
+                      <div className="flex items-center justify-between border-t border-neutral-200 pt-3.5 text-xs font-bold text-[#5C8D12] dark:border-white/[0.06] dark:text-[#9CE231]">
+                        <span>View Case Study</span>
+                        <ArrowUpRight className="h-4 w-4 stroke-[2.25]" />
+                      </div>
                     </div>
                   </div>
 
-                  {/* HOVER STATE (Silky Staggered Reveal) */}
-                  <div className="pointer-events-none absolute inset-0 flex translate-y-5 flex-col justify-between p-6 opacity-0 transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 sm:p-7">
-                    <div>
-                      <div className="flex items-center justify-between gap-3 border-b border-neutral-200 pb-4 dark:border-white/[0.08]">
-                        <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231]">
-                          {subCat}
-                        </span>
-                        <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300">
-                          {project.filterGroup}
-                        </span>
+                  {/* LAPTOP / DESKTOP (lg+): Default State + Silky Hover Reveal */}
+                  <div className="hidden lg:block">
+                    {/* DEFAULT STATE */}
+                    <div className="absolute inset-0 flex flex-col justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-none group-hover:-translate-y-4 group-hover:scale-[0.98] group-hover:opacity-0">
+                      {/* Edge-to-Edge Top Image with Curved Bottom */}
+                      <div className="relative h-[260px] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12]">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          sizes="50vw"
+                          className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                        />
+
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent"
+                        />
+
+                        <div className="absolute inset-x-5 top-4 flex items-center justify-between gap-3">
+                          <span className="font-display text-sm font-bold tracking-tight text-white">
+                            {project.title}
+                          </span>
+                          <span className="rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
+                            {project.filterGroup}
+                          </span>
+                        </div>
                       </div>
 
-                      <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
-                        {project.title}
-                      </h3>
+                      {/* Clean Bottom Strip */}
+                      <div className="flex flex-1 items-center justify-between gap-4 px-6 py-5">
+                        <div className="min-w-0">
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231]">
+                            {subCat}
+                          </p>
+                          <h3 className="mt-1 truncate font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
+                            {project.title}
+                          </h3>
+                          <p className="mt-1 truncate text-xs text-neutral-500 dark:text-zinc-400">
+                            {project.shortDesc}
+                          </p>
+                        </div>
 
-                      <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300">
-                        {project.shortDesc}
-                      </p>
-
-                      <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-neutral-500 dark:text-zinc-400">
-                        {project.problemSolved}
-                      </p>
+                        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#9CE231] text-[#0A0A0A]">
+                          <ArrowUpRight className="h-5 w-5 stroke-[2.25]" />
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap gap-2">
-                        {project.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 font-mono text-[11px] font-medium text-neutral-800 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-200"
-                          >
-                            {tech}
+                    {/* HOVER STATE */}
+                    <div className="pointer-events-none absolute inset-0 flex translate-y-5 flex-col justify-between p-7 opacity-0 transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
+                      <div>
+                        <div className="flex items-center justify-between gap-3 border-b border-neutral-200 pb-4 dark:border-white/[0.08]">
+                          <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231]">
+                            {subCat}
                           </span>
-                        ))}
+                          <span className="rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-zinc-300">
+                            {project.filterGroup}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
+                          {project.title}
+                        </h3>
+
+                        <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300">
+                          {project.shortDesc}
+                        </p>
+
+                        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-neutral-500 dark:text-zinc-400">
+                          {project.problemSolved}
+                        </p>
                       </div>
 
-                      <div className="btn-sweep-primary w-full py-3 text-xs sm:text-sm">
-                        <span>View Case Study</span>
-                        <ArrowUpRight className="h-4 w-4 stroke-[2.25]" />
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap gap-2">
+                          {project.techStack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 font-mono text-[11px] font-medium text-neutral-800 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-200"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="btn-sweep-primary w-full py-3 text-sm">
+                          <span>View Case Study</span>
+                          <ArrowUpRight className="h-4 w-4 stroke-[2.25]" />
+                        </div>
                       </div>
                     </div>
                   </div>
                 </Link>
               );
             })}
+          </div>
+
+          {/* Mobile Bottom CTA */}
+          <div className="mt-8 sm:hidden">
+            <Link
+              href="/#contact"
+              className="btn-sweep-outline group w-full px-7 py-3.5 text-sm"
+            >
+              <span>Discuss a project</span>
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
           </div>
         </motion.div>
       </div>

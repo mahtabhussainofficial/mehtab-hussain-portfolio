@@ -72,10 +72,10 @@ export default function AboutSection() {
             </div>
 
             {/* Dual Pill CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <Link
                 href="/#contact"
-                className="btn-sweep-primary group px-7 py-3.5 text-sm"
+                className="btn-sweep-primary group w-full px-7 py-3.5 text-sm sm:w-auto"
               >
                 <span>Work With Me</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -85,7 +85,7 @@ export default function AboutSection() {
                 href={profileData.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-sweep-outline px-6 py-3.5 text-sm"
+                className="btn-sweep-outline w-full px-6 py-3.5 text-sm sm:w-auto"
               >
                 <Github className="h-4 w-4" />
                 <span>GitHub</span>
@@ -93,14 +93,14 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Right Column: Single-Row Tabs + One Clean Card */}
+          {/* Right Column: Responsive Tab Bar + One Clean Card */}
           <div className="min-w-0">
-            {/* Single-Row Tab Bar */}
-            <div className="max-w-full overflow-x-auto pb-2">
+            {/* 2x2 Grid on Mobile (all tabs visible), Single-Row Pill Bar on sm+ */}
+            <div className="pb-2">
               <div
                 role="tablist"
                 aria-label="About section tabs"
-                className="inline-flex flex-nowrap items-center gap-1 whitespace-nowrap rounded-full border border-neutral-200 bg-white p-1.5 dark:border-white/[0.08] dark:bg-[#0f1015]"
+                className="grid grid-cols-2 gap-1.5 rounded-2xl border border-neutral-200 bg-white p-1.5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:inline-flex sm:flex-nowrap sm:items-center sm:gap-1 sm:rounded-full"
               >
                 {tabs.map((tab) => {
                   const Icon = tab.icon;
@@ -112,7 +112,7 @@ export default function AboutSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors sm:shrink-0 sm:rounded-full sm:px-3.5 sm:py-2 ${
                         isActive
                           ? 'text-[#0A0A0A]'
                           : 'text-neutral-600 hover:text-[#0A0A0A] dark:text-zinc-400 dark:hover:text-white'
@@ -122,7 +122,7 @@ export default function AboutSection() {
                         <motion.span
                           layoutId="about-active-tab"
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                          className="absolute inset-0 rounded-full bg-[#9CE231]"
+                          className="absolute inset-0 rounded-xl bg-[#9CE231] sm:rounded-full"
                         />
                       )}
                       <Icon className="relative z-10 h-3.5 w-3.5 shrink-0" />
@@ -134,7 +134,7 @@ export default function AboutSection() {
             </div>
 
             {/* Single Clean Content Card */}
-            <div className="mt-3 rounded-2xl border border-neutral-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8">
+            <div className="mt-3 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8">
               <AnimatePresence mode="wait">
                 {activeTab === 'overview' && (
                   <motion.div
