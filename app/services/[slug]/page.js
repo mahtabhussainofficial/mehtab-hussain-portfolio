@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   Clock,
 } from 'lucide-react';
-import { servicesData } from '@/data/portfolioData';
+import { SITE_URL, profileData, servicesData } from '@/data/portfolioData';
 
 export function generateStaticParams() {
   return servicesData.map((service) => ({
@@ -51,8 +51,45 @@ export default async function ServiceDetailPage({ params }) {
     .filter((s) => s.slug !== service.slug)
     .slice(0, 3);
 
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: service.title,
+        description: service.fullDesc,
+        url: `${SITE_URL}/services/${service.slug}`,
+        image: `${SITE_URL}${service.image}`,
+        provider: { '@type': 'Person', name: profileData.name, url: SITE_URL },
+        areaServed: 'Worldwide',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: `${SITE_URL}/#services`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: service.title,
+            item: `${SITE_URL}/services/${service.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       {/* Top Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-5 dark:border-white/[0.08]">
         <Link

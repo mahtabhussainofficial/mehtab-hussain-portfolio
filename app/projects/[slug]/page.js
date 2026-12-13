@@ -9,7 +9,7 @@ import {
   Github,
 } from 'lucide-react';
 import CaseStudyNav from '@/components/CaseStudyNav';
-import { projectsData } from '@/data/portfolioData';
+import { SITE_URL, profileData, projectsData } from '@/data/portfolioData';
 
 export function generateStaticParams() {
   return projectsData.map((project) => ({
@@ -59,8 +59,47 @@ export default async function ProjectDetailPage({ params }) {
     .filter((p) => p.slug !== project.slug)
     .slice(0, 3);
 
+  const projectJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: project.title,
+        description: project.fullOverview,
+        applicationCategory: 'WebApplication',
+        operatingSystem: 'Web',
+        url: `${SITE_URL}/projects/${project.slug}`,
+        image: `${SITE_URL}${project.image}`,
+        author: { '@type': 'Person', name: profileData.name, url: SITE_URL },
+        keywords: project.techStack.join(', '),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Projects',
+            item: `${SITE_URL}/#projects`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: project.title,
+            item: `${SITE_URL}/projects/${project.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+      />
       {/* Top Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-5 dark:border-white/[0.08]">
         <Link

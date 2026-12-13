@@ -10,10 +10,20 @@ import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
 import {
   SITE_URL,
+  aboutData,
   profileData,
   servicesData,
   techStackGroups,
 } from '@/data/portfolioData';
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FAFAFA' },
+    { media: '(prefers-color-scheme: dark)', color: '#050507' },
+  ],
+};
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -89,8 +99,25 @@ const structuredData = {
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Lahore',
+        addressRegion: 'Punjab',
         addressCountry: 'PK',
       },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'AbramSoft (Pvt) Ltd',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Virtual University of Pakistan',
+      },
+      hasCredential: aboutData.certifications.map((cert) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: cert.title,
+        recognizedBy: {
+          '@type': 'Organization',
+          name: cert.issuer,
+        },
+      })),
       sameAs: [profileData.github, profileData.linkedin],
       knowsAbout: techStackGroups.flatMap((group) => group.items),
       makesOffer: servicesData.map((service) => ({
@@ -104,12 +131,49 @@ const structuredData = {
       })),
     },
     {
+      '@type': 'ProfilePage',
+      '@id': `${SITE_URL}/#profilepage`,
+      url: SITE_URL,
+      name: `${profileData.name} — ${profileData.role}`,
+      mainEntity: { '@id': `${SITE_URL}/#person` },
+    },
+    {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: `${profileData.name} — ${profileData.role}`,
       description: profileData.tagline,
       publisher: { '@id': `${SITE_URL}/#person` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What services does Mehtab Hussain offer?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Mehtab Hussain offers Web Design, Full-Stack Application Development, Next.js & React Web Development, Custom Software Development in Python/FastAPI/Flask, and Business Analytics.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What technologies does Mehtab Hussain specialize in?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Core technologies include Next.js, React, JavaScript, Tailwind CSS on the frontend, and Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, Docker, and Microsoft Azure on the backend.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Where is Mehtab Hussain based and does he work remotely?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Mehtab Hussain is based in Lahore, Pakistan (UTC+5) and works remotely with startups and businesses worldwide on freelance and contract projects.',
+          },
+        },
+      ],
     },
   ],
 };
