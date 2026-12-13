@@ -55,16 +55,26 @@ export default function ProjectsSection() {
 
           {/* 2-Column Balanced Cards */}
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {projectsData.map((project) => {
+            {projectsData.map((project, index) => {
               const subCat =
                 project.category.split('·')[1]?.trim() || project.filterGroup;
 
               return (
-                <Link
+                <motion.div
                   key={project.slug}
-                  href={`/projects/${project.slug}`}
-                  className="dev-card group relative block overflow-hidden rounded-3xl lg:h-[405px]"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: (index % 2) * 0.1,
+                    ease: EASE,
+                  }}
                 >
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="dev-card group relative block overflow-hidden rounded-3xl lg:h-[405px]"
+                  >
                   {/* MOBILE / TABLET (< lg): Always-readable natural-height card */}
                   <div className="flex flex-col lg:hidden">
                     <div className="relative aspect-[16/10] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12]">
@@ -109,7 +119,7 @@ export default function ProjectsSection() {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between border-t border-neutral-200 pt-3.5 text-xs font-bold text-[#5C8D12] dark:border-white/[0.06] dark:text-[#9CE231]">
+                      <div className="flex items-center justify-between border-t border-neutral-200 pt-3.5 text-xs font-bold text-[#456E09] dark:border-white/[0.06] dark:text-[#9CE231]">
                         <span>View Case Study</span>
                         <ArrowUpRight className="h-4 w-4 stroke-[2.25]" />
                       </div>
@@ -209,7 +219,8 @@ export default function ProjectsSection() {
                       </div>
                     </div>
                   </div>
-                </Link>
+                  </Link>
+                </motion.div>
               );
             })}
           </div>

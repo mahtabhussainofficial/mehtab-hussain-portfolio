@@ -1,35 +1,34 @@
 import Link from 'next/link';
-import { Github, Linkedin, Mail, MessageSquare } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import { profileData } from '@/data/portfolioData';
 
 export default function Footer() {
-  const whatsappClean = profileData.whatsapp.replace(/[^0-9]/g, '');
-
   return (
-    <footer className="mt-12 overflow-hidden border-t border-neutral-200 bg-[#FAFAFA] pb-12 pt-8 transition-colors duration-300 dark:border-white/[0.08] dark:bg-[#050507]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Giant Outlined Watermark Name (Ditto of Reference) */}
-        <div className="pb-8 pt-2 sm:pb-12">
-          <svg
-            viewBox="0 0 960 110"
-            textRendering="geometricPrecision"
-            className="h-auto max-h-[140px] w-full select-none"
-            aria-hidden="true"
+    <footer className="mt-16 overflow-hidden border-t border-neutral-200 bg-[#FAFAFA] pb-10 pt-10 transition-colors duration-300 dark:border-white/[0.08] dark:bg-[#050507]">
+      {/* Giant Full-Bleed Outlined Name */}
+      <div className="mx-auto max-w-7xl px-4 pb-8 pt-2 sm:px-6 sm:pb-12 lg:px-8">
+        <svg
+          viewBox="0 0 1200 175"
+          textRendering="geometricPrecision"
+          className="h-auto max-h-[240px] w-full select-none"
+          aria-hidden="true"
+        >
+          <text
+            x="50%"
+            y="54%"
+            dominantBaseline="central"
+            textAnchor="middle"
+            fill="none"
+            strokeWidth="1.6"
+            style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
+            className="stroke-neutral-900/20 text-[122px] font-extrabold uppercase tracking-[-0.03em] dark:stroke-white/[0.22]"
           >
-            <text
-              x="50%"
-              y="55%"
-              dominantBaseline="central"
-              textAnchor="middle"
-              fill="none"
-              strokeWidth="1.2"
-              style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
-              className="stroke-neutral-900/15 text-[80px] font-extrabold tracking-tight dark:stroke-white/[0.16]"
-            >
-              Mehtab Hussain
-            </text>
-          </svg>
-        </div>
+            Mehtab Hussain
+          </text>
+        </svg>
+      </div>
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
         {/* 3-Column Grid */}
         <div className="grid items-start gap-8 md:grid-cols-2 lg:grid-cols-[1.4fr_1.6fr_1fr] lg:gap-10">
@@ -48,14 +47,6 @@ export default function Footer() {
                 className="w-fit transition-colors hover:text-[#456E09] dark:hover:text-[#9CE231]"
               >
                 {profileData.email}
-              </a>
-              <a
-                href={`https://wa.me/${whatsappClean}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-fit transition-colors hover:text-[#456E09] dark:hover:text-[#9CE231]"
-              >
-                {profileData.whatsapp}
               </a>
             </div>
           </div>
@@ -141,16 +132,6 @@ export default function Footer() {
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-400 hover:text-[#0A0A0A] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white sm:h-11 sm:w-11"
               >
                 <Linkedin className="h-4 w-4" />
-              </a>
-
-              <a
-                href={`https://wa.me/${whatsappClean}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-400 hover:text-[#0A0A0A] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white sm:h-11 sm:w-11"
-              >
-                <MessageSquare className="h-4 w-4" />
               </a>
 
               <a

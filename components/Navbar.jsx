@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import ThemeToggle from '@/components/ThemeToggle';
 
@@ -19,6 +19,13 @@ export default function Navbar() {
   const pathname = usePathname();
   const [activeSection, setActiveSection] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     setMobileOpen(false);
@@ -80,24 +87,46 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-neutral-200/80 bg-[#FAFAFA]/85 backdrop-blur-xl transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#050507]/85">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
-        {/* Left: Clean Brand Wordmark */}
+        {/* Left: Bespoke Editorial Developer Wordmark */}
         <Link
           href="/#home"
           onClick={() => {
             setActiveSection('home');
             setMobileOpen(false);
           }}
-          className="flex shrink-0 items-baseline gap-0.5 text-sm font-bold tracking-tight text-[#0A0A0A] transition-opacity hover:opacity-85 dark:text-white sm:text-base"
+          className="group flex shrink-0 items-center gap-2 text-sm font-bold tracking-tight text-[#0A0A0A] dark:text-white sm:text-base"
           aria-label="Mehtab Hussain — Home"
         >
-          <span>Mehtab Hussain</span>
-          <span className="text-lg font-extrabold leading-none text-[#9CE231]">.</span>
+          <svg
+            viewBox="0 0 28 24"
+            fill="none"
+            className="h-5 w-6 shrink-0 transition-transform duration-300 group-hover:scale-105"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 19L8.5 5H12L5.5 19H2Z"
+              className="fill-[#456E09] dark:fill-[#9CE231]"
+            />
+            <path
+              d="M11 19L17.5 5H21L14.5 19H11Z"
+              className="fill-[#0A0A0A] dark:fill-white"
+            />
+            <circle
+              cx="23.5"
+              cy="16.5"
+              r="2.5"
+              className="fill-[#456E09] dark:fill-[#9CE231]"
+            />
+          </svg>
+          <span className="font-display text-base font-extrabold tracking-[-0.03em] sm:text-lg">
+            mehtab<span className="text-[#456E09] dark:text-[#9CE231]">.</span>
+          </span>
         </Link>
 
-        {/* Center: Clean Links with Active & Hover Underline */}
+        {/* Center: Clean Links with Background Active Pill & Hover */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-0.5 md:flex lg:gap-1"
+          className="hidden items-center gap-1 md:flex lg:gap-1.5"
         >
           {navLinks.map((link) => {
             const active = isLinkActive(link);
@@ -107,19 +136,21 @@ export default function Navbar() {
                 href={link.href}
                 onClick={() => setActiveSection(link.id)}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative rounded-full px-3 py-2 text-sm font-medium transition-colors duration-200 hover:bg-neutral-900/[0.05] hover:text-[#0A0A0A] dark:hover:bg-white/[0.07] dark:hover:text-white lg:px-4 ${
+                className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 lg:px-4 ${
                   active
                     ? 'text-[#0A0A0A] dark:text-white'
-                    : 'text-neutral-600 dark:text-zinc-400'
+                    : 'text-neutral-600 hover:bg-neutral-900/[0.06] hover:text-[#0A0A0A] dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white'
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-neutral-900/[0.08] dark:bg-white/[0.11]"
+                  />
+                )}
                 <span className="relative z-10">{link.label}</span>
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-3 bottom-1 h-[2px] origin-left rounded-full bg-[#9CE231] transition-transform duration-200 lg:inset-x-4 ${
-                    active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
-                />
               </Link>
             );
           })}
@@ -196,6 +227,13 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Scroll Completion Progress Line */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#9CE231]/85"
+      />
     </header>
   );
 }

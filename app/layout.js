@@ -115,7 +115,6 @@ const structuredData = {
       url: SITE_URL,
       image: `${SITE_URL}${profileData.avatar}`,
       email: `mailto:${profileData.email}`,
-      telephone: profileData.whatsapp,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Lahore',

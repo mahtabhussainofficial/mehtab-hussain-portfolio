@@ -11,7 +11,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  MessageSquare,
 } from 'lucide-react';
 import { profileData, servicesData } from '@/data/portfolioData';
 
@@ -24,7 +23,6 @@ const serviceOptions = [
 ];
 
 export default function ContactSection() {
-  const whatsappClean = profileData.whatsapp.replace(/[^0-9]/g, '');
   const [copied, setCopied] = useState(false);
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -116,10 +114,6 @@ export default function ContactSection() {
     `Project Inquiry: ${formData.service} — ${formData.name || 'Client'}`
   )}&body=${encodeURIComponent(inquiryText)}`;
 
-  const whatsappHref = `https://wa.me/${whatsappClean}?text=${encodeURIComponent(
-    inquiryText
-  )}`;
-
   const progressPercent = ((step + 1) / TOTAL_STEPS) * 100;
 
   return (
@@ -135,7 +129,7 @@ export default function ContactSection() {
           transition={{ duration: 0.45, ease: EASE }}
           className="grid items-start gap-8 lg:grid-cols-[0.95fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8"
         >
-          {/* Intro Block (Top on Mobile, Left-Top on Laptop) */}
+          {/* Intro Block */}
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
             <div className="flex items-center gap-2.5">
               <span className="h-[2px] w-6 rounded-full bg-[#9CE231]" />
@@ -150,11 +144,11 @@ export default function ContactSection() {
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base sm:leading-7">
               Answer four quick steps to share your project brief, or reach out
-              directly via email or WhatsApp.
+              directly via email.
             </p>
           </div>
 
-          {/* Interactive Card (2nd on Mobile, Right Column on Laptop) */}
+          {/* Interactive One-by-One Card */}
           <div className="min-w-0 rounded-3xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             {submitted ? (
               <motion.div
@@ -176,7 +170,7 @@ export default function ContactSection() {
                   <span className="font-semibold text-[#0A0A0A] dark:text-white">
                     {formData.service}
                   </span>{' '}
-                  is pre-filled. Choose how you&apos;d like to send it:
+                  is pre-filled and ready to send:
                 </p>
 
                 <div className="mt-6 space-y-2 border-y border-neutral-200 py-4 text-xs text-neutral-600 dark:border-white/[0.08] dark:text-zinc-400">
@@ -200,15 +194,6 @@ export default function ContactSection() {
                     className="btn-sweep-primary w-full px-6 py-3 text-sm sm:w-auto"
                   >
                     <span>Send via Email</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-sweep-outline w-full px-6 py-3 text-sm sm:w-auto"
-                  >
-                    <span>Send via WhatsApp</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
@@ -433,9 +418,9 @@ export default function ContactSection() {
             )}
           </div>
 
-          {/* Direct Channels (Below Form on Mobile, Left-Bottom on Laptop) */}
+          {/* Direct Email & Socials (No WhatsApp) */}
           <div className="min-w-0 lg:col-start-1 lg:row-start-2">
-            <div className="divide-y divide-neutral-200 border-y border-neutral-200 dark:divide-white/[0.08] dark:border-white/[0.08]">
+            <div className="border-y border-neutral-200 dark:border-white/[0.08]">
               <button
                 type="button"
                 onClick={handleCopyEmail}
@@ -452,7 +437,7 @@ export default function ContactSection() {
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-neutral-500 transition-colors group-hover:text-[#456E09] dark:text-zinc-400 dark:group-hover:text-[#9CE231]">
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-neutral-600 transition-colors group-hover:text-[#456E09] dark:text-zinc-400 dark:group-hover:text-[#9CE231]">
                   {copied ? (
                     <>
                       <Check className="h-3.5 w-3.5 text-[#456E09] dark:text-[#9CE231]" />
@@ -468,26 +453,6 @@ export default function ContactSection() {
                   )}
                 </span>
               </button>
-
-              <a
-                href={`https://wa.me/${whatsappClean}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between py-4 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <MessageSquare className="h-4 w-4 shrink-0 text-[#456E09] dark:text-[#9CE231]" />
-                  <div>
-                    <p className="text-xs font-medium text-neutral-600 dark:text-zinc-400">
-                      WhatsApp &amp; Phone
-                    </p>
-                    <p className="text-sm font-semibold text-[#0A0A0A] dark:text-white">
-                      {profileData.whatsapp}
-                    </p>
-                  </div>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#456E09] dark:group-hover:text-[#9CE231]" />
-              </a>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center gap-5 text-sm font-medium text-neutral-600 dark:text-zinc-400">

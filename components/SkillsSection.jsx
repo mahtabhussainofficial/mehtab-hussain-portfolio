@@ -59,7 +59,7 @@ export default function SkillsSection() {
               setActiveSkill(null);
             }}
           >
-            {techStackGroups.map((group) => {
+            {techStackGroups.map((group, index) => {
               const isRowHovered = hoveredRow === group.category;
               const isDimmed = hoveredRow !== null && !isRowHovered;
               const rowActiveSkill =
@@ -68,8 +68,12 @@ export default function SkillsSection() {
                   : null;
 
               return (
-                <div
+                <motion.div
                   key={group.category}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: index * 0.06, ease: EASE }}
                   onMouseEnter={() => {
                     setHoveredRow(group.category);
                     if (!group.items.includes(activeSkill)) {
@@ -158,7 +162,7 @@ export default function SkillsSection() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

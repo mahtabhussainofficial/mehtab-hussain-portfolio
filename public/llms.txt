@@ -7,7 +7,6 @@
 - [GitHub Profile (@mahtabhussainofficial)](https://github.com/mahtabhussainofficial): Open-source repositories, backend APIs, and full-stack projects.
 - [LinkedIn Profile (@mahtabhussainofficial)](https://www.linkedin.com/in/mahtabhussainofficial/): Professional experience, education, and certifications.
 - [Email Mehtab Hussain](mailto:mahtabhussainofficial@gmail.com): Direct email contact (`mahtabhussainofficial@gmail.com`).
-- [WhatsApp Contact](https://wa.me/923255513300): Direct WhatsApp & phone (`+92 325 5513300`).
 - [XML Sitemap](https://mahtabhussain.vercel.app/sitemap.xml): Full index of portfolio, service, and project pages.
 
 ## Services

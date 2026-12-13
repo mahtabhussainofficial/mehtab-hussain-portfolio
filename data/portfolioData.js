@@ -12,7 +12,6 @@ export const profileData = {
   github: 'https://github.com/mahtabhussainofficial',
   linkedin: 'https://www.linkedin.com/in/mahtabhussainofficial/',
   email: 'mahtabhussainofficial@gmail.com',
-  whatsapp: '+92 325 5513300',
   avatar: '/images/mehtab-portrait.jpg',
   tagline:
     'Building scalable web applications, reliable backend APIs, and data-driven software tailored for growing businesses.',

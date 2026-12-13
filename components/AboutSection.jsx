@@ -100,7 +100,7 @@ export default function AboutSection() {
               <div
                 role="tablist"
                 aria-label="About section tabs"
-                className="grid grid-cols-2 gap-1.5 rounded-2xl border border-neutral-200 bg-white p-1.5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:inline-flex sm:flex-nowrap sm:items-center sm:gap-1 sm:rounded-full"
+                className="grid w-full grid-cols-2 gap-1.5 rounded-2xl border border-neutral-200 bg-white p-1.5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:grid-cols-4 sm:gap-1 sm:rounded-full"
               >
                 {tabs.map((tab) => {
                   const Icon = tab.icon;

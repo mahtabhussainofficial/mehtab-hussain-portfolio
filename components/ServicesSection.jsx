@@ -69,7 +69,14 @@ export default function ServicesSection() {
                 const showDesktopDetails = isHovered;
 
                 return (
-                  <div key={service.slug} className="group relative">
+                  <motion.div
+                    key={service.slug}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.4, delay: index * 0.06, ease: EASE }}
+                    className="group relative"
+                  >
                     {/* Mobile / Tablet (< lg): Tap to expand/preview in place */}
                     <div className="lg:hidden">
                       <button
@@ -224,7 +231,7 @@ export default function ServicesSection() {
                         </div>
                       </div>
                     </Link>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -290,7 +297,7 @@ export default function ServicesSection() {
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="mt-5 flex items-center gap-2 border-t border-neutral-200 pt-4 text-xs font-bold text-[#5C8D12] dark:border-white/[0.06] dark:text-[#9CE231]">
+                <div className="mt-5 flex items-center gap-2 border-t border-neutral-200 pt-4 text-xs font-bold text-[#456E09] dark:border-white/[0.06] dark:text-[#9CE231]">
                   <span>View full service scope</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
