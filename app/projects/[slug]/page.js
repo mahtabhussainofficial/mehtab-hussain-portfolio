@@ -26,8 +26,16 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${project.title} — Case Study | Mehtab Hussain`,
+    title: `${project.title} — Case Study`,
     description: project.shortDesc,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} — Case Study | Mehtab Hussain`,
+      description: project.shortDesc,
+      images: project.image ? [{ url: project.image, alt: project.title }] : [],
+    },
   };
 }
 

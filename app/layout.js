@@ -8,17 +8,121 @@ import ThemeProvider from '@/components/ThemeProvider';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
-import { profileData } from '@/data/portfolioData';
+import {
+  SITE_URL,
+  profileData,
+  servicesData,
+  techStackGroups,
+} from '@/data/portfolioData';
 
 export const metadata = {
-  title: `${profileData.name} — ${profileData.role}`,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${profileData.name} — ${profileData.role}`,
+    template: `%s | ${profileData.name}`,
+  },
   description: profileData.tagline,
+  keywords: [
+    'Mehtab Hussain',
+    'Full-Stack Web Developer',
+    'Freelance Web Developer',
+    'Next.js Developer',
+    'React Developer',
+    'FastAPI Developer',
+    'Python Backend Developer',
+    'PostgreSQL',
+    'Web Development Lahore',
+  ],
+  authors: [{ name: profileData.name, url: profileData.github }],
+  creator: profileData.name,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: profileData.name,
+    title: `${profileData.name} — ${profileData.role}`,
+    description: profileData.tagline,
+    images: [
+      {
+        url: profileData.avatar,
+        width: 800,
+        height: 800,
+        alt: `${profileData.name} — ${profileData.role}`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${profileData.name} — ${profileData.role}`,
+    description: profileData.tagline,
+    images: [profileData.avatar],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: profileData.name,
+      jobTitle: profileData.role,
+      description: profileData.tagline,
+      url: SITE_URL,
+      image: `${SITE_URL}${profileData.avatar}`,
+      email: `mailto:${profileData.email}`,
+      telephone: profileData.whatsapp,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Lahore',
+        addressCountry: 'PK',
+      },
+      sameAs: [profileData.github, profileData.linkedin],
+      knowsAbout: techStackGroups.flatMap((group) => group.items),
+      makesOffer: servicesData.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.shortDesc,
+          url: `${SITE_URL}/services/${service.slug}`,
+        },
+      })),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: `${profileData.name} — ${profileData.role}`,
+      description: profileData.tagline,
+      publisher: { '@id': `${SITE_URL}/#person` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="relative min-h-screen font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+
         {/* Top subtle ambient radial glow */}
         <div
           aria-hidden="true"

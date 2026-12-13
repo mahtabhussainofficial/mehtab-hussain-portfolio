@@ -1,0 +1,33 @@
+# Mehtab Hussain — Full-Stack Web Developer
+
+> Full-Stack Web Developer based in Lahore, Pakistan (UTC+5), building scalable web applications, RESTful APIs, and data-driven software for startups and growing businesses worldwide.
+
+## Profile
+- **Name:** Mehtab Hussain
+- **Role:** Full-Stack Web Developer
+- **Location:** Lahore, Pakistan (UTC+5)
+- **Availability:** Available for Freelance & Contract Projects
+- **Email:** mahtabhussainofficial@gmail.com
+- **Phone / WhatsApp:** +92 325 5513300
+- **GitHub:** https://github.com/mahtabhussainofficial
+- **LinkedIn:** https://www.linkedin.com/in/mahtabhussainofficial/
+
+## Services
+- **Web Design** (`/services/web-design`): Modern, responsive UI/UX design built for clarity, conversion, and accessibility.
+- **Application Development** (`/services/application-development`): Full-stack web applications with authentication, role-based access, and database modeling.
+- **Web Development** (`/services/web-development`): Fast, SEO-ready websites and frontends using Next.js, React.js, and Tailwind CSS.
+- **Custom Software Development** (`/services/custom-software-development`): Tailored backend systems, automation utilities, and internal business tools in Python, FastAPI, and Flask.
+- **Business Analytics** (`/services/business-analytics`): Data cleaning, exploratory analysis, and visual reporting dashboards using Python, Pandas, and NumPy.
+
+## Featured Projects
+- **Gupshup** (`/projects/gupshup`): Full-stack social discussion platform built with FastAPI, PostgreSQL, SQLAlchemy, and Docker.
+- **Business Expense Tracker** (`/projects/business-expense-tracker`): Role-based business finance tracking app built with Flask, SQLAlchemy, SQLite, and Chart.js.
+- **Real Estate Data Analysis** (`/projects/real-estate-data-analysis`): Property market trend analysis using Python, Pandas, NumPy, and Jupyter.
+- **Smart File Organizer** (`/projects/smart-file-organizer`): Automated Python file management utility with structured logging.
+
+## Core Tech Stack
+- **Frontend:** Next.js, React.js, JavaScript, Tailwind CSS, HTML5, CSS3, Jinja2
+- **Backend & APIs:** Python, FastAPI, Flask, Pydantic, REST APIs
+- **Databases & ORM:** PostgreSQL, SQLite, SQLAlchemy, Alembic
+- **Testing & DevOps:** Pytest, Postman, Git, GitHub Actions, Docker, Microsoft Azure
+- **Data Analysis:** Pandas, NumPy, Matplotlib, Jupyter

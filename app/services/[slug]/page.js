@@ -25,8 +25,16 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${service.title} — Mehtab Hussain`,
+    title: service.title,
     description: service.shortDesc,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
+    openGraph: {
+      title: `${service.title} | Mehtab Hussain`,
+      description: service.shortDesc,
+      images: service.image ? [{ url: service.image, alt: service.title }] : [],
+    },
   };
 }
 

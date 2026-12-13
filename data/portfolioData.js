@@ -1,3 +1,9 @@
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'https://mehtabhussain.vercel.app');
+
 export const profileData = {
   name: 'Mehtab Hussain',
   role: 'Full-Stack Web Developer',
