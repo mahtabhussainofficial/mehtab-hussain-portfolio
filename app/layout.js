@@ -88,6 +88,9 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
+  verification: {
+    google: 'FQoJpt33EXltPN9srZ2klTQRrOz9zi1hlz5ocUsLMYA',
+  },
 };
 
 const structuredData = {
