@@ -123,6 +123,7 @@ export const servicesData = [
     techUsed: ['Tailwind CSS', 'Figma', 'HTML5', 'CSS3', 'Framer Motion'],
     timeline: '1–2 Weeks',
     icon: 'Palette',
+    image: '/images/services/web-design.jpg',
   },
   {
     slug: 'application-development',
@@ -140,6 +141,7 @@ export const servicesData = [
     techUsed: ['FastAPI', 'React.js', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
     timeline: '3–6 Weeks',
     icon: 'Layers',
+    image: '/images/services/application-development.jpg',
   },
   {
     slug: 'web-development',
@@ -157,6 +159,7 @@ export const servicesData = [
     techUsed: ['Next.js', 'React.js', 'JavaScript', 'Tailwind CSS', 'Jinja2'],
     timeline: '2–3 Weeks',
     icon: 'Code2',
+    image: '/images/services/web-development.jpg',
   },
   {
     slug: 'custom-software-development',
@@ -174,6 +177,7 @@ export const servicesData = [
     techUsed: ['Python', 'FastAPI', 'Flask', 'Pydantic', 'Pytest'],
     timeline: '2–5 Weeks',
     icon: 'Cpu',
+    image: '/images/services/custom-software-development.jpg',
   },
   {
     slug: 'business-analytics',
@@ -191,6 +195,7 @@ export const servicesData = [
     techUsed: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
     timeline: '1–3 Weeks',
     icon: 'BarChart3',
+    image: '/images/services/business-analytics.jpg',
   },
 ];
 
