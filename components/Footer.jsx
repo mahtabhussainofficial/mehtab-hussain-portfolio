@@ -42,12 +42,22 @@ export default function Footer() {
               {profileData.role} based in {profileData.location}. Building
               scalable web apps, APIs, and analytics systems.
             </p>
-            <a
-              href={`mailto:${profileData.email}`}
-              className="mt-2.5 inline-block text-sm text-neutral-600 transition-colors hover:text-[#5C8D12] dark:text-zinc-400 dark:hover:text-[#9CE231]"
-            >
-              {profileData.email}
-            </a>
+            <div className="mt-2.5 flex flex-col gap-1 text-sm text-neutral-600 dark:text-zinc-400">
+              <a
+                href={`mailto:${profileData.email}`}
+                className="w-fit transition-colors hover:text-[#5C8D12] dark:hover:text-[#9CE231]"
+              >
+                {profileData.email}
+              </a>
+              <a
+                href={`https://wa.me/${whatsappClean}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit transition-colors hover:text-[#5C8D12] dark:hover:text-[#9CE231]"
+              >
+                {profileData.whatsapp}
+              </a>
+            </div>
           </div>
 
           {/* Col 2: 2x3 Link Grid */}
@@ -109,7 +119,7 @@ export default function Footer() {
 
           {/* Col 3: Circular Social Icon Buttons */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:text-zinc-500">
+            <p className="text-xs font-semibold text-neutral-500 dark:text-zinc-400">
               Connect
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
@@ -118,7 +128,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#9CE231]/60 hover:bg-[#9CE231]/10 hover:text-[#5C8D12] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:text-[#9CE231] sm:h-11 sm:w-11"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-400 hover:text-[#0A0A0A] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white sm:h-11 sm:w-11"
               >
                 <Github className="h-4 w-4" />
               </a>
@@ -128,7 +138,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#9CE231]/60 hover:bg-[#9CE231]/10 hover:text-[#5C8D12] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:text-[#9CE231] sm:h-11 sm:w-11"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-400 hover:text-[#0A0A0A] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white sm:h-11 sm:w-11"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -138,7 +148,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#9CE231]/60 hover:bg-[#9CE231]/10 hover:text-[#5C8D12] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:text-[#9CE231] sm:h-11 sm:w-11"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-400 hover:text-[#0A0A0A] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white sm:h-11 sm:w-11"
               >
                 <MessageSquare className="h-4 w-4" />
               </a>
@@ -146,7 +156,7 @@ export default function Footer() {
               <a
                 href={`mailto:${profileData.email}`}
                 aria-label="Email"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-[#9CE231]/60 hover:bg-[#9CE231]/10 hover:text-[#5C8D12] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:text-[#9CE231] sm:h-11 sm:w-11"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition-all duration-150 hover:-translate-y-0.5 hover:border-neutral-400 hover:text-[#0A0A0A] dark:border-white/[0.08] dark:bg-white/[0.02] dark:text-zinc-300 dark:hover:border-white/25 dark:hover:text-white sm:h-11 sm:w-11"
               >
                 <Mail className="h-4 w-4" />
               </a>
