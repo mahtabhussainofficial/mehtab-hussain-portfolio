@@ -145,7 +145,7 @@ export default function AboutSection() {
                     transition={{ duration: 0.2, ease: EASE }}
                   >
                     <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
-                      01 · Overview
+                      Overview
                     </p>
                     <div className="mt-4 space-y-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-[15px] sm:leading-7">
                       {aboutData.bioParagraphs.map((paragraph, idx) => (
@@ -164,7 +164,7 @@ export default function AboutSection() {
                     transition={{ duration: 0.2, ease: EASE }}
                   >
                     <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
-                      02 · Work Experience
+                      Work Experience
                     </p>
 
                     <div className="mt-5 space-y-6">
@@ -224,7 +224,7 @@ export default function AboutSection() {
                     transition={{ duration: 0.2, ease: EASE }}
                   >
                     <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
-                      03 · Education
+                      Education
                     </p>
 
                     <div className="mt-5 divide-y divide-neutral-200 dark:divide-white/[0.07]">
@@ -265,7 +265,7 @@ export default function AboutSection() {
                     transition={{ duration: 0.2, ease: EASE }}
                   >
                     <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#5C8D12] dark:text-[#9CE231]">
-                      04 · Verified Certifications
+                      Verified Certifications
                     </p>
 
                     <div className="mt-5 divide-y divide-neutral-200 dark:divide-white/[0.07]">

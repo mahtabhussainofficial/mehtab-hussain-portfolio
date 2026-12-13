@@ -134,12 +134,12 @@ export default function ServicesSection() {
               })}
             </div>
 
-            {/* Right Column: Consistent .dev-card Live Visual Preview */}
+            {/* Right Column: Consistent .dev-card Live Visual Preview (Edge-to-Edge Image) */}
             <Link
               href={`/services/${activeService.slug}`}
-              className="dev-card group block overflow-hidden rounded-2xl p-4 sm:p-5"
+              className="dev-card group block overflow-hidden rounded-3xl"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#0b0d12]">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.slug}
@@ -160,7 +160,7 @@ export default function ServicesSection() {
                 </AnimatePresence>
               </div>
 
-              <div className="mt-5">
+              <div className="p-6">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.slug}

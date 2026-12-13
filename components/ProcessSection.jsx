@@ -44,12 +44,10 @@ export default function ProcessSection() {
               >
                 <div>
                   <div className="flex items-center justify-between border-b border-neutral-200 pb-4 dark:border-white/[0.06]">
-                    <span className="text-2xl font-extrabold tracking-tight text-[#5C8D12] dark:text-[#9CE231]">
-                      {item.step}
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231]">
+                      {item.phase}
                     </span>
-                    <span className="text-xs font-semibold text-neutral-500 transition-colors group-hover:text-[#5C8D12] dark:text-zinc-500 dark:group-hover:text-[#9CE231]">
-                      Step {item.step}
-                    </span>
+                    <span className="h-2 w-2 rounded-full bg-[#9CE231]" />
                   </div>
 
                   <h3 className="mt-5 text-xl font-bold tracking-tight text-[#0A0A0A] transition-colors group-hover:text-[#5C8D12] dark:text-white dark:group-hover:text-[#9CE231]">

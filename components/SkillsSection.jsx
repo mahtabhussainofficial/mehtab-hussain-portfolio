@@ -53,7 +53,8 @@ export default function SkillsSection() {
 
           {/* Balanced 3+2 Grid (No Orphan Slot) */}
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
-            {techStackGroups.map((group, index) => {
+            {techStackGroups.map((group) => {
+              const index = techStackGroups.indexOf(group);
               const colSpanClass =
                 index < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
 
@@ -65,7 +66,7 @@ export default function SkillsSection() {
                   <div className="flex flex-1 flex-col">
                     <div className="flex h-11 items-center justify-between border-b border-neutral-200 pb-4 dark:border-white/[0.06]">
                       <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-wider text-[#5C8D12] dark:text-[#9CE231] xl:text-xs">
-                        0{index + 1} · {group.category}
+                        {group.category}
                       </span>
                       <span className="h-2 w-2 shrink-0 rounded-full bg-[#9CE231]" />
                     </div>

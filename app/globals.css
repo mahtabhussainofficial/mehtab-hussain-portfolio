@@ -60,13 +60,17 @@
   .dev-card {
     border: 1px solid var(--border-card);
     background-color: var(--surface);
-    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .dev-card:hover {
     background-color: var(--surface-hover);
-    border-color: rgba(156, 226, 49, 0.45);
+    border-color: rgba(0, 0, 0, 0.16);
     transform: translateY(-2px);
+  }
+
+  .dark .dev-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
   }
 
   .section-divider {
