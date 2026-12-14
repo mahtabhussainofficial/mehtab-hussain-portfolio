@@ -83,13 +83,13 @@ export default function ProjectsSection() {
                   >
                   {/* MOBILE / TABLET (< lg): Always-readable natural-height card */}
                   <div className="flex flex-col lg:hidden">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12]">
+                    <div className="relative aspect-[2/1] w-full overflow-hidden rounded-b-2xl bg-[#0b0d12]">
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover object-center"
+                        className="object-cover object-top"
                       />
                     </div>
 

@@ -141,7 +141,7 @@ export default async function ProjectDetailPage({ params }) {
       </div>
 
       {/* Hero Banner with Consistent 2:1 Image Frame */}
-      <header className="mt-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8 lg:p-10">
+      <header className="mt-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-7 lg:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
           <div className="flex flex-col justify-between">
             <div>
@@ -165,15 +165,15 @@ export default async function ProjectDetailPage({ params }) {
                 </span>
               </div>
 
-              <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
+              <h1 className="mt-2.5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
                 {project.title}
               </h1>
 
-              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-[15px] sm:leading-7">
+              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-[15px] sm:leading-7">
                 {project.shortDesc}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
@@ -186,7 +186,7 @@ export default async function ProjectDetailPage({ params }) {
             </div>
 
             {project.liveUrl && (
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                 <a
                   href={project.liveUrl}
                   target="_blank"
@@ -207,7 +207,7 @@ export default async function ProjectDetailPage({ params }) {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-center"
+              className="object-cover object-top"
             />
           </div>
         </div>

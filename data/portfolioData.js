@@ -238,6 +238,38 @@ export const projectsData = [
     image: '/images/projects/mehtab-portfolio.jpg',
   },
   {
+    slug: 'gupshup-community',
+    title: 'Gupshup Community',
+    category: 'Developer community · Full-stack web app',
+    status: 'Completed',
+    shortDesc:
+      'A community platform for students and developers to ask questions, share project showcases, and help each other—built with FastAPI, PostgreSQL 16, Jinja2, Docker, and Azure Container Apps.',
+    fullOverview: [
+      'Gupshup Community is a full-stack community platform for students and developers built with FastAPI, PostgreSQL 16, SQLAlchemy 2, and Jinja2. Members can post discussions, coding questions with accepted answers, and project showcases with demo or repository links across five topics (General, Web development, AI & ML, Data & databases, and Career & study).',
+      'It also includes a searchable member directory, profile pages with custom avatars, password recovery, account deletion with cascading cleanup, and a 65-test PostgreSQL-backed Pytest suite—containerized with Docker, published via GitHub Actions to GHCR, and deployed live on Azure Container Apps.',
+    ],
+    problemSolved: [
+      'In many web apps, server-rendered pages and JSON APIs duplicate validation and permission logic, which makes it easy to leak private drafts or allow inconsistent writes. Here, the Jinja2 templates stay thin and the vanilla JavaScript client calls the exact same FastAPI endpoints used by external API clients.',
+      'To enforce real PostgreSQL constraints—such as timezone-aware timestamps and a partial unique index allowing at most one accepted answer per question—the 65-test Pytest suite runs against a real PostgreSQL database in CI rather than SQLite, alongside failed-login throttling, CSP/security headers, and Pillow image validation.',
+    ],
+    keyFeatures: [
+      'Discussions, Q&A with single accepted answers (enforced by a PostgreSQL partial unique index), and project showcases with repo/demo links',
+      'Topic filtering, full feed search, sorting (newest, oldest, most liked, most replies), and X-Total-Count paginated lists',
+      'JWT authentication (login by email or username) with bcrypt hashing, failed-login throttling (8 attempts / 15 min), and account deletion',
+      'Member directory, user profiles, and Pillow-validated 400x400 JPEG avatars served from a dedicated /media path',
+      'Expiring single-use SHA-256 password reset tokens with pluggable console and SMTP email delivery',
+      '65 PostgreSQL-backed Pytest tests, Alembic schema-sync checks, GitHub Actions CI/GHCR builds, and Azure Container Apps hosting',
+    ],
+    architectureNotes:
+      'Thin Jinja2 pages serve the UI while vanilla JavaScript calls the FastAPI JSON API using fetch() and XSS-safe textContent rendering. Requests pass through Pydantic 2 validation, JWT auth, and SQLAlchemy 2 sessions backed by PostgreSQL 16 with composite feed indexes and Alembic migrations, running on Uvicorn inside Docker on Azure Container Apps.',
+    techStack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker', 'Azure'],
+    liveUrl: 'https://gupshup.blacktree-a2b26761.centralindia.azurecontainerapps.io/',
+    githubUrl: 'https://github.com/mahtabhussainofficial/Gupshup-community',
+    featured: true,
+    filterGroup: 'Web Apps',
+    image: '/images/projects/gupshup-community.png',
+  },
+  {
     slug: 'lokvirsa',
     title: 'LokVirsa',
     category: 'EdTech platform · Multi-script Punjabi',
@@ -268,38 +300,6 @@ export const projectsData = [
     featured: true,
     filterGroup: 'Web Apps',
     image: '/images/projects/lokvirsa.png',
-  },
-  {
-    slug: 'gupshup-community',
-    title: 'Gupshup Community',
-    category: 'Social platform · Full-stack web app',
-    status: 'Completed',
-    shortDesc:
-      'A full-stack community discussion platform built with FastAPI, PostgreSQL 16, SQLAlchemy 2, and Jinja2, containerized with Docker and deployed on Azure Container Apps.',
-    fullOverview: [
-      'Gupshup Community is a full-stack discussion and social platform built with FastAPI, PostgreSQL 16, SQLAlchemy 2, and Jinja2. Members can create accounts, publish discussions, keep private drafts, vote and comment on posts, manage their profiles and avatars, and recover accounts through password-reset emails.',
-      'The app is containerized with Docker and deployed live on Azure Container Apps, sharing one authentication, Pydantic validation, and database layer across both the browser UI and the JSON API.',
-    ],
-    problemSolved: [
-      'In many web apps, server-rendered pages and JSON APIs duplicate validation and permission logic, which makes it easy to leak drafts or allow inconsistent writes. Here, the Jinja2 templates stay thin and the browser JavaScript calls the same FastAPI endpoints used by external API clients.',
-      'Testing against SQLite also hides real PostgreSQL constraints and query behavior. To catch those early, the Pytest suite runs against a real PostgreSQL container, and profile picture uploads are checked with Pillow for format, file size, and pixel limits before resizing to 400x400 JPEGs.',
-    ],
-    keyFeatures: [
-      'JWT authentication supporting login by either email or username with bcrypt password hashing',
-      'Discussion publishing workflow with public posts and private owner-only drafts',
-      'Likes, comments, text search, owner filters, sorting, and X-Total-Count paginated feeds',
-      'User profiles with bios, case-insensitive unique usernames, and Pillow-resized 400x400 JPEG avatars',
-      'Expiring single-use password reset tokens with pluggable console and SMTP email delivery',
-      'Alembic migrations, real PostgreSQL Pytest suite, Docker Compose setup, and Azure Container Apps hosting',
-    ],
-    architectureNotes:
-      'Requests hit FastAPI routers, pass through Pydantic 2 validation and JWT auth dependencies, and read/write PostgreSQL 16 through SQLAlchemy 2 sessions with Alembic migrations. The app runs on Uvicorn inside Docker and is hosted on Azure Container Apps.',
-    techStack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker', 'Azure'],
-    liveUrl: 'https://gupshup.blacktree-a2b26761.centralindia.azurecontainerapps.io/',
-    githubUrl: null,
-    featured: true,
-    filterGroup: 'Web Apps',
-    image: '/images/projects/gupshup-community.jpg',
   },
 ];
 

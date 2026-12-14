@@ -43,7 +43,7 @@ const itemVariants = {
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const [typedCount, setTypedCount] = useState(prefersReducedMotion ? TOTAL_CHARS : 0);
+  const [typedCount, setTypedCount] = useState(0);
 
   useEffect(() => {
     if (prefersReducedMotion) {
