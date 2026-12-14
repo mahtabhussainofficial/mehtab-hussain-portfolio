@@ -32,8 +32,8 @@ export const aboutData = {
     },
     {
       label: 'PROJECTS',
-      value: '4',
-      caption: 'Featured builds & analysis',
+      value: '5',
+      caption: 'Featured builds & tools',
     },
     {
       label: 'CERTIFIED',
@@ -332,6 +332,38 @@ export const projectsData = [
     featured: true,
     filterGroup: 'Data Analysis',
     image: '/images/projects/real-estate-analysis.png',
+  },
+  {
+    slug: 'dispatch-email-automation',
+    title: 'Dispatch — Bulk Email Tool',
+    category: 'Automation · FastAPI web app',
+    status: 'Completed',
+    shortDesc:
+      'A multi-user bulk CSV emailer built with FastAPI, Pandas, SMTP TLS, and Tailwind CSS—featuring live per-recipient previews, dry-run testing, attachments, and delivery reports.',
+    fullOverview: [
+      'Dispatch is a lightweight, self-hosted bulk email workspace built on Python, FastAPI, and Pandas. Users upload a CSV contact list, customize the subject and HTML body with {name} placeholders, inspect a live rendered email preview for any recipient, and send campaigns through their own SMTP account.',
+      'It is deployed live on Vercel Serverless Python with per-request credential handling so anyone can use the tool safely without storing passwords or exposing recipient logs across sessions.',
+    ],
+    problemSolved: [
+      'Manual bulk outreach from spreadsheets is slow and error-prone, while heavy marketing suites are overkill for small teams. Dispatch turns a Python SMTP script into a clean browser workspace with CSV validation, optional file attachments, 2-attempt retry handling, and a Dry Run simulation mode.',
+      'Deploying a multi-user SMTP tool publicly also introduces security risks if credentials or delivery logs are shared on disk. Credentials are passed per request over HTTPS and never persisted, while delivery results return directly in the caller’s browser session and server logging adapts cleanly to Vercel’s read-only filesystem.',
+    ],
+    keyFeatures: [
+      'Multi-user SMTP sender settings (Gmail App Password or custom SMTP host/port) handled per request with zero credential storage',
+      'Pandas CSV upload & validation (name and email columns) plus one-click sample CSV download',
+      'Live per-recipient HTML email preview with {name} personalization and subject rendering',
+      'Live Send and Dry Run toggle, optional file attachments, and 2-attempt SMTP TLS retry logic',
+      'Per-recipient Delivery Report showing sent, simulated, or failed status in real time',
+      'Deployed on Vercel Serverless Python with /health check and Dockerfile support',
+    ],
+    architectureNotes:
+      'FastAPI serves the Jinja2 + Tailwind CSS workspace and exposes /api/preview-csv, /api/preview-email, /api/send, and /api/sample-csv. Uploaded CSVs and attachments are processed via temporary files and cleaned up immediately after each request.',
+    techStack: ['FastAPI', 'Python', 'Pandas', 'Tailwind CSS', 'Vercel'],
+    liveUrl: 'https://dispatch-ashy-alpha.vercel.app/',
+    githubUrl: 'https://github.com/mahtabhussainofficial/email-automation-system',
+    featured: true,
+    filterGroup: 'Automation',
+    image: '/images/projects/dispatch.png',
   },
 ];
 
