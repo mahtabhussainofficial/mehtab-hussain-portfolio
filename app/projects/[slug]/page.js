@@ -185,17 +185,29 @@ export default async function ProjectDetailPage({ params }) {
               </div>
             </div>
 
-            {project.liveUrl && (
+            {(project.liveUrl || project.githubUrl) && (
               <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-sweep-primary w-full px-6 py-2.5 text-sm sm:w-auto"
-                >
-                  <span>Live Demo</span>
-                  <ExternalLink className="h-4 w-4" />
-                </a>
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sweep-primary w-full px-6 py-2.5 text-sm sm:w-auto"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sweep-primary w-full px-6 py-2.5 text-sm sm:w-auto"
+                  >
+                    <span>View on GitHub</span>
+                    <ExternalLink className="h-4 w-4" />
+                  </a>
+                )}
               </div>
             )}
           </div>

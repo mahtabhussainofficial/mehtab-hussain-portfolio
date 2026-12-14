@@ -32,8 +32,8 @@ export const aboutData = {
     },
     {
       label: 'PROJECTS',
-      value: '3',
-      caption: 'Featured web builds',
+      value: '4',
+      caption: 'Featured builds & analysis',
     },
     {
       label: 'CERTIFIED',
@@ -300,6 +300,38 @@ export const projectsData = [
     featured: true,
     filterGroup: 'Web Apps',
     image: '/images/projects/lokvirsa.png',
+  },
+  {
+    slug: 'real-estate-analysis',
+    title: 'Pakistan Real Estate Analysis',
+    category: 'Data Analysis · Python & Pandas',
+    status: 'Completed',
+    shortDesc:
+      'End-to-end exploratory data analysis of 500 property listings across five Pakistani cities using Python, Pandas, NumPy, Matplotlib, and ReportLab.',
+    fullOverview: [
+      'An end-to-end data analysis project built in Python and Jupyter Notebook to investigate what drives property prices across Lahore, Karachi, Islamabad, Faisalabad, and Multan, which market segments dominate inventory, and how listing data quality affects pricing accuracy.',
+      'Starting from a reproducible 500-row synthetic dataset (NumPy seed 42) with injected missing values and duplicate listings, the pipeline audits and cleans the data into 495 verified records and outputs 10 CSV summary tables, 12 Matplotlib visualizations, and a 5-page executive PDF report.',
+    ],
+    problemSolved: [
+      'Raw property portals often suffer from missing prices, missing room counts, and duplicate re-listings with new IDs. Using a single overall median to fill missing values would distort small flats and plots, so missing bedrooms, bathrooms, and parking are imputed by property-type median while missing prices are estimated using the city-and-type median price per Marla.',
+      'Total listing price is heavily skewed by property size (size-price correlation of 0.81, with 9.1% high-price outliers). Normalizing to price per Marla exposed true city and commercial-segment premiums—showing Islamabad leading at PKR 38.6M average (PKR 4.06M/Marla) versus Faisalabad at PKR 13.9M, while 44.0% of inventory sits in the PKR 10M–30M mid-range.',
+    ],
+    keyFeatures: [
+      'Reproducible 500-row dataset generator (15 columns) with realistic missingness and duplicate edge cases',
+      'Group-wise imputation (by property type and city) and ID-agnostic duplicate detection reducing 500 rows to 495 clean records',
+      'Feature engineering for price per Marla, property age, listing month, and Budget/Mid-range/Premium/Luxury bands',
+      'Multi-dimensional EDA with GroupBy rankings, pivot tables, cross-tabulations, correlation heatmaps, and time-series resampling',
+      '12 publication-ready Matplotlib charts, 10 exported CSV summary tables, and an automated 5-page ReportLab PDF report',
+      'Clear business recommendations and documented methodology limitations',
+    ],
+    architectureNotes:
+      'Structured as a reproducible Jupyter Notebook pipeline (real_estate_analysis.ipynb) backed by Pandas 3, NumPy 2.4, Matplotlib 3.10, and ReportLab. Running all cells regenerates data/raw, data/processed/cleaned_properties.csv, 10 summary tables, 12 PNG charts, and the final PDF management report.',
+    techStack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/mahtabhussainofficial/Real-Estate-Analysis',
+    featured: true,
+    filterGroup: 'Data Analysis',
+    image: '/images/projects/real-estate-analysis.png',
   },
 ];
 
