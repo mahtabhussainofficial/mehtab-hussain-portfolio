@@ -115,10 +115,22 @@ export const servicesData = [
   {
     slug: 'web-design-development',
     title: 'Web Design & Development',
+    audience: 'Founders, agencies & service businesses',
     shortDesc:
       'Fast, responsive websites, portfolios, and landing pages built with Next.js and Tailwind CSS for Core Web Vitals, SEO, and clear conversion.',
     fullDesc:
       'I design and build production websites from layout to deployment using Next.js, React, and Tailwind CSS. Every page is engineered for fast First Contentful Paint, clean mobile usability, semantic HTML, structured JSON-LD metadata, and maintainable content.',
+    problemsSolved: [
+      'Slow, bloated templates or heavy CMS themes that hurt Google rankings and lose mobile visitors before the page finishes loading.',
+      'Desktop-first cards with hover-only text that break or hide key information on phones and tablets.',
+      'Inconsistent link previews, missing canonical URLs, and weak structured data for search and AI answer engines.',
+    ],
+    processSteps: [
+      { step: '01', title: 'Structure & Wireframe', desc: 'Map page hierarchy, clear CTAs, and mobile-first breakpoints.' },
+      { step: '02', title: 'UI & Motion System', desc: 'Build accessible light/dark components in Tailwind CSS and Framer Motion.' },
+      { step: '03', title: 'SSG & SEO/AEO', desc: 'Pre-render static HTML with Open Graph, sitemap.xml, and JSON-LD schemas.' },
+      { step: '04', title: 'Speed Audit & Launch', desc: 'Optimize fonts and images via next/image and deploy on Vercel.' },
+    ],
     deliverables: [
       'Responsive desktop, tablet, and mobile UI layouts with separate touch-friendly card behavior',
       'Next.js App Router static generation (SSG) for sub-second page loads',
@@ -126,9 +138,10 @@ export const servicesData = [
       'Accessible dark/light theme support without initial load flicker',
     ],
     techUsed: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    relatedProjects: ['mehtab-hussain-portfolio'],
     timeline: '1–3 Weeks',
     icon: 'Palette',
-    image: '/images/services/web-design-development.png',
+    image: '/images/services/web-design-development.jpg',
     faqs: [
       {
         q: 'How fast do Next.js static sites load?',
@@ -143,10 +156,22 @@ export const servicesData = [
   {
     slug: 'full-stack-application-development',
     title: 'Full-Stack Application Development',
+    audience: 'Product startups & growing platforms',
     shortDesc:
       'End-to-end web products from relational PostgreSQL schemas and secure APIs to responsive frontends and Dockerized cloud hosting.',
     fullDesc:
       'I build complete web applications where frontend interfaces, backend validation, relational data modeling, and cloud deployment work as one coherent system. Built for real-world multi-user workflows, strict permission boundaries, and long-term maintainability.',
+    problemsSolved: [
+      'Disconnected frontend and backend teams duplicating validation rules, leading to inconsistent writes or leaked draft records.',
+      'Database schemas that slow down as traffic grows because indexes, N+1 queries, and pagination were ignored early on.',
+      'Fragile manual deployments that break between local development and production servers.',
+    ],
+    processSteps: [
+      { step: '01', title: 'Data Modeling', desc: 'Design normalized PostgreSQL tables, constraints, and Alembic migrations.' },
+      { step: '02', title: 'API & Auth Layer', desc: 'Build FastAPI endpoints with Pydantic validation, JWT auth, and RLS.' },
+      { step: '03', title: 'Frontend Integration', desc: 'Connect React, Next.js, or Jinja2 interfaces to one shared API contract.' },
+      { step: '04', title: 'Docker & Cloud Ship', desc: 'Verify with PostgreSQL Pytest suites and deploy via Docker on Azure or Vercel.' },
+    ],
     deliverables: [
       'PostgreSQL schema design, composite indexes, and Alembic versioned migrations',
       'JWT or Supabase authentication with role-based permissions and Row Level Security',
@@ -154,9 +179,10 @@ export const servicesData = [
       'Dockerized containers, GitHub Actions CI, and Azure or Vercel deployment',
     ],
     techUsed: ['Next.js', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
+    relatedProjects: ['gupshup-community', 'lokvirsa'],
     timeline: '3–6 Weeks',
     icon: 'Layers',
-    image: '/images/services/full-stack-application-development.png',
+    image: '/images/services/full-stack-application-development.jpg',
     faqs: [
       {
         q: 'Do you handle both frontend and backend?',
@@ -171,10 +197,22 @@ export const servicesData = [
   {
     slug: 'backend-api-development',
     title: 'Backend & API Development',
+    audience: 'Web, mobile & SaaS engineering teams',
     shortDesc:
       'Type-safe RESTful APIs in Python and FastAPI with Pydantic validation, JWT auth, rate limiting, and real PostgreSQL Pytest suites.',
     fullDesc:
       'I engineer reliable backend services using FastAPI, Flask, SQLAlchemy 2, and PostgreSQL. Every endpoint enforces strict Pydantic request/response schemas, password hashing, throttling, and database constraints tested against a real PostgreSQL instance.',
+    problemsSolved: [
+      'Unvalidated API payloads and missing database constraints causing silent data corruption in production.',
+      'Testing only against SQLite, which hides real PostgreSQL behaviors like partial unique indexes and timezone-aware timestamps.',
+      'Missing brute-force protection, insecure password reset flows, or unpaginated list endpoints.',
+    ],
+    processSteps: [
+      { step: '01', title: 'API Contract', desc: 'Define Pydantic 2 request/response schemas and clean status codes.' },
+      { step: '02', title: 'Security & Auth', desc: 'Implement bcrypt hashing, JWT tokens, login throttling, and security headers.' },
+      { step: '03', title: 'PostgreSQL & Migrations', desc: 'Model SQLAlchemy 2 relationships, composite indexes, and Alembic revisions.' },
+      { step: '04', title: 'CI Test Suite', desc: 'Write automated Pytest tests running against real PostgreSQL in GitHub Actions.' },
+    ],
     deliverables: [
       'FastAPI REST endpoints with automatic OpenAPI (/docs) documentation',
       'bcrypt password hashing, JWT bearer auth, failed-login throttling, and reset tokens',
@@ -182,9 +220,10 @@ export const servicesData = [
       'Automated Pytest integration suites running in GitHub Actions CI',
     ],
     techUsed: ['Python', 'FastAPI', 'PostgreSQL', 'Pydantic', 'Pytest'],
+    relatedProjects: ['gupshup-community', 'lokvirsa'],
     timeline: '2–4 Weeks',
     icon: 'Code2',
-    image: '/images/services/backend-api-development.png',
+    image: '/images/services/backend-api-development.jpg',
     faqs: [
       {
         q: 'Why test against PostgreSQL instead of SQLite?',
@@ -199,10 +238,22 @@ export const servicesData = [
   {
     slug: 'api-integration-automation',
     title: 'API Integration & Automation',
+    audience: 'Operations teams & growing businesses',
     shortDesc:
       'Custom Python tools, CSV processing pipelines, SMTP dispatchers, and workflow automation that eliminate repetitive manual tasks.',
     fullDesc:
       'I build tailored automation utilities and web tools that connect spreadsheets, email servers, and external APIs—replacing manual copy-paste workflows with validated, logged, and retry-safe pipelines.',
+    problemsSolved: [
+      'Hours wasted on manual spreadsheet processing, personalized outreach, and repetitive file formatting.',
+      'CLI-only scripts that non-technical staff are afraid to run without a safe preview or dry-run mode.',
+      'Security risks from hardcoded passwords or shared server logs in multi-user internal tools.',
+    ],
+    processSteps: [
+      { step: '01', title: 'Workflow Audit', desc: 'Identify manual bottlenecks, input formats (CSV/API), and error edge cases.' },
+      { step: '02', title: 'Engine & Retries', desc: 'Build validated Python/Pandas processing with retry logic and dry-run mode.' },
+      { step: '03', title: 'Clean Web Workspace', desc: 'Wrap the engine in a FastAPI browser UI with live previews and reports.' },
+      { step: '04', title: 'Zero-Storage Security', desc: 'Handle per-request credentials safely and deploy on Vercel or Docker.' },
+    ],
     deliverables: [
       'CSV/Excel ingestion, validation, and personalized template rendering',
       'SMTP TLS email automation with attachments, dry-run simulation, and retry logic',
@@ -210,9 +261,10 @@ export const servicesData = [
       'Clean browser workspace or CLI runner deployed on Vercel or Docker',
     ],
     techUsed: ['Python', 'FastAPI', 'Pandas', 'SMTP TLS', 'Vercel'],
+    relatedProjects: ['dispatch-email-automation'],
     timeline: '1–3 Weeks',
     icon: 'Cpu',
-    image: '/images/services/api-integration-automation.png',
+    image: '/images/services/api-integration-automation.jpg',
     faqs: [
       {
         q: 'Can non-technical staff run these automation tools?',
@@ -227,10 +279,22 @@ export const servicesData = [
   {
     slug: 'dashboard-admin-panel-development',
     title: 'Dashboard & Admin Panel Development',
+    audience: 'Restaurants, retail & multi-staff businesses',
     shortDesc:
       'Operational admin portals, POS billing terminals, inventory controls, and multi-role RBAC systems built for real business workflows.',
     fullDesc:
       'I build multi-tenant business dashboards and admin panels tailored to specific industries—combining live order/POS workflows, kitchen or team queues, stock alerts, shift cash reconciliation, role-based access control, and audit trails.',
+    problemsSolved: [
+      'Generic spreadsheets or basic expense apps that fail to track role accountability, pending supplier credit, or end-of-shift cash variances.',
+      'Client-side price tampering, unauthorized order cancellations, or staff seeing sensitive financial totals they should not access.',
+      'Lack of real-time low-stock alerts and clean closing reports for business owners.',
+    ],
+    processSteps: [
+      { step: '01', title: 'Domain Mapping', desc: 'Map real daily operations (POS, kitchen/team queue, stock, shift closing).' },
+      { step: '02', title: 'RBAC & Security', desc: 'Enforce role permissions, CSRF protection, and server-side price/amount checks.' },
+      { step: '03', title: 'KPI & Ledger UI', desc: 'Build clean, readable dashboards with live filters, charts, and printable receipts.' },
+      { step: '04', title: 'Audit & Exports', desc: 'Add activity audit trails, Z-Reports, and formula-safe CSV exports.' },
+    ],
     deliverables: [
       'Multi-role RBAC permissions (Owner, Manager, Cashier, Waiter, Kitchen/Staff)',
       'Server-calculated POS/order billing, printable receipts, and inventory alerts',
@@ -238,9 +302,10 @@ export const servicesData = [
       'CSRF protection, HttpOnly cookies, and tamper-evident activity audit logs',
     ],
     techUsed: ['Flask', 'Python', 'SQLAlchemy', 'Chart.js', 'Tailwind CSS'],
+    relatedProjects: ['serveflow-restaurant-pos'],
     timeline: '2–5 Weeks',
     icon: 'Layers',
-    image: '/images/services/dashboard-admin-panel-development.png',
+    image: '/images/services/dashboard-admin-panel-development.jpg',
     faqs: [
       {
         q: 'Can different staff members have restricted access?',
@@ -255,10 +320,22 @@ export const servicesData = [
   {
     slug: 'business-analytics',
     title: 'Business & Data Analytics',
+    audience: 'Decision-makers, operations & finance teams',
     shortDesc:
       'Structured data cleaning, exploratory analysis, statistical trend charts, and executive PDF reporting that turn raw data into decisions.',
     fullDesc:
       'I build reproducible Python and Jupyter analysis pipelines that audit messy datasets, handle missing values and duplicates defensibly, engineer domain metrics, and output publication-ready charts and management PDF reports.',
+    problemsSolved: [
+      'Raw CSV exports filled with duplicate records, missing prices, and skewed outliers that mislead naive averages.',
+      'Comparing raw totals instead of normalized metrics (such as price per Marla across cities and property types).',
+      'Stakeholders needing clear charts and executive PDF summaries rather than raw notebook code.',
+    ],
+    processSteps: [
+      { step: '01', title: 'Data Audit', desc: 'Profile missing values, duplicates, data types, and distribution skew.' },
+      { step: '02', title: 'Cleaning & Features', desc: 'Apply group-wise imputation and engineer normalized comparison metrics.' },
+      { step: '03', title: 'Statistical EDA', desc: 'Run correlations, pivot tables, segmentation, and trend analysis.' },
+      { step: '04', title: 'Charts & PDF Report', desc: 'Export clean CSVs, Matplotlib charts, and a management PDF report.' },
+    ],
     deliverables: [
       'Data quality audits with group-wise imputation and duplicate detection',
       'Normalized KPIs, correlation matrices, and segment breakdowns',
@@ -266,9 +343,10 @@ export const servicesData = [
       'Automated multi-page ReportLab PDF reports with clear recommendations',
     ],
     techUsed: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
+    relatedProjects: ['real-estate-analysis'],
     timeline: '1–3 Weeks',
     icon: 'BarChart3',
-    image: '/images/services/business-analytics.png',
+    image: '/images/services/business-analytics.jpg',
     faqs: [
       {
         q: 'How do you handle missing or duplicate records?',
