@@ -15,10 +15,9 @@
 - Business Analytics (`/services/business-analytics`)
 
 ## Featured Projects
-- Gupshup (`/projects/gupshup`)
-- Business Expense Tracker (`/projects/business-expense-tracker`)
-- Real Estate Data Analysis (`/projects/real-estate-data-analysis`)
-- Smart File Organizer (`/projects/smart-file-organizer`)
+- Mehtab Hussain Portfolio (`/projects/mehtab-hussain-portfolio`)
+- LokVirsa (`/projects/lokvirsa`)
+- Gupshup Community (`/projects/gupshup-community`)
 
 ## Contact
 - Contact Page: `/contact`

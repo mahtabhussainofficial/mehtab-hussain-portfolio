@@ -58,6 +58,12 @@ export default function ProjectsSection() {
             {projectsData.map((project, index) => {
               const subCat =
                 project.category.split('·')[1]?.trim() || project.filterGroup;
+              const statusLabel = project.status || 'Completed';
+              const isInProgress =
+                statusLabel.toLowerCase() === 'in progress';
+              const challengePreview = Array.isArray(project.problemSolved)
+                ? project.problemSolved[0]
+                : project.problemSolved;
 
               return (
                 <motion.div
@@ -85,25 +91,29 @@ export default function ProjectsSection() {
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover object-center"
                       />
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent"
-                      />
-                      <div className="absolute inset-x-4 top-3.5 flex items-center justify-between gap-3">
-                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9CE231]">
-                          {subCat}
-                        </span>
-                        <span className="rounded-full border border-white/20 bg-black/55 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
-                          {project.filterGroup}
-                        </span>
-                      </div>
                     </div>
 
                     <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
                       <div>
-                        <h3 className="font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
-                          {project.title}
-                        </h3>
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
+                            {project.title}
+                          </h3>
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                              isInProgress
+                                ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300'
+                                : 'border-[#5C8D12]/25 bg-[#9CE231]/15 text-[#456E09] dark:border-[#9CE231]/25 dark:bg-[#9CE231]/10 dark:text-[#9CE231]'
+                            }`}
+                          >
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
+                              }`}
+                            />
+                            {statusLabel}
+                          </span>
+                        </div>
                         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400">
                           {project.shortDesc}
                         </p>
@@ -155,28 +165,36 @@ export default function ProjectsSection() {
                           sizes="50vw"
                           className="object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                         />
-
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/70 to-transparent"
-                        />
-
-                        <div className="absolute inset-x-5 top-4 flex items-center justify-between gap-3">
-                          <span className="font-display text-sm font-bold tracking-tight text-white">
-                            {project.title}
-                          </span>
-                          <span className="rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono text-[11px] font-medium text-white backdrop-blur-md">
-                            {project.filterGroup}
-                          </span>
-                        </div>
                       </div>
 
                       {/* Clean Bottom Strip */}
                       <div className="flex flex-1 items-center justify-between gap-4 px-6 py-5">
                         <div className="min-w-0">
-                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#456E09] dark:text-[#9CE231]">
-                            {subCat}
-                          </p>
+                          <div className="flex items-center gap-2.5">
+                            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#456E09] dark:text-[#9CE231]">
+                              {subCat}
+                            </p>
+                            <span
+                              aria-hidden="true"
+                              className="text-neutral-300 dark:text-zinc-700"
+                            >
+                              ·
+                            </span>
+                            <span
+                              className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${
+                                isInProgress
+                                  ? 'text-amber-600 dark:text-amber-300'
+                                  : 'text-neutral-700 dark:text-zinc-300'
+                              }`}
+                            >
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                  isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
+                                }`}
+                              />
+                              {statusLabel}
+                            </span>
+                          </div>
                           <h3 className="mt-1 truncate font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
                             {project.title}
                           </h3>
@@ -198,9 +216,19 @@ export default function ProjectsSection() {
                           <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#456E09] dark:text-[#9CE231]">
                             {subCat}
                           </span>
-                          <span className="rounded-full border border-neutral-200 bg-white/70 px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 backdrop-blur-sm dark:border-white/15 dark:bg-black/40 dark:text-zinc-200">
-                            {project.filterGroup}
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white/70 px-2.5 py-1 font-mono text-[11px] font-medium text-neutral-700 backdrop-blur-sm dark:border-white/15 dark:bg-black/40 dark:text-zinc-200">
+                              <span
+                                className={`h-1.5 w-1.5 rounded-full ${
+                                  isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
+                                }`}
+                              />
+                              {statusLabel}
+                            </span>
+                            <span className="rounded-full border border-neutral-200 bg-white/70 px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 backdrop-blur-sm dark:border-white/15 dark:bg-black/40 dark:text-zinc-200">
+                              {project.filterGroup}
+                            </span>
+                          </div>
                         </div>
 
                         <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
@@ -212,7 +240,7 @@ export default function ProjectsSection() {
                         </p>
 
                         <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-neutral-600 dark:text-zinc-300">
-                          {project.problemSolved}
+                          {challengePreview}
                         </p>
                       </div>
 

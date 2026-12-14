@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   ExternalLink,
-  Github,
 } from 'lucide-react';
 import CaseStudyNav from '@/components/CaseStudyNav';
 import { SITE_URL, profileData, projectsData } from '@/data/portfolioData';
@@ -59,13 +58,29 @@ export default async function ProjectDetailPage({ params }) {
     .filter((p) => p.slug !== project.slug)
     .slice(0, 3);
 
+  const statusLabel = project.status || 'Completed';
+  const isInProgress = statusLabel.toLowerCase() === 'in progress';
+  const overviewParagraphs = Array.isArray(project.fullOverview)
+    ? project.fullOverview
+    : [project.fullOverview];
+  const challengeParagraphs = Array.isArray(project.problemSolved)
+    ? project.problemSolved
+    : [project.problemSolved];
+  const navSections = project.architectureNotes
+    ? [
+        ...sectionAnchors.slice(0, 3),
+        { id: 'architecture', label: 'Architecture' },
+        sectionAnchors[3],
+      ]
+    : sectionAnchors;
+
   const projectJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'SoftwareApplication',
         name: project.title,
-        description: project.fullOverview,
+        description: overviewParagraphs.join(' '),
         applicationCategory: 'WebApplication',
         operatingSystem: 'Web',
         url: `${SITE_URL}/projects/${project.slug}`,
@@ -110,33 +125,59 @@ export default async function ProjectDetailPage({ params }) {
           <span>Back to Projects</span>
         </Link>
 
-        <span className="rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-semibold text-[#5C8D12] dark:border-white/10 dark:bg-white/[0.03] dark:text-[#9CE231]">
-          {project.filterGroup}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-semibold text-neutral-800 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-200">
+            <span
+              className={`h-2 w-2 rounded-full ${
+                isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
+              }`}
+            />
+            {statusLabel}
+          </span>
+          <span className="rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-semibold text-[#5C8D12] dark:border-white/10 dark:bg-white/[0.03] dark:text-[#9CE231]">
+            {project.filterGroup}
+          </span>
+        </div>
       </div>
 
-      {/* Hero Banner with Edge-to-Edge Right Image */}
-      <header className="mt-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white dark:border-white/[0.08] dark:bg-[#0f1015]">
-        <div className="grid items-stretch lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="flex flex-col justify-between p-6 sm:p-10">
+      {/* Hero Banner with Consistent 2:1 Image Frame */}
+      <header className="mt-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-8 lg:p-10">
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
+          <div className="flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#5C8D12] dark:text-[#9CE231]">
-                {project.category}
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="text-xs font-semibold text-[#5C8D12] dark:text-[#9CE231]">
+                  {project.category}
+                </p>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                    isInProgress
+                      ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300'
+                      : 'border-[#5C8D12]/25 bg-[#9CE231]/15 text-[#456E09] dark:border-[#9CE231]/25 dark:bg-[#9CE231]/10 dark:text-[#9CE231]'
+                  }`}
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
+                    }`}
+                  />
+                  {statusLabel}
+                </span>
+              </div>
 
-              <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl lg:text-[2.75rem]">
+              <h1 className="mt-3 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
                 {project.title}
               </h1>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-base sm:leading-7">
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-[15px] sm:leading-7">
                 {project.shortDesc}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-neutral-200 bg-neutral-50 px-3.5 py-1.5 text-xs font-medium text-neutral-800 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200"
+                    className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-800 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200"
                   >
                     {tech}
                   </span>
@@ -144,36 +185,28 @@ export default async function ProjectDetailPage({ params }) {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sweep-primary w-full px-6 py-3 text-sm sm:w-auto"
-              >
-                <span>Live Demo</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
-
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-sweep-outline w-full px-6 py-3 text-sm sm:w-auto"
-              >
-                <Github className="h-4 w-4" />
-                <span>View Source</span>
-              </a>
-            </div>
+            {project.liveUrl && (
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-sweep-primary w-full px-6 py-2.5 text-sm sm:w-auto"
+                >
+                  <span>Live Demo</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+            )}
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d12] lg:aspect-auto lg:min-h-[340px]">
+          <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-[#0b0d12] dark:border-white/[0.08]">
             <Image
               src={project.image}
               alt={project.title}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
+              sizes="(max-width: 1024px) 100vw, 55vw"
               className="object-cover object-center"
             />
           </div>
@@ -182,7 +215,7 @@ export default async function ProjectDetailPage({ params }) {
 
       {/* Main 2-Column Case Study Body */}
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-[210px_1fr]">
-        <CaseStudyNav sections={sectionAnchors} />
+        <CaseStudyNav sections={navSections} />
 
         <div className="space-y-12">
           {/* Overview */}
@@ -190,9 +223,11 @@ export default async function ProjectDetailPage({ params }) {
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
               Overview
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-base sm:leading-7">
-              {project.fullOverview}
-            </p>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-base sm:leading-7">
+              {overviewParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
           </section>
 
           {/* The Challenge */}
@@ -203,9 +238,11 @@ export default async function ProjectDetailPage({ params }) {
             <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
               The Challenge
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-base sm:leading-7">
-              {project.problemSolved}
-            </p>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-base sm:leading-7">
+              {challengeParagraphs.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </div>
           </section>
 
           {/* Key Features */}
@@ -231,6 +268,20 @@ export default async function ProjectDetailPage({ params }) {
             </ul>
           </section>
 
+          {project.architectureNotes && (
+            <section
+              id="architecture"
+              className="scroll-mt-24 border-t border-neutral-200 pt-10 dark:border-white/[0.08]"
+            >
+              <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
+                How It&apos;s Built
+              </h2>
+              <p className="mt-4 rounded-2xl border border-neutral-200 bg-white p-6 text-sm leading-relaxed text-neutral-600 dark:border-white/[0.08] dark:bg-[#0f1015] dark:text-zinc-300 sm:text-base sm:leading-7">
+                {project.architectureNotes}
+              </p>
+            </section>
+          )}
+
           {/* More Projects (Edge-to-Edge Images) */}
           <section
             id="more-projects"
@@ -246,7 +297,7 @@ export default async function ProjectDetailPage({ params }) {
                   href={`/projects/${other.slug}`}
                   className="dev-card group overflow-hidden rounded-2xl"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-b-xl bg-[#0b0d12]">
+                  <div className="relative aspect-[2/1] w-full overflow-hidden rounded-b-xl bg-[#0b0d12]">
                     <Image
                       src={other.image}
                       alt={other.title}

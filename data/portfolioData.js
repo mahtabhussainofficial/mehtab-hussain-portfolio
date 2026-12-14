@@ -32,8 +32,8 @@ export const aboutData = {
     },
     {
       label: 'PROJECTS',
-      value: '4+',
-      caption: 'Featured web & data builds',
+      value: '3',
+      caption: 'Featured web builds',
     },
     {
       label: 'CERTIFIED',
@@ -206,96 +206,100 @@ export const servicesData = [
 
 export const projectsData = [
   {
-    slug: 'gupshup',
-    title: 'Gupshup',
-    category: 'Social platform · Full-stack application',
+    slug: 'mehtab-hussain-portfolio',
+    title: 'Mehtab Hussain Portfolio',
+    category: 'Personal brand · Web application',
+    status: 'Completed',
     shortDesc:
-      'A full-stack social discussion platform powered by FastAPI, PostgreSQL, SQLAlchemy, and containerized Docker workflows.',
-    fullOverview:
-      'Gupshup is a full-stack social application built to support real-time community discussions, structured user profiles, and clean RESTful API communication backed by PostgreSQL and containerized deployment.',
-    problemSolved:
-      'Many lightweight community platforms suffer from tightly coupled monoliths and fragile database migrations. Gupshup separates API validation, relational persistence, and environment packaging for predictable scaling.',
-    keyFeatures: [
-      'RESTful API architecture built with FastAPI and strict Pydantic schemas',
-      'Relational PostgreSQL data modeling using SQLAlchemy ORM',
-      'User authentication, post feeds, and structured interaction endpoints',
-      'Dockerized application environment for consistent local and cloud runs',
+      'My personal portfolio site built with Next.js 15, React 19, Tailwind CSS, and Framer Motion, with separate case study pages for every project and service.',
+    fullOverview: [
+      'I built this portfolio to replace a basic one-page site. Every project and service has its own page under /projects/[slug] and /services/[slug], so anyone checking my work can read how a project was actually built instead of guessing from a two-line card.',
+      'It runs on the Next.js 15 App Router and React 19, and all pages are pre-rendered as static HTML at build time on Vercel.',
     ],
-    techStack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
-    liveUrl: 'https://gupshup-demo.example.com',
-    githubUrl: 'https://github.com/mahtabhussainofficial/gupshup',
+    problemSolved: [
+      'I did not want to hook up a headless CMS or database just to edit my own bio or add a new project. Keeping everything in a single file (data/portfolioData.js) means updating experience or publishing a new case study takes one edit and a git push.',
+      'I also wanted dark and light mode without the page flashing on load, separate layouts for mobile and desktop project cards so touch users do not miss hover text, and clean metadata so Google and link previews pick up each project properly.',
+    ],
+    keyFeatures: [
+      'Static pages generated at build time for /projects/[slug] and /services/[slug] using generateStaticParams',
+      'Dark and light theme switching with next-themes and Tailwind CSS',
+      'Tabbed About section for Overview, Work Experience, Education, and Certifications',
+      'Dedicated mobile card layout alongside desktop hover-reveal cards in Framer Motion',
+      'Dynamic sitemap.xml, robots.txt, Open Graph tags, and JSON-LD schema per page',
+      'Self-hosted Plus Jakarta Sans font and optimized images via next/image',
+    ],
+    architectureNotes:
+      'All content lives in data/portfolioData.js and feeds the home page, dynamic [slug] routes, Open Graph metadata, and sitemap at build time. UI components stay purely presentational, and Vercel handles builds and deployments straight from GitHub.',
+    techStack: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    liveUrl: 'https://mahtabhussain.vercel.app/',
+    githubUrl: 'https://github.com/mahtabhussainofficial/mehtab-hussain-portfolio',
     featured: true,
     filterGroup: 'Web Apps',
-    image: '/images/projects/gupshup.jpg',
+    image: '/images/projects/mehtab-portfolio.jpg',
   },
   {
-    slug: 'business-expense-tracker',
-    title: 'Business Expense Tracker',
-    category: 'Business finance · Role-based access',
+    slug: 'lokvirsa',
+    title: 'LokVirsa',
+    category: 'EdTech platform · Multi-script Punjabi',
+    status: 'In Progress',
     shortDesc:
-      'A multi-role business finance web app for tracking expenses, approvals, and category insights with interactive charts.',
-    fullOverview:
-      'Designed for small teams and finance managers, Business Expense Tracker centralizes expense logging, role-based approval permissions, and visual monthly spending breakdowns in a clean web dashboard.',
-    problemSolved:
-      'Spreadsheet-based expense tracking creates version conflicts and lacks accountability. This platform enforces role-based access controls and gives leadership immediate visibility into spending patterns.',
-    keyFeatures: [
-      'Role-based access control separating employees, reviewers, and admins',
-      'Structured expense categorization and audit-ready SQLite persistence',
-      'Interactive spending trend and category charts via Chart.js',
-      'Server-rendered Flask workflows with clean validation feedback',
+      'A Punjabi learning platform for kids supporting Shahmukhi (RTL), Gurmukhi (LTR), and Roman Punjabi, built with Next.js, FastAPI, PostgreSQL, and Supabase RLS.',
+    fullOverview: [
+      'LokVirsa is a Punjabi learning platform I am building at AbramSoft, starting with a Kids Zone for children and diaspora families. It teaches Punjabi alphabets, everyday words, and short guided lessons across Shahmukhi (right-to-left), Gurmukhi (left-to-right), and Roman Punjabi.',
+      'The project has a Next.js and TypeScript frontend paired with a Python FastAPI backend, async SQLAlchemy, Alembic migrations, and Supabase PostgreSQL with Row Level Security.',
     ],
-    techStack: ['Flask', 'SQLAlchemy', 'SQLite', 'Chart.js'],
-    liveUrl: 'https://expense-tracker-demo.example.com',
-    githubUrl: 'https://github.com/mahtabhussainofficial/business-expense-tracker',
+    problemSolved: [
+      'Punjabi is not written in one script. Families in Pakistan read Shahmukhi (RTL), families in India or abroad often read Gurmukhi (LTR), and younger kids start with Roman Punjabi. Because of that, every alphabet letter, word, and lesson in the database has to store all three scripts with proper letter ordering and text direction.',
+      'We also needed to make sure public learning APIs never expose draft content. Public endpoints run with SET LOCAL ROLE anon so PostgreSQL RLS only returns published records, and lesson publishing goes through an internal CLI that checks dependencies before anything goes live.',
+    ],
+    keyFeatures: [
+      'Multi-script data model for Shahmukhi (RTL), Gurmukhi (LTR), and Roman Punjabi with per-script letter order and pronunciation notes',
+      'Next.js App Router and TypeScript Kids Zone UI for categories, alphabets, vocabulary, and word details',
+      'FastAPI /api/v1 backend with Pydantic validation, Supabase JWT verification, and batched lesson-step queries to avoid N+1 loads',
+      'Async PostgreSQL + SQLAlchemy/asyncpg with Alembic migrations and Row Level Security policies',
+      'Idempotent UUIDv5 seed loader (categories, alphabets, vocabulary, lessons) that safely inserts drafts with ON CONFLICT DO NOTHING',
+      'Internal editorial publishing CLI using a separate PUBLISH_DATABASE_URL, dependency checks, and edit-invalidation triggers',
+    ],
+    architectureNotes:
+      'LokVirsa runs as a monorepo separating the Next.js + TypeScript frontend from a modular FastAPI backend. Public learning routes query PostgreSQL under the anon role so RLS enforces published-only reads, while user profiles verify Supabase JWTs and editorial publishing runs from a separate CLI.',
+    techStack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Supabase'],
+    liveUrl: null,
+    githubUrl: null,
     featured: true,
     filterGroup: 'Web Apps',
-    image: '/images/projects/business-expense-tracker.jpg',
+    image: '/images/projects/lokvirsa.png',
   },
   {
-    slug: 'real-estate-data-analysis',
-    title: 'Real Estate Data Analysis',
-    category: 'Data analysis · Property trends',
+    slug: 'gupshup-community',
+    title: 'Gupshup Community',
+    category: 'Social platform · Full-stack web app',
+    status: 'Completed',
     shortDesc:
-      'Exploratory property market analysis uncovering pricing drivers, regional trends, and valuation outliers.',
-    fullOverview:
-      'An analytical study of residential real estate listings using Python data tooling to clean raw market records, evaluate price-per-square-foot distributions, and surface neighborhood-level pricing dynamics.',
-    problemSolved:
-      'Raw property listing datasets contain missing attributes, inconsistent units, and skewed outliers that distort pricing decisions. The pipeline standardizes records and highlights reliable market signals.',
-    keyFeatures: [
-      'Automated missing-value handling, outlier filtering, and feature normalization',
-      'Statistical summaries across property types, sizes, and locations',
-      'Reproducible Jupyter notebooks documenting methodology and insights',
-      'Clear visual comparisons of pricing correlations and regional trends',
+      'A full-stack community discussion platform built with FastAPI, PostgreSQL 16, SQLAlchemy 2, and Jinja2, containerized with Docker and deployed on Azure Container Apps.',
+    fullOverview: [
+      'Gupshup Community is a full-stack discussion and social platform built with FastAPI, PostgreSQL 16, SQLAlchemy 2, and Jinja2. Members can create accounts, publish discussions, keep private drafts, vote and comment on posts, manage their profiles and avatars, and recover accounts through password-reset emails.',
+      'The app is containerized with Docker and deployed live on Azure Container Apps, sharing one authentication, Pydantic validation, and database layer across both the browser UI and the JSON API.',
     ],
-    techStack: ['Python', 'Pandas', 'NumPy', 'Jupyter'],
-    liveUrl: 'https://real-estate-analysis-demo.example.com',
-    githubUrl: 'https://github.com/mahtabhussainofficial/real-estate-data-analysis',
-    featured: true,
-    filterGroup: 'Data & Python',
-    image: '/images/projects/real-estate-data-analysis.jpg',
-  },
-  {
-    slug: 'smart-file-organizer',
-    title: 'Smart File Organizer',
-    category: 'Python utility · File management',
-    shortDesc:
-      'An automated Python CLI utility that categorizes cluttered directories safely with structured operation logging.',
-    fullOverview:
-      'Smart File Organizer automates repetitive directory cleanup by inspecting file extensions, routing documents/media/archives into structured folders, and maintaining traceable audit logs of every move.',
-    problemSolved:
-      'Manual file sorting wastes time and risks accidental overwrites. The utility applies deterministic classification rules, collision-safe naming, and detailed logs so every operation is auditable.',
-    keyFeatures: [
-      'Rule-based file classification across documents, images, code, and archives',
-      'Collision-safe file handling to prevent accidental data overwrites',
-      'Structured execution and error tracking using Python Logging',
-      'Lightweight, zero-bloat CLI design ready for scheduled automation',
+    problemSolved: [
+      'In many web apps, server-rendered pages and JSON APIs duplicate validation and permission logic, which makes it easy to leak drafts or allow inconsistent writes. Here, the Jinja2 templates stay thin and the browser JavaScript calls the same FastAPI endpoints used by external API clients.',
+      'Testing against SQLite also hides real PostgreSQL constraints and query behavior. To catch those early, the Pytest suite runs against a real PostgreSQL container, and profile picture uploads are checked with Pillow for format, file size, and pixel limits before resizing to 400x400 JPEGs.',
     ],
-    techStack: ['Python', 'Logging'],
-    liveUrl: 'https://smart-file-organizer-demo.example.com',
-    githubUrl: 'https://github.com/mahtabhussainofficial/smart-file-organizer',
+    keyFeatures: [
+      'JWT authentication supporting login by either email or username with bcrypt password hashing',
+      'Discussion publishing workflow with public posts and private owner-only drafts',
+      'Likes, comments, text search, owner filters, sorting, and X-Total-Count paginated feeds',
+      'User profiles with bios, case-insensitive unique usernames, and Pillow-resized 400x400 JPEG avatars',
+      'Expiring single-use password reset tokens with pluggable console and SMTP email delivery',
+      'Alembic migrations, real PostgreSQL Pytest suite, Docker Compose setup, and Azure Container Apps hosting',
+    ],
+    architectureNotes:
+      'Requests hit FastAPI routers, pass through Pydantic 2 validation and JWT auth dependencies, and read/write PostgreSQL 16 through SQLAlchemy 2 sessions with Alembic migrations. The app runs on Uvicorn inside Docker and is hosted on Azure Container Apps.',
+    techStack: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker', 'Azure'],
+    liveUrl: 'https://gupshup.blacktree-a2b26761.centralindia.azurecontainerapps.io/',
+    githubUrl: null,
     featured: true,
-    filterGroup: 'Data & Python',
-    image: '/images/projects/smart-file-organizer.jpg',
+    filterGroup: 'Web Apps',
+    image: '/images/projects/gupshup-community.jpg',
   },
 ];
 
