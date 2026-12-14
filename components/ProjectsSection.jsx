@@ -96,9 +96,9 @@ export default function ProjectsSection() {
                     <div className="flex flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <h3 className="font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
-                            {project.title}
-                          </h3>
+                          <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#456E09] dark:text-[#9CE231]">
+                            {subCat}
+                          </p>
                           <span
                             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                               isInProgress
@@ -114,6 +114,9 @@ export default function ProjectsSection() {
                             {statusLabel}
                           </span>
                         </div>
+                        <h3 className="mt-2 font-display text-xl font-extrabold tracking-tight text-[#0A0A0A] dark:text-white">
+                          {project.title}
+                        </h3>
                         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400">
                           {project.shortDesc}
                         </p>

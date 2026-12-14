@@ -81,6 +81,21 @@ export default async function ServiceDetailPage({ params }) {
           },
         ],
       },
+      ...(service.faqs?.length
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: service.faqs.map((item) => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: item.a,
+                },
+              })),
+            },
+          ]
+        : []),
     ],
   };
 
@@ -149,7 +164,7 @@ export default async function ServiceDetailPage({ params }) {
             </div>
           </div>
 
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0d12] lg:aspect-auto lg:min-h-[340px]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0b0d12] lg:aspect-auto lg:min-h-[340px]">
             <Image
               src={service.image}
               alt={service.title}
@@ -213,6 +228,30 @@ export default async function ServiceDetailPage({ params }) {
         </section>
       </div>
 
+      {/* Common Questions (AEO) */}
+      {service.faqs?.length > 0 && (
+        <section className="mt-12 border-t border-neutral-200 pt-10 dark:border-white/[0.08]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
+            Common Questions
+          </h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {service.faqs.map((faq) => (
+              <div
+                key={faq.q}
+                className="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0f1015]"
+              >
+                <h3 className="text-sm font-bold text-[#0A0A0A] dark:text-white sm:text-base">
+                  {faq.q}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-zinc-400">
+                  {faq.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Explore Other Services (Edge-to-Edge Images) */}
       <div className="mt-14 border-t border-neutral-200 pt-10 dark:border-white/[0.08]">
         <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
@@ -225,7 +264,7 @@ export default async function ServiceDetailPage({ params }) {
               href={`/services/${other.slug}`}
               className="dev-card group overflow-hidden rounded-2xl"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-b-xl bg-[#0b0d12]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-b-xl bg-[#0b0d12]">
                 <Image
                   src={other.image}
                   alt={other.title}

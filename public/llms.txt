@@ -3,21 +3,25 @@
 > Official portfolio of Mehtab Hussain (also known as Mahtab Hussain / Mehtab Buttar), Full-Stack Web Developer based in Lahore, Pakistan (UTC+5).
 
 ## Core Expertise
-- Frontend: Next.js, React, JavaScript, Tailwind CSS, Framer Motion
-- Backend: Python, FastAPI, Flask, SQLAlchemy, Pydantic, JWT Authentication
-- Database & DevOps: PostgreSQL, Pytest, Docker, Microsoft Azure
+- Frontend: Next.js 15, React 19, TypeScript, JavaScript, Tailwind CSS, Framer Motion
+- Backend: Python, FastAPI, Flask, SQLAlchemy 2, Pydantic 2, JWT Authentication, RBAC
+- Database, Analytics & DevOps: PostgreSQL 16, Supabase RLS, Pandas, NumPy, Matplotlib, Pytest, Docker, Microsoft Azure, Vercel
 
 ## Services
-- Web Design (`/services/web-design`)
-- Application Development (`/services/application-development`)
-- Web Development (`/services/web-development`)
-- Custom Software Development (`/services/custom-software-development`)
-- Business Analytics (`/services/business-analytics`)
+- Web Design & Development (`/services/web-design-development`)
+- Full-Stack Application Development (`/services/full-stack-application-development`)
+- Backend & API Development (`/services/backend-api-development`)
+- API Integration & Automation (`/services/api-integration-automation`)
+- Dashboard & Admin Panel Development (`/services/dashboard-admin-panel-development`)
+- Business & Data Analytics (`/services/business-analytics`)
 
 ## Featured Projects
-- Mehtab Hussain Portfolio (`/projects/mehtab-hussain-portfolio`)
-- LokVirsa (`/projects/lokvirsa`)
-- Gupshup Community (`/projects/gupshup-community`)
+- Mehtab Hussain Portfolio (`/projects/mehtab-hussain-portfolio`) — Next.js 15 SSG personal portfolio & case study platform (Live: https://mahtabhussain.vercel.app/)
+- Gupshup Community (`/projects/gupshup-community`) — FastAPI, PostgreSQL 16, Jinja2, Docker, Azure Container Apps community Q&A platform (Live: https://gupshup.blacktree-a2b26761.centralindia.azurecontainerapps.io/)
+- LokVirsa (`/projects/lokvirsa`) — Multi-script Punjabi learning platform (Shahmukhi RTL, Gurmukhi LTR, Roman) with Next.js, FastAPI, Supabase RLS
+- Pakistan Real Estate Analysis (`/projects/real-estate-analysis`) — Python, Pandas, NumPy, Matplotlib, ReportLab exploratory analysis across 5 Pakistani cities
+- Dispatch — Bulk Email Tool (`/projects/dispatch-email-automation`) — Multi-user FastAPI + Pandas CSV emailer deployed on Vercel (Live: https://dispatch-ashy-alpha.vercel.app/)
+- ServeFlow — Restaurant POS & Ops (`/projects/serveflow-restaurant-pos`) — Multi-tenant Flask Restaurant POS, KDS, Inventory, Z-Report & 5-role RBAC admin panel (Live: https://serveflow-restaurant.vercel.app/)
 
 ## Contact
 - Contact Page: `/contact`

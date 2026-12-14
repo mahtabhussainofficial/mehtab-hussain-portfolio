@@ -32,8 +32,8 @@ export const aboutData = {
     },
     {
       label: 'PROJECTS',
-      value: '5',
-      caption: 'Featured builds & tools',
+      value: '6',
+      caption: 'Web apps, tools & analytics',
     },
     {
       label: 'CERTIFIED',
@@ -113,94 +113,172 @@ export const aboutData = {
 
 export const servicesData = [
   {
-    slug: 'web-design',
-    title: 'Web Design',
+    slug: 'web-design-development',
+    title: 'Web Design & Development',
     shortDesc:
-      'Conversion-focused, responsive interfaces designed to establish trust and guide clients toward clear actions.',
+      'Fast, responsive websites, portfolios, and landing pages built with Next.js and Tailwind CSS for Core Web Vitals, SEO, and clear conversion.',
     fullDesc:
-      'Clean, modern UI/UX design tailored for SaaS products, service businesses, and startups. Every layout prioritizes accessibility, mobile responsiveness, fast visual hierarchy, and brand consistency.',
+      'I design and build production websites from layout to deployment using Next.js, React, and Tailwind CSS. Every page is engineered for fast First Contentful Paint, clean mobile usability, semantic HTML, structured JSON-LD metadata, and maintainable content.',
     deliverables: [
-      'Responsive desktop and mobile UI layouts',
-      'Design system with typography, color tokens, and reusable components',
-      'Interactive prototypes and conversion-focused landing page structure',
-      'Developer-ready handoff or direct Tailwind CSS implementation',
+      'Responsive desktop, tablet, and mobile UI layouts with separate touch-friendly card behavior',
+      'Next.js App Router static generation (SSG) for sub-second page loads',
+      'Technical SEO, Open Graph link previews, dynamic sitemap.xml, and JSON-LD schema',
+      'Accessible dark/light theme support without initial load flicker',
     ],
-    techUsed: ['Tailwind CSS', 'Figma', 'HTML5', 'CSS3', 'Framer Motion'],
-    timeline: '1–2 Weeks',
+    techUsed: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    timeline: '1–3 Weeks',
     icon: 'Palette',
-    image: '/images/services/web-design.jpg',
+    image: '/images/services/web-design-development.png',
+    faqs: [
+      {
+        q: 'How fast do Next.js static sites load?',
+        a: 'Pages are pre-rendered as static HTML at build time with optimized next/image assets and self-hosted fonts, eliminating server-render wait times.',
+      },
+      {
+        q: 'Can I update text and projects without a heavy CMS?',
+        a: 'Yes. Content can be centralized in a single structured data module so updates take one edit and a git push.',
+      },
+    ],
   },
   {
-    slug: 'application-development',
-    title: 'Application Development',
+    slug: 'full-stack-application-development',
+    title: 'Full-Stack Application Development',
     shortDesc:
-      'End-to-end full-stack applications with secure authentication, clean data models, and production deployment.',
+      'End-to-end web products from relational PostgreSQL schemas and secure APIs to responsive frontends and Dockerized cloud hosting.',
     fullDesc:
-      'Complete web application engineering from database schema design and REST APIs to interactive frontends and containerized deployments. Built for maintainability, speed, and real-world business workflows.',
+      'I build complete web applications where frontend interfaces, backend validation, relational data modeling, and cloud deployment work as one coherent system. Built for real-world multi-user workflows, strict permission boundaries, and long-term maintainability.',
     deliverables: [
-      'Database architecture, migrations, and ORM data models',
-      'Authenticated RESTful backend services with validation',
-      'Interactive frontend dashboards and role-based workflows',
-      'Dockerized setup and CI/CD deployment pipeline',
+      'PostgreSQL schema design, composite indexes, and Alembic versioned migrations',
+      'JWT or Supabase authentication with role-based permissions and Row Level Security',
+      'Interactive React/Next.js or thin server-rendered Jinja2 frontends',
+      'Dockerized containers, GitHub Actions CI, and Azure or Vercel deployment',
     ],
-    techUsed: ['FastAPI', 'React.js', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
+    techUsed: ['Next.js', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Docker'],
     timeline: '3–6 Weeks',
     icon: 'Layers',
-    image: '/images/services/application-development.jpg',
+    image: '/images/services/full-stack-application-development.png',
+    faqs: [
+      {
+        q: 'Do you handle both frontend and backend?',
+        a: 'Yes. I build the database schema, REST API, authentication, frontend UI, automated tests, and production deployment end to end.',
+      },
+      {
+        q: 'How do you prevent data leaks between public and private content?',
+        a: 'Visibility rules are enforced at the API and database layer (such as PostgreSQL Row Level Security or owner-scoped queries), never only in frontend code.',
+      },
+    ],
   },
   {
-    slug: 'web-development',
-    title: 'Web Development',
+    slug: 'backend-api-development',
+    title: 'Backend & API Development',
     shortDesc:
-      'Fast, SEO-friendly marketing sites, portfolios, and custom web platforms engineered with modern frameworks.',
+      'Type-safe RESTful APIs in Python and FastAPI with Pydantic validation, JWT auth, rate limiting, and real PostgreSQL Pytest suites.',
     fullDesc:
-      'Production-grade websites built with Next.js, React, or server-rendered Python templates. Focused on Core Web Vitals, semantic HTML, clean routing, and seamless dark/light user experiences.',
+      'I engineer reliable backend services using FastAPI, Flask, SQLAlchemy 2, and PostgreSQL. Every endpoint enforces strict Pydantic request/response schemas, password hashing, throttling, and database constraints tested against a real PostgreSQL instance.',
     deliverables: [
-      'Responsive multi-page or hybrid single-page architecture',
-      'SEO metadata, Open Graph setup, and performance optimization',
-      'CMS or centralized structured content integration',
-      'Cross-browser testing and production hosting setup',
+      'FastAPI REST endpoints with automatic OpenAPI (/docs) documentation',
+      'bcrypt password hashing, JWT bearer auth, failed-login throttling, and reset tokens',
+      'Alembic migrations and schema-sync verification against SQLAlchemy models',
+      'Automated Pytest integration suites running in GitHub Actions CI',
     ],
-    techUsed: ['Next.js', 'React.js', 'JavaScript', 'Tailwind CSS', 'Jinja2'],
-    timeline: '2–3 Weeks',
+    techUsed: ['Python', 'FastAPI', 'PostgreSQL', 'Pydantic', 'Pytest'],
+    timeline: '2–4 Weeks',
     icon: 'Code2',
-    image: '/images/services/web-development.jpg',
+    image: '/images/services/backend-api-development.png',
+    faqs: [
+      {
+        q: 'Why test against PostgreSQL instead of SQLite?',
+        a: 'SQLite hides production constraints like partial unique indexes and timezone-aware timestamps. Testing against PostgreSQL catches schema issues early.',
+      },
+      {
+        q: 'Are APIs documented for mobile or third-party clients?',
+        a: 'Yes. FastAPI generates live OpenAPI and ReDoc documentation automatically from Pydantic schemas.',
+      },
+    ],
   },
   {
-    slug: 'custom-software-development',
-    title: 'Custom Software Development',
+    slug: 'api-integration-automation',
+    title: 'API Integration & Automation',
     shortDesc:
-      'Tailored internal tools, workflow automation utilities, and backend systems built around your exact operations.',
+      'Custom Python tools, CSV processing pipelines, SMTP dispatchers, and workflow automation that eliminate repetitive manual tasks.',
     fullDesc:
-      'Bespoke software solutions designed to eliminate repetitive manual work, connect disparate systems, and enforce business rules reliably with thorough automated testing and structured logging.',
+      'I build tailored automation utilities and web tools that connect spreadsheets, email servers, and external APIs—replacing manual copy-paste workflows with validated, logged, and retry-safe pipelines.',
     deliverables: [
-      'Requirements discovery and technical architecture specification',
-      'Custom Python/API services, CLI tools, or internal admin portals',
-      'Automated test suite with Pytest and API documentation',
-      'Deployment scripts, monitoring logs, and handover documentation',
+      'CSV/Excel ingestion, validation, and personalized template rendering',
+      'SMTP TLS email automation with attachments, dry-run simulation, and retry logic',
+      'Per-request credential handling with zero sensitive data persisted on disk',
+      'Clean browser workspace or CLI runner deployed on Vercel or Docker',
     ],
-    techUsed: ['Python', 'FastAPI', 'Flask', 'Pydantic', 'Pytest'],
-    timeline: '2–5 Weeks',
+    techUsed: ['Python', 'FastAPI', 'Pandas', 'SMTP TLS', 'Vercel'],
+    timeline: '1–3 Weeks',
     icon: 'Cpu',
-    image: '/images/services/custom-software-development.jpg',
+    image: '/images/services/api-integration-automation.png',
+    faqs: [
+      {
+        q: 'Can non-technical staff run these automation tools?',
+        a: 'Yes. I wrap Python automation engines in clean browser dashboards with dry-run testing and live previews so teams can operate them safely.',
+      },
+      {
+        q: 'How are sender credentials protected in multi-user tools?',
+        a: 'Credentials are passed per request over HTTPS and never stored in databases or server logs.',
+      },
+    ],
+  },
+  {
+    slug: 'dashboard-admin-panel-development',
+    title: 'Dashboard & Admin Panel Development',
+    shortDesc:
+      'Operational admin portals, POS billing terminals, inventory controls, and multi-role RBAC systems built for real business workflows.',
+    fullDesc:
+      'I build multi-tenant business dashboards and admin panels tailored to specific industries—combining live order/POS workflows, kitchen or team queues, stock alerts, shift cash reconciliation, role-based access control, and audit trails.',
+    deliverables: [
+      'Multi-role RBAC permissions (Owner, Manager, Cashier, Waiter, Kitchen/Staff)',
+      'Server-calculated POS/order billing, printable receipts, and inventory alerts',
+      'Daily shift cash reconciliation (Z-Reports) and formula-safe CSV exports',
+      'CSRF protection, HttpOnly cookies, and tamper-evident activity audit logs',
+    ],
+    techUsed: ['Flask', 'Python', 'SQLAlchemy', 'Chart.js', 'Tailwind CSS'],
+    timeline: '2–5 Weeks',
+    icon: 'Layers',
+    image: '/images/services/dashboard-admin-panel-development.png',
+    faqs: [
+      {
+        q: 'Can different staff members have restricted access?',
+        a: 'Yes. Role-based access control restricts sensitive actions like voiding orders, giving high discounts, or viewing financial totals to Managers and Owners.',
+      },
+      {
+        q: 'Can reports be exported for accounting?',
+        a: 'Yes. Dashboards include sanitized CSV exports and printable shift summaries.',
+      },
+    ],
   },
   {
     slug: 'business-analytics',
-    title: 'Business Analytics',
+    title: 'Business & Data Analytics',
     shortDesc:
-      'Actionable data pipelines, exploratory analysis, and visual reporting dashboards that turn raw data into decisions.',
+      'Structured data cleaning, exploratory analysis, statistical trend charts, and executive PDF reporting that turn raw data into decisions.',
     fullDesc:
-      'Structured data cleaning, statistical trend analysis, and interactive reporting for operations, finance, and real estate datasets—helping stakeholders spot bottlenecks and growth opportunities clearly.',
+      'I build reproducible Python and Jupyter analysis pipelines that audit messy datasets, handle missing values and duplicates defensibly, engineer domain metrics, and output publication-ready charts and management PDF reports.',
     deliverables: [
-      'Cleaned and validated datasets from CSV, SQL, or API sources',
-      'Exploratory analysis notebooks with documented findings',
-      'KPI visualizations and executive summary charts',
-      'Repeatable Python scripts for ongoing reporting',
+      'Data quality audits with group-wise imputation and duplicate detection',
+      'Normalized KPIs, correlation matrices, and segment breakdowns',
+      'High-resolution Matplotlib visualizations and exported CSV summary tables',
+      'Automated multi-page ReportLab PDF reports with clear recommendations',
     ],
     techUsed: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
     timeline: '1–3 Weeks',
     icon: 'BarChart3',
-    image: '/images/services/business-analytics.jpg',
+    image: '/images/services/business-analytics.png',
+    faqs: [
+      {
+        q: 'How do you handle missing or duplicate records?',
+        a: 'Rather than dropping rows blindly or using one global average, I apply group-wise median imputation and ID-agnostic duplicate checks.',
+      },
+      {
+        q: 'What outputs do stakeholders receive?',
+        a: 'You receive the cleaned dataset, summary CSV tables, PNG charts, and an executive PDF report.',
+      },
+    ],
   },
 ];
 
@@ -364,6 +442,38 @@ export const projectsData = [
     featured: true,
     filterGroup: 'Automation',
     image: '/images/projects/dispatch.png',
+  },
+  {
+    slug: 'serveflow-restaurant-pos',
+    title: 'ServeFlow — Restaurant POS & Ops',
+    category: 'Admin Panel · Restaurant ERP',
+    status: 'Completed',
+    shortDesc:
+      'A multi-tenant restaurant POS, Kitchen Display System (KDS), inventory control, and daily cash closing (Z-Report) admin panel built with Flask, SQLAlchemy, and Chart.js.',
+    fullOverview: [
+      'ServeFlow is a full restaurant operations and finance admin panel built to solve the daily leaks restaurants face: unverified waiter billing, mid-rush ingredient stockouts, unpaid supplier bills (udhaar), and end-of-shift cash pilferage.',
+      'It combines an interactive floor-table POS terminal, a price-free Kitchen Display System (KDS) for chefs, raw ingredient stock alerts, guest loyalty tracking, 5-role RBAC permissions, and daily Z-Report cash reconciliation—deployed live on Vercel.',
+    ],
+    problemSolved: [
+      'Generic expense trackers only record income and expenses, which fails to catch kitchen wastage, supplier credit, or cashier-side cash variances. ServeFlow links POS table settlement directly to the daily cash ledger, flags food cost above 35% of sales, and reconciles expected drawer cash against actual counted cash.',
+      'To keep billing tamper-proof and prevent unauthorized voids or high discounts, all menu prices are looked up server-side, discounts over 15% and order voids are restricted to Managers/Owners, and every sensitive action is recorded in an immutable Audit Trail.',
+    ],
+    keyFeatures: [
+      'POS terminal with 8-table floor grid, category tabs, server-locked menu prices, discounts, tax, and printable 80mm thermal receipts',
+      'Dedicated Kitchen Display System (KDS) showing active KOT tickets, quantities, and spice notes with prices hidden from kitchen staff',
+      'Kitchen inventory tracking with low-stock alerts and 1-click restock that logs Paid or Pending (Udhaar) supplier bills',
+      'Daily Shift Closing (Z-Report) comparing expected cash against actual counted cash to surface over/short variances',
+      '5-role RBAC (Admin, Manager, Cashier, Waiter, Kitchen), CRM guest loyalty points, and CSV closing exports with formula-injection protection',
+      'CSRF protection, HttpOnly/SameSite session cookies, and 1-click Demo Restaurant workspace seeding',
+    ],
+    architectureNotes:
+      'Built on Flask and SQLAlchemy with per-company multi-tenant isolation, timing-safe HMAC CSRF checks on all state-changing routes, and automatic SQLite/PostgreSQL schema initialization deployed on Vercel.',
+    techStack: ['Flask', 'Python', 'SQLAlchemy', 'Chart.js', 'Tailwind CSS'],
+    liveUrl: 'https://serveflow-restaurant.vercel.app/',
+    githubUrl: 'https://github.com/mahtabhussainofficial/business-expense-tracker',
+    featured: true,
+    filterGroup: 'Admin Panels',
+    image: '/images/projects/serveflow.png',
   },
 ];
 
