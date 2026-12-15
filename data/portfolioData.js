@@ -1,8 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : 'https://mehtabhussain.vercel.app');
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://mahtabhussain.vercel.app';
 
 export const profileData = {
   name: 'Mehtab Hussain',

@@ -10,14 +10,48 @@ import ScrollReveal from '@/components/ScrollReveal';
 import ServicePatternCard from '@/components/ServicePatternCard';
 import SkillsShowcase from '@/components/SkillsShowcase';
 import {
+  SITE_URL,
   aboutData,
+  profileData,
   projectsData,
   servicesData,
 } from '@/data/portfolioData';
 
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person`,
+      name: 'Mehtab Hussain',
+      alternateName: ['Mahtab Hussain', 'Mahtab Buttar'],
+      jobTitle: 'Full-Stack Web Developer',
+      url: SITE_URL,
+      image: `${SITE_URL}${profileData.avatar}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Lahore',
+        addressCountry: 'PK',
+      },
+      sameAs: [profileData.github, profileData.linkedin],
+      knowsAbout: ['Python', 'FastAPI', 'Next.js', 'React', 'PostgreSQL'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'Mehtab Hussain — Full-Stack Web Developer in Lahore',
+      url: SITE_URL,
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <div className="text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData) }}
+      />
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-4 sm:px-6 lg:px-8 lg:pt-6">
         <div className="grid items-start gap-12 lg:grid-cols-[340px_1fr] lg:gap-14">
           {/* LEFT COLUMN: Sticky Interactive White Profile Card */}
@@ -29,14 +63,16 @@ export default function HomePage() {
             <section id="home" className="scroll-mt-24 space-y-10 lg:space-y-0">
               <div className="pt-1 lg:min-h-[calc(100vh-5rem)] lg:pt-2">
                 <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="block text-white">Full-Stack</span>
+                  <span className="sr-only">Mehtab Hussain — </span>
+                  <span className="block text-white">Full-Stack </span>
                   <span className="block text-[#9CE231]">Developer</span>
                 </h1>
 
                 <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-[17px] sm:leading-7">
-                  Building fast, maintainable web applications with React,
-                  Next.js, FastAPI, and PostgreSQL — engineered for clarity,
-                  security, and long-term scale.
+                  I&apos;m Mehtab Hussain, a Full-Stack Web Developer based in
+                  Lahore, Pakistan. I build scalable web apps and REST APIs with
+                  Next.js, React, FastAPI, and PostgreSQL — currently available
+                  for freelance projects.
                 </p>
 
                 {/* 3 Bold White Stats — Centered 3-Col Row on Mobile, Sawad Scale on Desktop */}
@@ -84,7 +120,7 @@ export default function HomePage() {
             <ScrollReveal>
               <section id="projects" className="scroll-mt-24">
               <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                <span className="block text-white">Recent</span>
+                <span className="block text-white">Recent </span>
                 <span className="block text-[#9CE231]">Projects</span>
               </h2>
 
@@ -98,7 +134,7 @@ export default function HomePage() {
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#11100f] sm:aspect-[16/10]">
                       <Image
                         src={project.image}
-                        alt={project.title}
+                        alt={`${project.title} — ${project.category}`}
                         fill
                         sizes="(max-width: 640px) 100vw, 176px"
                         className="object-contain p-1 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
@@ -127,7 +163,7 @@ export default function HomePage() {
             <ScrollReveal>
               <section id="experience" className="scroll-mt-24">
                 <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="block text-white">Work</span>
+                  <span className="block text-white">Work </span>
                   <span className="block text-[#9CE231]">Experience</span>
                 </h2>
 
@@ -139,7 +175,7 @@ export default function HomePage() {
             <ScrollReveal>
               <section id="services" className="scroll-mt-24">
                 <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="block text-white">Services</span>
+                  <span className="block text-white">Services </span>
                   <span className="block text-[#9CE231]">&amp; Scope</span>
                 </h2>
 
@@ -155,14 +191,15 @@ export default function HomePage() {
             <ScrollReveal>
               <section id="about" className="scroll-mt-24">
                 <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="block text-white">About</span>
+                  <span className="block text-white">About </span>
                   <span className="block text-[#9CE231]">Me</span>
                 </h2>
 
                 {/* Overview — Crisp & Scannable */}
                 <div className="mt-8 border-l-2 border-[#9CE231] pl-4">
                   <p className="text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
-                    {aboutData.bioParagraphs[0]}
+                    {aboutData.bioParagraphs[0]}{' '}
+                    Also known online as Mahtab Hussain / Mahtab Buttar.
                   </p>
                 </div>
 
@@ -178,7 +215,7 @@ export default function HomePage() {
             <ScrollReveal>
               <section id="contact" className="scroll-mt-24">
                 <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="block text-white">Let&apos;s Work</span>
+                  <span className="block text-white">Let&apos;s Work </span>
                   <span className="block text-[#9CE231]">Together</span>
                 </h2>
 

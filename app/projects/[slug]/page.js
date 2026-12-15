@@ -23,16 +23,26 @@ export async function generateMetadata({ params }) {
     return { title: 'Project Not Found' };
   }
 
+  const pageUrl = `${SITE_URL}/projects/${project.slug}`;
+
   return {
     title: `${project.title} — Case Study`,
     description: project.shortDesc,
     alternates: {
-      canonical: `/projects/${project.slug}`,
+      canonical: pageUrl,
     },
     openGraph: {
+      type: 'article',
+      url: pageUrl,
       title: `${project.title} — Case Study | Mehtab Hussain`,
       description: project.shortDesc,
       images: project.image ? [{ url: project.image, alt: project.title }] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} — Case Study | Mehtab Hussain`,
+      description: project.shortDesc,
+      images: project.image ? [project.image] : [],
     },
   };
 }

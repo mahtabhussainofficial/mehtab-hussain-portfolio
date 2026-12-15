@@ -26,16 +26,26 @@ export async function generateMetadata({ params }) {
     return { title: 'Service Not Found' };
   }
 
+  const pageUrl = `${SITE_URL}/services/${service.slug}`;
+
   return {
     title: service.title,
     description: service.shortDesc,
     alternates: {
-      canonical: `/services/${service.slug}`,
+      canonical: pageUrl,
     },
     openGraph: {
+      type: 'website',
+      url: pageUrl,
       title: `${service.title} | Mehtab Hussain`,
       description: service.shortDesc,
       images: service.image ? [{ url: service.image, alt: service.title }] : [],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${service.title} | Mehtab Hussain`,
+      description: service.shortDesc,
+      images: service.image ? [service.image] : [],
     },
   };
 }

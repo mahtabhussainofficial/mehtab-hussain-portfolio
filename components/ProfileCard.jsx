@@ -95,7 +95,7 @@ export default function ProfileCard() {
           <div className="group relative z-10 aspect-[4/3.3] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#a8ec3b] via-[#9CE231] to-[#84c91f] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
             <Image
               src={profileData.avatar}
-              alt={profileData.name}
+              alt="Mehtab Hussain — Full-Stack Web Developer in Lahore"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 300px"
