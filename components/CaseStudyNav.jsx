@@ -36,12 +36,11 @@ export default function CaseStudyNav({ sections }) {
   }, [sections]);
 
   return (
-    <>
-      {/* Mobile / Tablet Quick-Jump Pills */}
-      <nav
-        aria-label="Case Study Sections"
-        className="flex flex-wrap gap-2 lg:hidden"
-      >
+    <aside className="hidden rounded-2xl border border-white/[0.08] bg-[#1e1c1a] p-5 lg:sticky lg:top-24 lg:block">
+      <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
+        On this page
+      </p>
+      <nav className="mt-4 flex flex-col gap-1.5" aria-label="Case Study Navigation">
         {sections.map((item) => {
           const isActive = activeId === item.id;
           return (
@@ -49,50 +48,22 @@ export default function CaseStudyNav({ sections }) {
               key={item.id}
               href={`#${item.id}`}
               onClick={() => setActiveId(item.id)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs transition-all duration-200 ${
                 isActive
-                  ? 'border-[#9CE231] bg-[#9CE231] text-[#0A0A0A]'
-                  : 'border-neutral-200 bg-white text-neutral-600 dark:border-white/[0.08] dark:bg-[#0f1015] dark:text-zinc-400'
+                  ? 'bg-[#9CE231] font-bold text-[#151312]'
+                  : 'font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-white'
               }`}
             >
-              {item.label}
+              <span
+                className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
+                  isActive ? 'bg-[#151312]' : 'bg-zinc-600'
+                }`}
+              />
+              <span>{item.label}</span>
             </a>
           );
         })}
       </nav>
-
-      {/* Desktop Sticky Sidebar */}
-      <aside className="hidden rounded-2xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] lg:sticky lg:top-24 lg:block">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-neutral-600 dark:text-zinc-400">
-          Case Study Sections
-        </p>
-        <nav className="mt-4 flex flex-col gap-1.5" aria-label="Case Study Navigation">
-          {sections.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={() => setActiveId(item.id)}
-                className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs transition-all duration-200 ${
-                  isActive
-                    ? 'bg-[#9CE231]/15 font-bold text-[#3F6607] dark:bg-[#9CE231]/15 dark:text-[#9CE231]'
-                    : 'font-medium text-neutral-600 hover:bg-neutral-100 hover:text-[#0A0A0A] dark:text-zinc-400 dark:hover:bg-white/[0.05] dark:hover:text-white'
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
-                    isActive
-                      ? 'bg-[#9CE231]'
-                      : 'bg-neutral-300 dark:bg-zinc-600'
-                  }`}
-                />
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-        </nav>
-      </aside>
-    </>
+    </aside>
   );
 }

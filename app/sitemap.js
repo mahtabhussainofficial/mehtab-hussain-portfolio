@@ -10,12 +10,6 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    {
-      url: `${SITE_URL}/contact`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
   ];
 
   const serviceRoutes = servicesData.map((service) => ({

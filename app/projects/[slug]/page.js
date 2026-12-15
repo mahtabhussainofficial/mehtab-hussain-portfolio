@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
-  ExternalLink,
 } from 'lucide-react';
 import CaseStudyNav from '@/components/CaseStudyNav';
 import { SITE_URL, profileData, projectsData } from '@/data/portfolioData';
@@ -110,52 +109,33 @@ export default async function ProjectDetailPage({ params }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
-      />
-      {/* Top Breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-200 pb-5 dark:border-white/[0.08]">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-600 transition-colors hover:text-[#0A0A0A] dark:text-zinc-400 dark:hover:text-[#9CE231] sm:text-sm"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to Projects</span>
-        </Link>
+    <div className="bg-[#151312] text-white">
+      <div className="mx-auto max-w-6xl px-5 pb-24 pt-4 sm:px-6 lg:px-8 lg:pt-6">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
+        />
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-semibold text-neutral-800 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-200">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
-              }`}
-            />
-            {statusLabel}
-          </span>
-          <span className="rounded-full border border-neutral-200 bg-white px-3.5 py-1 text-xs font-semibold text-[#5C8D12] dark:border-white/10 dark:bg-white/[0.03] dark:text-[#9CE231]">
-            {project.filterGroup}
-          </span>
-        </div>
-      </div>
+        <div className="grid items-start gap-10 lg:grid-cols-[220px_1fr] lg:gap-12">
+          {/* Left Sticky Case Study Index */}
+          <CaseStudyNav sections={navSections} />
 
-      {/* Hero Banner with Consistent 2:1 Image Frame */}
-      <header className="mt-8 overflow-hidden rounded-3xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015] sm:p-7 lg:p-8">
-        <div className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
-          <div className="flex flex-col justify-between">
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="text-xs font-semibold text-[#5C8D12] dark:text-[#9CE231]">
-                  {project.category}
-                </p>
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                    isInProgress
-                      ? 'border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-300'
-                      : 'border-[#5C8D12]/25 bg-[#9CE231]/15 text-[#456E09] dark:border-[#9CE231]/25 dark:bg-[#9CE231]/10 dark:text-[#9CE231]'
-                  }`}
-                >
+          {/* Right Column: Editorial Project Case Study */}
+          <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
+            {/* Top Breadcrumb */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <Link
+                href="/#projects"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to Projects</span>
+              </Link>
+
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
+                <span>{project.filterGroup}</span>
+                <span className="text-zinc-700">·</span>
+                <span className="inline-flex items-center gap-1.5 text-zinc-200">
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
                       isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
@@ -164,175 +144,151 @@ export default async function ProjectDetailPage({ params }) {
                   {statusLabel}
                 </span>
               </div>
+            </div>
 
-              <h1 className="mt-2.5 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0A0A0A] dark:text-white sm:text-4xl">
+            {/* Project Header */}
+            <header>
+              <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#9CE231] sm:text-xs">
+                {project.category}
+              </p>
+
+              <h1 className="mt-2 font-display text-2xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
                 {project.title}
               </h1>
 
-              <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-zinc-400 sm:text-[15px] sm:leading-7">
+              <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base sm:leading-7">
                 {project.shortDesc}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium text-neutral-800 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+              <p className="mt-4 text-xs font-medium text-zinc-400">
+                {project.techStack.join(' · ')}
+              </p>
 
-            {(project.liveUrl || project.githubUrl) && (
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-                {project.liveUrl ? (
+              {project.liveUrl && (
+                <div className="mt-6">
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-sweep-primary w-full px-6 py-2.5 text-sm sm:w-auto"
+                    className="btn-sweep-primary group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
                   >
                     <span>Live Demo</span>
-                    <ExternalLink className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
-                ) : (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-sweep-primary w-full px-6 py-2.5 text-sm sm:w-auto"
-                  >
-                    <span>View on GitHub</span>
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
+                </div>
+              )}
+
+              <div className="relative mt-7 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11100f]">
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 720px"
+                  className="object-contain p-1.5"
+                />
               </div>
-            )}
-          </div>
+            </header>
 
-          <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl border border-neutral-200 bg-[#0b0d12] dark:border-white/[0.08]">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-top"
-            />
-          </div>
-        </div>
-      </header>
-
-      {/* Main 2-Column Case Study Body */}
-      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[210px_1fr]">
-        <CaseStudyNav sections={navSections} />
-
-        <div className="space-y-12">
-          {/* Overview */}
-          <section id="overview" className="scroll-mt-24">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
-              Overview
-            </h2>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-base sm:leading-7">
-              {overviewParagraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-          </section>
-
-          {/* The Challenge */}
-          <section
-            id="challenge"
-            className="scroll-mt-24 border-t border-neutral-200 pt-10 dark:border-white/[0.08]"
-          >
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
-              The Challenge
-            </h2>
-            <div className="mt-4 space-y-4 text-sm leading-relaxed text-neutral-600 dark:text-zinc-300 sm:text-base sm:leading-7">
-              {challengeParagraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
-          </section>
-
-          {/* Key Features */}
-          <section
-            id="features"
-            className="scroll-mt-24 border-t border-neutral-200 pt-10 dark:border-white/[0.08]"
-          >
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
-              Key Features
-            </h2>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-              {project.keyFeatures.map((feature) => (
-                <li
-                  key={feature}
-                  className="flex items-start gap-3 rounded-2xl border border-neutral-200 bg-white p-5 dark:border-white/[0.08] dark:bg-[#0f1015]"
-                >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5C8D12] dark:text-[#9CE231]" />
-                  <span className="text-sm leading-relaxed text-neutral-700 dark:text-zinc-200">
-                    {feature}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {project.architectureNotes && (
-            <section
-              id="architecture"
-              className="scroll-mt-24 border-t border-neutral-200 pt-10 dark:border-white/[0.08]"
-            >
-              <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
-                How It&apos;s Built
+            <section id="overview" className="scroll-mt-24 border-t border-white/[0.08] pt-10">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                Overview
               </h2>
-              <p className="mt-4 rounded-2xl border border-neutral-200 bg-white p-6 text-sm leading-relaxed text-neutral-600 dark:border-white/[0.08] dark:bg-[#0f1015] dark:text-zinc-300 sm:text-base sm:leading-7">
-                {project.architectureNotes}
-              </p>
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
+                {overviewParagraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
             </section>
-          )}
 
-          {/* More Projects (Edge-to-Edge Images) */}
-          <section
-            id="more-projects"
-            className="scroll-mt-24 border-t border-neutral-200 pt-10 dark:border-white/[0.08]"
-          >
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0A] dark:text-white">
-              More Projects
-            </h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {otherProjects.map((other) => (
-                <Link
-                  key={other.slug}
-                  href={`/projects/${other.slug}`}
-                  className="dev-card group overflow-hidden rounded-2xl"
-                >
-                  <div className="relative aspect-[2/1] w-full overflow-hidden rounded-b-xl bg-[#0b0d12]">
-                    <Image
-                      src={other.image}
-                      alt={other.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 33vw"
-                      className="object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-2 p-4">
-                    <div className="min-w-0">
-                      <h3 className="truncate text-sm font-bold text-[#0A0A0A] dark:text-white">
-                        {other.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-neutral-500 dark:text-zinc-400">
-                        {other.filterGroup}
-                      </p>
+            <section
+              id="challenge"
+              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+            >
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                The Challenge
+              </h2>
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
+                {challengeParagraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+
+            <section
+              id="features"
+              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+            >
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                Key Features
+              </h2>
+              <ul className="mt-5 space-y-3">
+                {project.keyFeatures.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300 sm:text-base"
+                  >
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#9CE231]" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            {project.architectureNotes && (
+              <section
+                id="architecture"
+                className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+              >
+                <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                  How It&apos;s Built
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
+                  {project.architectureNotes}
+                </p>
+              </section>
+            )}
+
+            {/* More Projects */}
+            <section
+              id="more-projects"
+              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+            >
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                More Projects
+              </h2>
+              <div className="mt-6 space-y-3 sm:space-y-2">
+                {otherProjects.map((other) => (
+                  <Link
+                    key={other.slug}
+                    href={`/projects/${other.slug}`}
+                    className="group grid gap-3 rounded-2xl bg-[#1e1c1a]/50 p-3.5 transition-colors duration-200 hover:bg-white/[0.04] sm:grid-cols-[128px_1fr] sm:items-center sm:gap-4 sm:bg-transparent sm:p-3"
+                  >
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#11100f] sm:aspect-[16/10]">
+                      <Image
+                        src={other.image}
+                        alt={other.title}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 128px"
+                        className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
                     </div>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#9CE231]" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </section>
+                    <div className="flex min-w-0 items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-[#9CE231]">
+                          {other.title}
+                        </h3>
+                        <p className="mt-0.5 truncate text-xs text-zinc-400">
+                          {other.category}
+                        </p>
+                      </div>
+                      <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#9CE231] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>

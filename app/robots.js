@@ -4,7 +4,7 @@ export default function robots() {
   return {
     rules: [
       {
-        userAgent: '*',
+        userAgent: ['*', 'GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'],
         allow: '/',
       },
     ],

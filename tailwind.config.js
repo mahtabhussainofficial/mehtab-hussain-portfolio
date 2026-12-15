@@ -25,9 +25,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Poppins"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Poppins"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Poppins"', 'system-ui', '-apple-system', 'sans-serif'],
       },
     },
   },

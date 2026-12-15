@@ -21,7 +21,7 @@ export const aboutData = {
   eyebrow: 'About Me',
   heading: 'Full-stack engineering, built end to end.',
   bioParagraphs: [
-    "I'm Mehtab Hussain (also known as Mahtab Hussain / Mehtab Buttar), a Full-Stack Web Developer based in Lahore, Pakistan, building complete web applications from the user interface down to the database layer. I handle every stage of delivery — UI engineering, RESTful API design, relational data modeling, and cloud deployment.",
+    "I'm Mehtab Hussain, a Full-Stack Web Developer based in Lahore, Pakistan, building complete web applications from the user interface down to the database layer. I handle every stage of delivery — UI engineering, RESTful API design, relational data modeling, and cloud deployment.",
     'On the frontend, I craft fast, responsive interfaces with React, Next.js, JavaScript, and Tailwind CSS. On the backend, I engineer secure, maintainable systems using Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, Pydantic, and JWT authentication — backed by Pytest, Docker, and Microsoft Azure.',
   ],
   stats: [
@@ -51,30 +51,33 @@ export const aboutData = {
       role: 'Web Developer',
       company: 'AbramSoft (Pvt) Ltd',
       type: 'Internship',
-      period: 'Oct 2026 – Present · 3 mos',
+      period: 'Aug 2026 – Present',
       location: 'Lahore, Punjab, Pakistan · On-site',
       current: true,
       highlights: [
-        'Built Surah Games, an interactive puzzle game that teaches short surahs and duas in English, German, and Italian. Created the React interface for gameplay and the FastAPI and PostgreSQL backend for user authentication, score tracking, and dashboard analytics.',
-        'Built the Kids Zone module for Lokvirsa, a Punjabi language learning platform, from the React interface to the content delivery and progress-tracking APIs, working with the team through Git.',
+        'Implemented responsive UI components using React to enhance user engagement and accessibility across devices.',
+        'Collaborated with backend developers to design RESTful API endpoints and integrated third-party APIs to streamline data exchange.',
+        'Assisted in designing database schemas and writing SQL queries to support dynamic content rendering and data management.',
+        'Automated deployment processes with Docker and CI/CD pipelines, accelerating release consistency.',
       ],
     },
     {
       role: 'Customer Service Representative',
       company: 'The Lead Matrix',
       type: 'Full-time',
-      period: 'Jul 2026 – Sep 2026 · 3 mos',
+      period: 'May 2026 – Jul 2026',
       location: 'Lahore, Punjab, Pakistan · On-site',
       current: false,
       highlights: [
-        'Conducted outbound calls to potential clients, promoted company products, and consistently achieved monthly sales targets.',
-        'Identified customer needs, handled objections professionally, and converted leads into successful sales.',
+        'Resolved complex client issues by coordinating with technical support, reducing escalation rates by 10%.',
+        'Collaborated with sales and marketing teams to streamline lead qualification processes and improve conversion efficiency.',
+        'Conducted root cause analysis on recurring service issues and authored knowledge base articles to reduce repeat support tickets.',
       ],
     },
   ],
   education: [
     {
-      degree: 'Bachelor of Science in Computer Science, Artificial Intelligence',
+      degree: 'Bachelor of Science in Computer Science',
       institution: 'Virtual University of Pakistan (VU)',
       period: 'Aug 2026 – Aug 2030',
       grade: 'In Progress',
@@ -391,7 +394,7 @@ export const projectsData = [
     githubUrl: 'https://github.com/mahtabhussainofficial/mehtab-hussain-portfolio',
     featured: true,
     filterGroup: 'Web Apps',
-    image: '/images/projects/mehtab-portfolio.jpg',
+    image: '/images/projects/mehtab-portfolio-v3.jpg',
   },
   {
     slug: 'gupshup-community',
