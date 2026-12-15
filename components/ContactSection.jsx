@@ -315,7 +315,7 @@ export default function ContactSection({
               <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-neutral-200 dark:border-white/10">
                 <Image
                   src={profileData.avatar}
-                  alt={profileData.name}
+                  alt="Mehtab Hussain — Full-Stack Web Developer"
                   fill
                   sizes="44px"
                   className="object-cover object-top"
