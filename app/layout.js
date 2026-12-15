@@ -8,6 +8,8 @@ import ThemeProvider from '@/components/ThemeProvider';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
+import BackgroundLineArt from '@/components/BackgroundLineArt';
+import CursorFollower from '@/components/CursorFollower';
 import {
   SITE_URL,
   aboutData,
@@ -225,7 +227,9 @@ export default function RootLayout({ children }) {
         </a>
 
         <ThemeProvider>
-          <div className="relative flex min-h-screen flex-col">
+          <BackgroundLineArt />
+          <CursorFollower />
+          <div className="relative z-10 flex min-h-screen flex-col">
             <Navbar />
             <main id="main-content" className="flex-1">
               <PageTransition>{children}</PageTransition>

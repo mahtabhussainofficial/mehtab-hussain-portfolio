@@ -6,6 +6,7 @@ import CredentialsShowcase from '@/components/CredentialsShowcase';
 import ExperienceList from '@/components/ExperienceList';
 import HeroActionCards from '@/components/HeroActionCards';
 import ProfileCard from '@/components/ProfileCard';
+import ScrollReveal from '@/components/ScrollReveal';
 import ServicePatternCard from '@/components/ServicePatternCard';
 import SkillsShowcase from '@/components/SkillsShowcase';
 import {
@@ -16,7 +17,7 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="bg-[#151312] text-white">
+    <div className="text-white">
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-4 sm:px-6 lg:px-8 lg:pt-6">
         <div className="grid items-start gap-12 lg:grid-cols-[340px_1fr] lg:gap-14">
           {/* LEFT COLUMN: Sticky Interactive White Profile Card */}
@@ -80,7 +81,8 @@ export default function HomePage() {
             </section>
 
             {/* 2. Recent Projects — Exact Clean Sawad Row Style */}
-            <section id="projects" className="scroll-mt-24">
+            <ScrollReveal>
+              <section id="projects" className="scroll-mt-24">
               <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
                 <span className="block text-white">Recent</span>
                 <span className="block text-[#9CE231]">Projects</span>
@@ -119,66 +121,75 @@ export default function HomePage() {
                 ))}
               </div>
             </section>
+            </ScrollReveal>
 
             {/* 3. Work Experience — Interactive Hover-Reveal Rows (No Education/Certs) */}
-            <section id="experience" className="scroll-mt-24">
-              <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                <span className="block text-white">Work</span>
-                <span className="block text-[#9CE231]">Experience</span>
-              </h2>
+            <ScrollReveal>
+              <section id="experience" className="scroll-mt-24">
+                <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
+                  <span className="block text-white">Work</span>
+                  <span className="block text-[#9CE231]">Experience</span>
+                </h2>
 
-              <ExperienceList />
-            </section>
+                <ExperienceList />
+              </section>
+            </ScrollReveal>
 
             {/* 4. Services (6 Distinct Sawad Pattern Cards) */}
-            <section id="services" className="scroll-mt-24">
-              <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                <span className="block text-white">Services</span>
-                <span className="block text-[#9CE231]">&amp; Scope</span>
-              </h2>
+            <ScrollReveal>
+              <section id="services" className="scroll-mt-24">
+                <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
+                  <span className="block text-white">Services</span>
+                  <span className="block text-[#9CE231]">&amp; Scope</span>
+                </h2>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {servicesData.map((service) => (
-                  <ServicePatternCard key={service.slug} service={service} />
-                ))}
-              </div>
-            </section>
+                <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                  {servicesData.map((service) => (
+                    <ServicePatternCard key={service.slug} service={service} />
+                  ))}
+                </div>
+              </section>
+            </ScrollReveal>
 
             {/* 5. About Me (Overview -> Education & Certifications -> Skills) */}
-            <section id="about" className="scroll-mt-24">
-              <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                <span className="block text-white">About</span>
-                <span className="block text-[#9CE231]">Me</span>
-              </h2>
+            <ScrollReveal>
+              <section id="about" className="scroll-mt-24">
+                <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
+                  <span className="block text-white">About</span>
+                  <span className="block text-[#9CE231]">Me</span>
+                </h2>
 
-              {/* Overview — Crisp & Scannable */}
-              <div className="mt-8 border-l-2 border-[#9CE231] pl-4">
-                <p className="text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
-                  {aboutData.bioParagraphs[0]}
-                </p>
-              </div>
+                {/* Overview — Crisp & Scannable */}
+                <div className="mt-8 border-l-2 border-[#9CE231] pl-4">
+                  <p className="text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
+                    {aboutData.bioParagraphs[0]}
+                  </p>
+                </div>
 
-              {/* Interactive Education & Certifications */}
-              <CredentialsShowcase />
+                {/* Interactive Education & Certifications */}
+                <CredentialsShowcase />
 
-              {/* Interactive Skills Showcase */}
-              <SkillsShowcase />
-            </section>
+                {/* Interactive Skills Showcase */}
+                <SkillsShowcase />
+              </section>
+            </ScrollReveal>
 
             {/* 6. Let's Work Together — Direct Working Form */}
-            <section id="contact" className="scroll-mt-24">
-              <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                <span className="block text-white">Let&apos;s Work</span>
-                <span className="block text-[#9CE231]">Together</span>
-              </h2>
+            <ScrollReveal>
+              <section id="contact" className="scroll-mt-24">
+                <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
+                  <span className="block text-white">Let&apos;s Work</span>
+                  <span className="block text-[#9CE231]">Together</span>
+                </h2>
 
-              <p className="mt-4 mb-8 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Have a web product, API, or automation project in mind? Send your
-                details below and I&apos;ll get back to you promptly.
-              </p>
+                <p className="mt-4 mb-8 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
+                  Have a web product, API, or automation project in mind? Send your
+                  details below and I&apos;ll get back to you promptly.
+                </p>
 
-              <ContactSection embedded />
-            </section>
+                <ContactSection embedded />
+              </section>
+            </ScrollReveal>
           </div>
         </div>
       </div>

@@ -30,8 +30,11 @@ export default function Navbar() {
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el && marker >= el.offsetTop) {
-          current = id;
+        if (el) {
+          const sectionTop = el.getBoundingClientRect().top + window.scrollY;
+          if (marker >= sectionTop) {
+            current = id;
+          }
         }
       }
 

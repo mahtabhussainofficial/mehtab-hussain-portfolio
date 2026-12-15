@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({ params }) {
   };
 
   return (
-    <div className="bg-[#151312] text-white">
+    <div className="text-white">
       <div className="mx-auto max-w-6xl px-5 pb-24 pt-4 sm:px-6 lg:px-8 lg:pt-6">
         <script
           type="application/ld+json"
