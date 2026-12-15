@@ -29,17 +29,19 @@ export default function CredentialsShowcase() {
                       {edu.period}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-zinc-400 sm:text-sm">
-                    {edu.institution}
+                  <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-zinc-400 sm:text-sm">
+                    <span>{edu.institution}</span>
                     {edu.grade && (
-                      <span
-                        className={
-                          edu.inProgress ? ' font-semibold text-[#9CE231]' : ''
-                        }
-                      >
-                        {' '}
-                        · {edu.grade}
-                      </span>
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span
+                          className={`whitespace-nowrap ${
+                            edu.inProgress ? 'font-semibold text-[#9CE231]' : ''
+                          }`}
+                        >
+                          {edu.grade}
+                        </span>
+                      </>
                     )}
                   </p>
                 </div>
@@ -66,11 +68,11 @@ export default function CredentialsShowcase() {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-start justify-between gap-3">
                     <p className="text-sm font-semibold text-white transition-colors group-hover:text-[#9CE231] sm:text-base">
                       {cert.title}
                     </p>
-                    <span className="shrink-0 text-xs font-semibold text-[#9CE231]">
+                    <span className="mt-0.5 shrink-0 text-xs font-semibold text-[#9CE231]">
                       Verified
                     </span>
                   </div>

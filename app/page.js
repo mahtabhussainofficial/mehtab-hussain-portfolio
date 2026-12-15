@@ -25,8 +25,8 @@ export default function HomePage() {
           {/* RIGHT COLUMN: Clean Editorial Flow */}
           <div className="min-w-0 space-y-20">
             {/* 1. Hero Section — Top-Aligned Sawad Proportions Above Fold */}
-            <section id="home" className="scroll-mt-24">
-              <div className="min-h-[calc(100vh-5rem)] pt-1 lg:pt-2">
+            <section id="home" className="scroll-mt-24 space-y-10 lg:space-y-0">
+              <div className="pt-1 lg:min-h-[calc(100vh-5rem)] lg:pt-2">
                 <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
                   <span className="block text-white">Full-Stack</span>
                   <span className="block text-[#9CE231]">Developer</span>
