@@ -133,30 +133,17 @@ export default async function ProjectDetailPage({ params }) {
 
           {/* Right Column: Editorial Project Case Study */}
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
-            {/* Top Breadcrumb */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-              <div className="space-y-1.5">
-                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
-                  <Link href="/" className="transition-colors hover:text-[#9CE231]">
-                    Home
-                  </Link>
-                  <span aria-hidden="true">/</span>
-                  <SectionLink sectionId="projects" className="transition-colors hover:text-[#9CE231]">
-                    Projects
-                  </SectionLink>
-                  <span aria-hidden="true">/</span>
-                  <span className="text-zinc-200">{project.title}</span>
-                </nav>
-                <SectionLink
-                  sectionId="projects"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  <span>Back to Projects</span>
-                </SectionLink>
-              </div>
+            {/* Top Bar */}
+            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <SectionLink
+                sectionId="projects"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to Projects</span>
+              </SectionLink>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
+              <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
                 <span>{project.filterGroup}</span>
                 <span className="text-zinc-700">·</span>
                 <span className="inline-flex items-center gap-1.5 text-zinc-200">
@@ -172,6 +159,17 @@ export default async function ProjectDetailPage({ params }) {
 
             {/* Project Header */}
             <header>
+              <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+                <Link href="/" className="transition-colors hover:text-[#9CE231]">
+                  Home
+                </Link>
+                <span aria-hidden="true">/</span>
+                <SectionLink sectionId="projects" className="transition-colors hover:text-[#9CE231]">
+                  Projects
+                </SectionLink>
+                <span aria-hidden="true">/</span>
+                <span className="text-zinc-200">{project.title}</span>
+              </nav>
               <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#9CE231] sm:text-xs">
                 {project.category}
               </p>

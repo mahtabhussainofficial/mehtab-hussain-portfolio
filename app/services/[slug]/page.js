@@ -142,28 +142,15 @@ export default async function ServiceDetailPage({ params }) {
 
           {/* Right Editorial Service Details */}
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
-            {/* Top Breadcrumb */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-              <div className="space-y-1.5">
-                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
-                  <Link href="/" className="transition-colors hover:text-[#9CE231]">
-                    Home
-                  </Link>
-                  <span aria-hidden="true">/</span>
-                  <SectionLink sectionId="services" className="transition-colors hover:text-[#9CE231]">
-                    Services
-                  </SectionLink>
-                  <span aria-hidden="true">/</span>
-                  <span className="text-zinc-200">{service.title}</span>
-                </nav>
-                <SectionLink
-                  sectionId="services"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  <span>Back to Services</span>
-                </SectionLink>
-              </div>
+            {/* Top Bar */}
+            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+              <SectionLink
+                sectionId="services"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                <span>Back to Services</span>
+              </SectionLink>
 
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CE231]">
                 <Clock className="h-3.5 w-3.5" />
@@ -173,6 +160,17 @@ export default async function ServiceDetailPage({ params }) {
 
             {/* Service Header (Refined Poppins Typography) */}
             <header id="overview" className="scroll-mt-24">
+              <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+                <Link href="/" className="transition-colors hover:text-[#9CE231]">
+                  Home
+                </Link>
+                <span aria-hidden="true">/</span>
+                <SectionLink sectionId="services" className="transition-colors hover:text-[#9CE231]">
+                  Services
+                </SectionLink>
+                <span aria-hidden="true">/</span>
+                <span className="text-zinc-200">{service.title}</span>
+              </nav>
               <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#9CE231] sm:text-xs">
                 {service.audience || 'Service Offering'}
               </p>
