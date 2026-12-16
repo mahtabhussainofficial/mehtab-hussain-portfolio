@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  ArrowUpRight,
   Check,
   ChevronDown,
   Copy,
@@ -29,7 +28,9 @@ export default function ContactSection({
 }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+  const [botcheck, setBotcheck] = useState(false);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -50,224 +51,252 @@ export default function ContactSection({
 
   const selectedService = formData.service || 'General Inquiry';
 
-  const inquiryText = `Hi Mahtab,\n\nName: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nService: ${selectedService}\n\nMessage:\n${formData.message.trim()}`;
-
-  const mailtoHref = `mailto:${profileData.email}?subject=${encodeURIComponent(
-    `${selectedService} — ${formData.name.trim() || 'Inquiry'}`
-  )}&body=${encodeURIComponent(inquiryText)}`;
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    if (!formData.name.trim()) {
+    if (botcheck) {
+      return;
+    }
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName) {
+      setSubmitStatus(null);
       setError('Please enter your name.');
       return;
     }
 
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim());
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
     if (!emailOk) {
+      setSubmitStatus(null);
       setError('Please enter a valid email address.');
       return;
     }
 
-    if (!formData.message.trim()) {
-      setError('Please write a short message.');
+    if (trimmedMessage.length < 10) {
+      setSubmitStatus(null);
+      setError('Please enter a message of at least 10 characters.');
       return;
     }
 
     setError('');
-    setSubmitted(true);
-  };
+    setSubmitStatus(null);
 
-  const handleReset = () => {
-    setSubmitted(false);
-    setError('');
-    setFormData({
-      name: '',
-      email: '',
-      service: '',
-      message: '',
-    });
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      console.warn('NEXT_PUBLIC_WEB3FORMS_KEY is missing.');
+      setSubmitStatus('error');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: trimmedName,
+          email: trimmedEmail,
+          service: selectedService,
+          message: trimmedMessage,
+          subject: `New portfolio inquiry from ${trimmedName}`,
+          from_name: 'Portfolio Contact Form',
+          botcheck,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        setSubmitStatus('error');
+        return;
+      }
+
+      setSubmitStatus('success');
+      setFormData({
+        name: '',
+        email: '',
+        service: '',
+        message: '',
+      });
+      setBotcheck(false);
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const HeadingTag = isStandalonePage ? 'h1' : 'h2';
 
   const formCard = (
     <div className="min-w-0 rounded-2xl border border-white/[0.08] bg-[#1e1c1a] p-4 sm:p-8">
-      {submitted ? (
-        <div className="py-2">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#9CE231] text-[#151312]">
-            <Check className="h-5 w-5" />
-          </span>
-
-          <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-white">
-            Ready to send, {formData.name.trim()}
+      <form onSubmit={handleSubmit} noValidate>
+        {!embedded && (
+          <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+            Send a message
           </h3>
+        )}
 
-          <p className="mt-2 text-sm text-zinc-400">
-            Your message for {profileData.name} is pre-filled and ready to open
-            in your email app.
-          </p>
+        <input
+          type="checkbox"
+          name="botcheck"
+          checked={botcheck}
+          onChange={(e) => setBotcheck(e.target.checked)}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="sr-only"
+        />
 
-          <div className="mt-6 space-y-2 border-y border-white/[0.08] py-4 text-xs text-zinc-400">
-            <p>
-              <span className="font-semibold text-white">From:</span>{' '}
-              {formData.name.trim()} ({formData.email.trim()})
-            </p>
-            <p>
-              <span className="font-semibold text-white">Service:</span>{' '}
-              {selectedService}
-            </p>
-            <p className="whitespace-pre-line">
-              <span className="font-semibold text-white">Message:</span>{' '}
-              {formData.message.trim()}
-            </p>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <a
-              href={mailtoHref}
-              className="btn-sweep-primary px-6 py-3 text-sm"
-            >
-              <span>Open Email App</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-
-            <button
-              type="button"
-              onClick={() => setSubmitted(false)}
-              className="text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
-            >
-              Edit
-            </button>
-            <button
-              type="button"
-              onClick={handleReset}
-              className="text-xs font-semibold text-zinc-400 transition-colors hover:text-white"
-            >
-              Reset
-            </button>
-          </div>
-        </div>
-      ) : (
-        <form onSubmit={handleSubmit} noValidate>
-          {!embedded && (
-            <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
-              Send a message
-            </h3>
-          )}
-
-          <div className={`${embedded ? '' : 'mt-6 '}space-y-4`}>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className="mb-1.5 block text-xs font-semibold text-zinc-200"
-                >
-                  Your name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => {
-                    setError('');
-                    setFormData({ ...formData, name: e.target.value });
-                  }}
-                  placeholder="Ali Raza"
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#151312] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-[#9CE231]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-email"
-                  className="mb-1.5 block text-xs font-semibold text-zinc-200"
-                >
-                  Email address
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => {
-                    setError('');
-                    setFormData({ ...formData, email: e.target.value });
-                  }}
-                  placeholder="you@example.com"
-                  className="w-full rounded-xl border border-white/[0.08] bg-[#151312] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-[#9CE231]"
-                />
-              </div>
-            </div>
-
+        <div className={`${embedded ? '' : 'mt-6 '}space-y-4`}>
+          <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label
-                htmlFor="contact-service"
+                htmlFor="contact-name"
                 className="mb-1.5 block text-xs font-semibold text-zinc-200"
               >
-                Service
+                Your name
               </label>
-              <div className="relative">
-                <select
-                  id="contact-service"
-                  value={formData.service}
-                  onChange={(e) =>
-                    setFormData({ ...formData, service: e.target.value })
-                  }
-                  className="w-full appearance-none truncate rounded-xl border border-white/[0.08] bg-[#151312] px-3.5 py-3 pr-10 text-[13px] text-white outline-none transition-colors focus:border-[#9CE231] sm:px-4 sm:text-sm"
-                >
-                  <option value="">Select a service</option>
-                  {serviceOptions.map((title) => (
-                    <option key={title} value={title}>
-                      {title}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="mb-1.5 block text-xs font-semibold text-zinc-200"
-              >
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                rows={4}
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
                 required
-                value={formData.message}
+                value={formData.name}
                 onChange={(e) => {
                   setError('');
-                  setFormData({ ...formData, message: e.target.value });
+                  setSubmitStatus(null);
+                  setFormData({ ...formData, name: e.target.value });
                 }}
-                placeholder="Tell me about your project..."
-                className="w-full resize-none rounded-xl border border-white/[0.08] bg-[#151312] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-[#9CE231]"
+                placeholder="Ali Raza"
+                className="w-full rounded-xl border border-white/[0.08] bg-[#151312] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-[#9CE231]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-email"
+                className="mb-1.5 block text-xs font-semibold text-zinc-200"
+              >
+                Email address
+              </label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) => {
+                  setError('');
+                  setSubmitStatus(null);
+                  setFormData({ ...formData, email: e.target.value });
+                }}
+                placeholder="you@example.com"
+                className="w-full rounded-xl border border-white/[0.08] bg-[#151312] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-[#9CE231]"
               />
             </div>
           </div>
 
+          <div>
+            <label
+              htmlFor="contact-service"
+              className="mb-1.5 block text-xs font-semibold text-zinc-200"
+            >
+              Service
+            </label>
+            <div className="relative">
+              <select
+                id="contact-service"
+                name="service"
+                value={formData.service}
+                onChange={(e) => {
+                  setError('');
+                  setSubmitStatus(null);
+                  setFormData({ ...formData, service: e.target.value });
+                }}
+                className="w-full appearance-none truncate rounded-xl border border-white/[0.08] bg-[#151312] px-3.5 py-3 pr-10 text-[13px] text-white outline-none transition-colors focus:border-[#9CE231] sm:px-4 sm:text-sm"
+              >
+                <option value="">Select a service</option>
+                {serviceOptions.map((title) => (
+                  <option key={title} value={title}>
+                    {title}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="contact-message"
+              className="mb-1.5 block text-xs font-semibold text-zinc-200"
+            >
+              Message
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={4}
+              required
+              value={formData.message}
+              onChange={(e) => {
+                setError('');
+                setSubmitStatus(null);
+                setFormData({ ...formData, message: e.target.value });
+              }}
+              placeholder="Tell me about your project..."
+              className="w-full resize-none rounded-xl border border-white/[0.08] bg-[#151312] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-500 focus:border-[#9CE231]"
+            />
+          </div>
+        </div>
+
+        <div aria-live="polite" aria-atomic="true">
           {error && (
             <p role="alert" className="mt-3 text-xs font-medium text-red-400">
               {error}
             </p>
           )}
+          {submitStatus === 'success' && (
+            <p className="mt-3 text-xs font-medium text-[#9CE231]">
+              Thanks! Your message has been sent. I&apos;ll get back to you soon.
+            </p>
+          )}
+          {submitStatus === 'error' && (
+            <p role="alert" className="mt-3 text-xs font-medium text-red-400">
+              Something went wrong. Please email me directly at{' '}
+              <a
+                href="mailto:mahtabhussainofficial@gmail.com"
+                className="underline transition-colors hover:text-red-300"
+              >
+                mahtabhussainofficial@gmail.com
+              </a>
+            </p>
+          )}
+        </div>
 
-          <div className="mt-6">
-            <button
-              type="submit"
-              className="btn-sweep-primary group px-7 py-3 text-sm"
-            >
-              <span>Send message</span>
+        <div className="mt-6">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn-sweep-primary group px-7 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            <span>{isSubmitting ? 'Sending...' : 'Send message'}</span>
+            {!isSubmitting && (
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </button>
-          </div>
-        </form>
-      )}
+            )}
+          </button>
+        </div>
+      </form>
     </div>
   );
 
