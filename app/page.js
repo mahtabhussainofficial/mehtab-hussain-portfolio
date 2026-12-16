@@ -193,19 +193,7 @@ export default function HomePage() {
             </section>
             </ScrollReveal>
 
-            {/* 3. Work Experience — Interactive Hover-Reveal Rows (No Education/Certs) */}
-            <ScrollReveal>
-              <section id="experience" className="scroll-mt-24">
-                <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="block text-white">Work </span>
-                  <span className="block text-[#9CE231]">Experience</span>
-                </h2>
-
-                <ExperienceList />
-              </section>
-            </ScrollReveal>
-
-            {/* 4. Services (6 Distinct Sawad Pattern Cards) */}
+            {/* 3. Services (6 Distinct Sawad Pattern Cards) */}
             <ScrollReveal>
               <section id="services" className="scroll-mt-24">
                 <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
@@ -221,7 +209,7 @@ export default function HomePage() {
               </section>
             </ScrollReveal>
 
-            {/* 5. About Me (Overview -> Education & Certifications -> Skills) */}
+            {/* 4. About Me (Overview -> Education & Certifications -> Skills) */}
             <ScrollReveal>
               <section id="about" className="scroll-mt-24">
                 <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
@@ -241,6 +229,18 @@ export default function HomePage() {
 
                 {/* Interactive Skills Showcase */}
                 <SkillsShowcase />
+              </section>
+            </ScrollReveal>
+
+            {/* 5. Work Experience — Interactive Hover-Reveal Rows (No Education/Certs) */}
+            <ScrollReveal>
+              <section id="experience" className="scroll-mt-24">
+                <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
+                  <span className="block text-white">Work </span>
+                  <span className="block text-[#9CE231]">Experience</span>
+                </h2>
+
+                <ExperienceList />
               </section>
             </ScrollReveal>
 

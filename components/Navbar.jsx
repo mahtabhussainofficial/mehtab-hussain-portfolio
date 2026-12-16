@@ -8,9 +8,9 @@ import SectionLink from '@/components/SectionLink';
 const navItems = [
   { id: 'home', label: 'Home', icon: Home },
   { id: 'projects', label: 'Projects', icon: Folder, routePrefix: '/projects' },
-  { id: 'experience', label: 'Experiences', icon: Briefcase },
   { id: 'services', label: 'Services', icon: Layers, routePrefix: '/services' },
   { id: 'about', label: 'About', icon: User },
+  { id: 'experience', label: 'Experiences', icon: Briefcase },
   { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
@@ -21,7 +21,7 @@ export default function Navbar() {
   useEffect(() => {
     if (pathname !== '/') return;
 
-    const sectionIds = ['home', 'projects', 'experience', 'services', 'about', 'contact'];
+    const sectionIds = ['home', 'projects', 'services', 'about', 'experience', 'contact'];
     let ticking = false;
 
     const updateActive = () => {

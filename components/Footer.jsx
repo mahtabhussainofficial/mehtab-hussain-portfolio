@@ -34,14 +34,14 @@ export default function Footer() {
               <SectionLink sectionId="projects" className="transition-colors hover:text-[#9CE231]">
                 Projects
               </SectionLink>
-              <SectionLink sectionId="experience" className="transition-colors hover:text-[#9CE231]">
-                Experiences
-              </SectionLink>
               <SectionLink sectionId="services" className="transition-colors hover:text-[#9CE231]">
                 Services
               </SectionLink>
               <SectionLink sectionId="about" className="transition-colors hover:text-[#9CE231]">
                 About
+              </SectionLink>
+              <SectionLink sectionId="experience" className="transition-colors hover:text-[#9CE231]">
+                Experiences
               </SectionLink>
               <SectionLink sectionId="contact" className="transition-colors hover:text-[#9CE231]">
                 Contact
