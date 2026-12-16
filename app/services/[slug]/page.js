@@ -143,17 +143,17 @@ export default async function ServiceDetailPage({ params }) {
           {/* Right Editorial Service Details */}
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
             {/* Top Bar */}
-            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
               <SectionLink
                 sectionId="services"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
               >
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 shrink-0" />
                 <span>Back to Services</span>
               </SectionLink>
 
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CE231]">
-                <Clock className="h-3.5 w-3.5" />
+              <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-[#9CE231]">
+                <Clock className="h-3.5 w-3.5 shrink-0" />
                 <span>Delivery: {service.timeline}</span>
               </span>
             </div>

@@ -134,18 +134,18 @@ export default async function ProjectDetailPage({ params }) {
           {/* Right Column: Editorial Project Case Study */}
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
             {/* Top Bar */}
-            <div className="flex items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
               <SectionLink
                 sectionId="projects"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
               >
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-4 w-4 shrink-0" />
                 <span>Back to Projects</span>
               </SectionLink>
 
-              <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
-                <span>{project.filterGroup}</span>
-                <span className="text-zinc-700">·</span>
+              <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium text-zinc-400">
+                <span className="hidden sm:inline">{project.filterGroup}</span>
+                <span className="hidden text-zinc-700 sm:inline">·</span>
                 <span className="inline-flex items-center gap-1.5 text-zinc-200">
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${

@@ -91,16 +91,16 @@ export default function HomePage() {
                   FastAPI and PostgreSQL.
                 </p>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3.5">
+                <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                   <SectionLink
                     sectionId="projects"
-                    className="btn-sweep-primary whitespace-nowrap px-3.5 py-2.5 text-[11px] uppercase tracking-wider sm:px-6 sm:py-3 sm:text-sm"
+                    className="btn-sweep-primary w-full whitespace-nowrap px-5 py-3 text-xs uppercase tracking-wider sm:w-auto sm:px-6 sm:text-sm"
                   >
                     <span>View my work</span>
                   </SectionLink>
                   <SectionLink
                     sectionId="contact"
-                    className="btn-sweep-outline whitespace-nowrap px-3.5 py-2.5 text-[11px] uppercase tracking-wider sm:px-6 sm:py-3 sm:text-sm"
+                    className="btn-sweep-outline w-full whitespace-nowrap px-5 py-3 text-xs uppercase tracking-wider sm:w-auto sm:px-6 sm:text-sm"
                   >
                     <span>Hire me for a project</span>
                   </SectionLink>
