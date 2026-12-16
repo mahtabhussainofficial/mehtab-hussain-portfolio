@@ -188,30 +188,17 @@ export default async function ProjectDetailPage({ params }) {
                 {project.techStack.join(' · ')}
               </p>
 
-              {(project.liveUrl || project.githubUrl) && (
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-sweep-primary group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-sweep-outline group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
-                    >
-                      <span>View GitHub Repo</span>
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  )}
+              {project.liveUrl && (
+                <div className="mt-6">
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-sweep-primary group px-5 py-2.5 text-xs uppercase tracking-wider sm:px-6 sm:py-3 sm:text-sm"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
                 </div>
               )}
 
@@ -290,19 +277,17 @@ export default async function ProjectDetailPage({ params }) {
                 ))}
               </ul>
 
-              <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#1e1c1a]/60 p-6">
-                <p className="text-base font-semibold text-white">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#1e1c1a]/60 p-5 sm:p-6">
+                <p className="text-sm font-semibold text-white sm:text-base">
                   Need something similar? Let&apos;s talk
                 </p>
-                <div className="mt-4">
-                  <SectionLink
-                    sectionId="contact"
-                    className="btn-sweep-primary group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
-                  >
-                    <span>Need something similar? Let&apos;s talk</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </SectionLink>
-                </div>
+                <SectionLink
+                  sectionId="contact"
+                  className="btn-sweep-primary group shrink-0 px-5 py-2.5 text-xs uppercase tracking-wider"
+                >
+                  <span>Let&apos;s talk</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </SectionLink>
               </div>
             </section>
 
