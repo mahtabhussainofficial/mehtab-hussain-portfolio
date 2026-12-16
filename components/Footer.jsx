@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import SectionLink from '@/components/SectionLink';
 import { profileData } from '@/data/portfolioData';
 
 export default function Footer() {
@@ -9,12 +9,12 @@ export default function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           {/* Brand */}
           <div>
-            <Link
-              href="/#home"
+            <SectionLink
+              sectionId="home"
               className="font-display text-xl font-bold tracking-tight text-white"
             >
-              mehtab<span className="text-[#9CE231]">.</span>
-            </Link>
+              mahtab<span className="text-[#9CE231]">.</span>
+            </SectionLink>
             <p className="mt-2.5 max-w-xs text-sm leading-relaxed text-zinc-400">
               {profileData.role} building reliable web applications, REST APIs,
               and data systems from {profileData.location}.
@@ -27,24 +27,24 @@ export default function Footer() {
               Navigation
             </p>
             <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm font-medium">
-              <Link href="/#home" className="transition-colors hover:text-[#9CE231]">
+              <SectionLink sectionId="home" className="transition-colors hover:text-[#9CE231]">
                 Home
-              </Link>
-              <Link href="/#projects" className="transition-colors hover:text-[#9CE231]">
+              </SectionLink>
+              <SectionLink sectionId="projects" className="transition-colors hover:text-[#9CE231]">
                 Projects
-              </Link>
-              <Link href="/#experience" className="transition-colors hover:text-[#9CE231]">
+              </SectionLink>
+              <SectionLink sectionId="experience" className="transition-colors hover:text-[#9CE231]">
                 Experiences
-              </Link>
-              <Link href="/#services" className="transition-colors hover:text-[#9CE231]">
+              </SectionLink>
+              <SectionLink sectionId="services" className="transition-colors hover:text-[#9CE231]">
                 Services
-              </Link>
-              <Link href="/#about" className="transition-colors hover:text-[#9CE231]">
+              </SectionLink>
+              <SectionLink sectionId="about" className="transition-colors hover:text-[#9CE231]">
                 About
-              </Link>
-              <Link href="/#contact" className="transition-colors hover:text-[#9CE231]">
+              </SectionLink>
+              <SectionLink sectionId="contact" className="transition-colors hover:text-[#9CE231]">
                 Contact
-              </Link>
+              </SectionLink>
             </div>
           </div>
 
@@ -85,13 +85,13 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6 text-sm text-zinc-400">
           <p>© 2026 {profileData.name}. All rights reserved.</p>
-          <a
-            href="#home"
+          <SectionLink
+            sectionId="home"
             className="inline-flex items-center gap-1.5 font-medium text-zinc-400 transition-colors hover:text-[#9CE231]"
           >
             <span>Back to top</span>
             <ArrowUp className="h-3.5 w-3.5" />
-          </a>
+          </SectionLink>
         </div>
       </div>
     </footer>

@@ -8,6 +8,7 @@ import {
   Clock,
 } from 'lucide-react';
 import CaseStudyNav from '@/components/CaseStudyNav';
+import SectionLink from '@/components/SectionLink';
 import ServiceFaqs from '@/components/ServiceFaqs';
 import ServicePatternCard from '@/components/ServicePatternCard';
 import { SITE_URL, profileData, projectsData, servicesData } from '@/data/portfolioData';
@@ -27,24 +28,29 @@ export async function generateMetadata({ params }) {
   }
 
   const pageUrl = `${SITE_URL}/services/${service.slug}`;
+  const seoTitle = service.seoTitle || service.title;
+  const fullTitle = `${seoTitle} in Lahore | ${profileData.name}`;
+  const description = service.metaDescription || service.shortDesc;
 
   return {
-    title: service.title,
-    description: service.shortDesc,
+    title: `${seoTitle} in Lahore`,
+    description,
     alternates: {
       canonical: pageUrl,
     },
     openGraph: {
       type: 'website',
       url: pageUrl,
-      title: `${service.title} | Mehtab Hussain`,
-      description: service.shortDesc,
-      images: service.image ? [{ url: service.image, alt: service.title }] : [],
+      title: fullTitle,
+      description,
+      images: service.image
+        ? [{ url: service.image, alt: `${service.title} — ${profileData.name}` }]
+        : [],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${service.title} | Mehtab Hussain`,
-      description: service.shortDesc,
+      title: fullTitle,
+      description,
       images: service.image ? [service.image] : [],
     },
   };
@@ -86,7 +92,7 @@ export default async function ServiceDetailPage({ params }) {
             '@type': 'ListItem',
             position: 2,
             name: 'Services',
-            item: `${SITE_URL}/#services`,
+            item: SITE_URL,
           },
           {
             '@type': 'ListItem',
@@ -116,10 +122,9 @@ export default async function ServiceDetailPage({ params }) {
 
   const serviceNavSections = [
     { id: 'overview', label: 'Overview' },
-    ...(service.problemsSolved?.length ? [{ id: 'problems', label: 'Problems Solved' }] : []),
-    ...(service.processSteps?.length ? [{ id: 'process', label: 'How It’s Built' }] : []),
-    { id: 'deliverables', label: 'Deliverables' },
-    ...(relatedBuilds.length ? [{ id: 'proof', label: 'Live Proof' }] : []),
+    { id: 'included', label: "What's Included" },
+    ...(service.processSteps?.length ? [{ id: 'how-i-work', label: 'How I Work' }] : []),
+    ...(relatedBuilds.length ? [{ id: 'proof', label: 'Related Projects' }] : []),
     ...(service.faqs?.length ? [{ id: 'faqs', label: 'FAQs' }] : []),
   ];
 
@@ -139,13 +144,13 @@ export default async function ServiceDetailPage({ params }) {
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
             {/* Top Breadcrumb */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-              <Link
-                href="/#services"
+              <SectionLink
+                sectionId="services"
                 className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back to Services</span>
-              </Link>
+              </SectionLink>
 
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CE231]">
                 <Clock className="h-3.5 w-3.5" />
@@ -172,49 +177,45 @@ export default async function ServiceDetailPage({ params }) {
               </p>
 
               <div className="mt-6">
-                <Link
-                  href="/#contact"
+                <SectionLink
+                  sectionId="contact"
                   className="btn-sweep-primary group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
                 >
                   <span>Request a Quote</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
+                </SectionLink>
               </div>
             </header>
 
-            {/* Problems Solved */}
-            {service.problemsSolved?.length > 0 && (
-              <section
-                id="problems"
-                className="scroll-mt-24 border-t border-white/[0.08] pt-10"
-              >
-                <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                  Problems Solved
-                </h2>
-                <ul className="mt-5 space-y-4">
-                  {service.problemsSolved.map((problem, idx) => (
-                    <li
-                      key={problem}
-                      className="flex items-start gap-3.5 text-sm leading-relaxed text-zinc-300 sm:text-base"
-                    >
-                      <span className="mt-0.5 text-xs font-bold text-[#9CE231]">
-                        0{idx + 1}
-                      </span>
-                      <span>{problem}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+            {/* What's Included */}
+            <section
+              id="included"
+              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+            >
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                What&apos;s Included
+              </h2>
+              <ul className="mt-5 space-y-3">
+                {service.deliverables.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300 sm:text-base"
+                  >
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#9CE231]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-            {/* 4-Step Delivery Process */}
+            {/* How I Work (4 Steps) */}
             {service.processSteps?.length > 0 && (
               <section
-                id="process"
+                id="how-i-work"
                 className="scroll-mt-24 border-t border-white/[0.08] pt-10"
               >
                 <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                  How It&apos;s Built &amp; Delivered
+                  How I Work
                 </h2>
                 <div className="mt-6 divide-y divide-white/[0.08]">
                   {service.processSteps.map((phase) => (
@@ -239,27 +240,6 @@ export default async function ServiceDetailPage({ params }) {
               </section>
             )}
 
-            {/* Deliverables */}
-            <section
-              id="deliverables"
-              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
-            >
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                What You Receive
-              </h2>
-              <ul className="mt-5 space-y-3">
-                {service.deliverables.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300 sm:text-base"
-                  >
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#9CE231]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
             {/* Related Projects */}
             {relatedBuilds.length > 0 && (
               <section
@@ -267,7 +247,7 @@ export default async function ServiceDetailPage({ params }) {
                 className="scroll-mt-24 border-t border-white/[0.08] pt-10"
               >
                 <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                  Projects Built Under This Service
+                  Related Projects
                 </h2>
                 <div className="mt-6 space-y-3 sm:space-y-2">
                   {relatedBuilds.map((proj) => (
@@ -279,7 +259,7 @@ export default async function ServiceDetailPage({ params }) {
                       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#11100f] sm:aspect-[16/10]">
                         <Image
                           src={proj.image}
-                          alt={proj.title}
+                          alt={`${proj.title} — ${proj.category}`}
                           fill
                           sizes="(max-width: 640px) 100vw, 128px"
                           className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"

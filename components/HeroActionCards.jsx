@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Layers, LayoutGrid } from 'lucide-react';
+import SectionLink from '@/components/SectionLink';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -16,8 +16,8 @@ export default function HeroActionCards() {
       className="grid gap-4 sm:grid-cols-[0.88fr_1.12fr]"
     >
       {/* Left Card: Flowing Wave Line Art */}
-      <Link
-        href="/#projects"
+      <SectionLink
+        sectionId="projects"
         className="group relative flex min-h-[205px] flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#1e1c1a] p-6 text-white transition-transform duration-300 hover:-translate-y-1 hover:border-white/20"
       >
         <svg
@@ -62,11 +62,11 @@ export default function HeroActionCards() {
             </span>
           </div>
         </div>
-      </Link>
+      </SectionLink>
 
       {/* Right Card: Lime Green with Geometric Zigzag Line Art */}
-      <Link
-        href="/#skills"
+      <SectionLink
+        sectionId="skills"
         className="group relative flex min-h-[205px] flex-col justify-between overflow-hidden rounded-2xl bg-[#9CE231] p-6 text-[#151312] transition-transform duration-300 hover:-translate-y-1"
       >
         <svg
@@ -105,7 +105,7 @@ export default function HeroActionCards() {
             </span>
           </div>
         </div>
-      </Link>
+      </SectionLink>
     </motion.div>
   );
 }

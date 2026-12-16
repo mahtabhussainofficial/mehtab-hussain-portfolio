@@ -1,17 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Briefcase, Folder, Home, Layers, Mail, User } from 'lucide-react';
+import SectionLink, { scrollToSectionId } from '@/components/SectionLink';
 
 const navItems = [
-  { id: 'home', label: 'Home', href: '/#home', icon: Home },
-  { id: 'projects', label: 'Projects', href: '/#projects', icon: Folder, routePrefix: '/projects' },
-  { id: 'experience', label: 'Experiences', href: '/#experience', icon: Briefcase },
-  { id: 'services', label: 'Services', href: '/#services', icon: Layers, routePrefix: '/services' },
-  { id: 'about', label: 'About', href: '/#about', icon: User },
-  { id: 'contact', label: 'Contact', href: '/#contact', icon: Mail },
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'projects', label: 'Projects', icon: Folder, routePrefix: '/projects' },
+  { id: 'experience', label: 'Experiences', icon: Briefcase },
+  { id: 'services', label: 'Services', icon: Layers, routePrefix: '/services' },
+  { id: 'about', label: 'About', icon: User },
+  { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
 export default function Navbar() {
@@ -20,6 +20,13 @@ export default function Navbar() {
 
   useEffect(() => {
     if (pathname !== '/') return;
+
+    const pendingSection = window.sessionStorage.getItem('scrollToSection');
+    if (pendingSection) {
+      window.sessionStorage.removeItem('scrollToSection');
+      setActiveId(pendingSection);
+      window.requestAnimationFrame(() => scrollToSectionId(pendingSection));
+    }
 
     const sectionIds = ['home', 'projects', 'experience', 'services', 'about', 'contact'];
     let ticking = false;
@@ -71,12 +78,11 @@ export default function Navbar() {
           const Icon = item.icon;
           const active = isItemActive(item);
           return (
-            <Link
+            <SectionLink
               key={item.id}
-              href={item.href}
+              sectionId={item.id}
               onClick={() => setActiveId(item.id)}
               aria-label={item.label}
-              title={item.label}
               className={`group relative flex h-9 w-10 items-center justify-center rounded-xl transition-all duration-200 hover:scale-105 ${
                 active
                   ? 'bg-[#9CE231] text-[#151312] hover:bg-[#b0ee50] hover:shadow-[0_0_16px_rgba(156,226,49,0.35)]'
@@ -84,7 +90,13 @@ export default function Navbar() {
               }`}
             >
               <Icon className="h-[17px] w-[17px]" strokeWidth={2} />
-            </Link>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-full mt-2.5 whitespace-nowrap rounded-lg border border-white/10 bg-[#1c1a19] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white opacity-0 shadow-lg transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 -translate-y-1"
+              >
+                {item.label}
+              </span>
+            </SectionLink>
           );
         })}
       </nav>

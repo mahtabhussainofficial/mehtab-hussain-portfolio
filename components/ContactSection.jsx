@@ -50,7 +50,7 @@ export default function ContactSection({
 
   const selectedService = formData.service || 'General Inquiry';
 
-  const inquiryText = `Hi Mehtab,\n\nName: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nService: ${selectedService}\n\nMessage:\n${formData.message.trim()}`;
+  const inquiryText = `Hi Mahtab,\n\nName: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nService: ${selectedService}\n\nMessage:\n${formData.message.trim()}`;
 
   const mailtoHref = `mailto:${profileData.email}?subject=${encodeURIComponent(
     `${selectedService} — ${formData.name.trim() || 'Inquiry'}`
@@ -315,7 +315,7 @@ export default function ContactSection({
               <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-neutral-200 dark:border-white/10">
                 <Image
                   src={profileData.avatar}
-                  alt="Mehtab Hussain — Full-Stack Web Developer"
+                  alt="Mahtab Hussain — Full-Stack Web Developer"
                   fill
                   sizes="44px"
                   className="object-cover object-top"

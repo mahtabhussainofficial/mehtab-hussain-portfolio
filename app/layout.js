@@ -21,9 +21,9 @@ export const viewport = {
   themeColor: '#151312',
 };
 
-const SITE_TITLE = 'Mehtab Hussain — Full-Stack Web Developer in Lahore';
+const SITE_TITLE = 'Mahtab Hussain — Full-Stack Web Developer in Lahore';
 const SITE_DESCRIPTION =
-  'Mehtab Hussain is a Full-Stack Web Developer in Lahore, Pakistan, building scalable web apps and REST APIs with Next.js, React, FastAPI, and PostgreSQL.';
+  'Mahtab Hussain is a Full-Stack Web Developer in Lahore, Pakistan. I build fast web apps, REST APIs, and admin dashboards with Next.js and FastAPI.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

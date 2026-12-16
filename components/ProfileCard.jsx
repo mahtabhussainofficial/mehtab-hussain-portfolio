@@ -95,11 +95,11 @@ export default function ProfileCard() {
           <div className="group relative z-10 aspect-[4/3.3] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#a8ec3b] via-[#9CE231] to-[#84c91f] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)]">
             <Image
               src={profileData.avatar}
-              alt="Mehtab Hussain — Full-Stack Web Developer in Lahore"
+              alt="Mahtab Hussain — Full-Stack Web Developer in Lahore"
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 300px"
-              className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              className="object-cover object-[50%_35%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
             />
           </div>
 
@@ -112,8 +112,8 @@ export default function ProfileCard() {
               {profileData.role}
             </p>
             <p className="mt-2.5 text-[13px] leading-relaxed text-zinc-600">
-              Software engineer delivering production web applications, REST
-              APIs, and relational databases.
+              Full-Stack Web Developer in Lahore building web apps, REST APIs,
+              and admin dashboards.
             </p>
           </div>
 

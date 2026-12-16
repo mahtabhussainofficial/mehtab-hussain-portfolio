@@ -2,19 +2,24 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import ContactSection from '@/components/ContactSection';
+import AnimatedCounter from '@/components/AnimatedCounter';
 import CredentialsShowcase from '@/components/CredentialsShowcase';
 import ExperienceList from '@/components/ExperienceList';
 import HeroActionCards from '@/components/HeroActionCards';
 import ProfileCard from '@/components/ProfileCard';
 import ScrollReveal from '@/components/ScrollReveal';
+import SectionLink from '@/components/SectionLink';
 import ServicePatternCard from '@/components/ServicePatternCard';
 import SkillsShowcase from '@/components/SkillsShowcase';
+import ServiceFaqs from '@/components/ServiceFaqs';
 import {
   SITE_URL,
   aboutData,
+  homeFaqs,
   profileData,
   projectsData,
   servicesData,
+  workflowSteps,
 } from '@/data/portfolioData';
 
 const homeStructuredData = {
@@ -23,8 +28,8 @@ const homeStructuredData = {
     {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,
-      name: 'Mehtab Hussain',
-      alternateName: ['Mahtab Hussain', 'Mahtab Buttar'],
+      name: 'Mahtab Hussain',
+      alternateName: ['Mehtab Hussain', 'Mahtab Buttar', 'Mehtab Buttar'],
       jobTitle: 'Full-Stack Web Developer',
       url: SITE_URL,
       image: `${SITE_URL}${profileData.avatar}`,
@@ -39,8 +44,20 @@ const homeStructuredData = {
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
-      name: 'Mehtab Hussain — Full-Stack Web Developer in Lahore',
+      name: 'Mahtab Hussain — Full-Stack Web Developer in Lahore',
       url: SITE_URL,
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}/#faq`,
+      mainEntity: homeFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
     },
   ],
 };
@@ -60,26 +77,40 @@ export default function HomePage() {
           {/* RIGHT COLUMN: Clean Editorial Flow */}
           <div className="min-w-0 space-y-20">
             {/* 1. Hero Section — Top-Aligned Sawad Proportions Above Fold */}
-            <section id="home" className="scroll-mt-24 space-y-10 lg:space-y-0">
-              <div className="pt-1 lg:min-h-[calc(100vh-5rem)] lg:pt-2">
+            <section id="home" className="scroll-mt-24 space-y-10">
+              <div className="pt-1 lg:pt-2">
                 <h1 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="sr-only">Mehtab Hussain — </span>
+                  <span className="sr-only">Mahtab Hussain — </span>
                   <span className="block text-white">Full-Stack </span>
                   <span className="block text-[#9CE231]">Developer</span>
                 </h1>
 
-                <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-[17px] sm:leading-7">
-                  I&apos;m Mehtab Hussain, a Full-Stack Web Developer based in
-                  Lahore, Pakistan. I build scalable web apps and REST APIs with
-                  Next.js, React, FastAPI, and PostgreSQL — currently available
-                  for freelance projects.
+                <p className="mt-4 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-[17px] sm:leading-7">
+                  Full-Stack Web Developer in Lahore, Pakistan. I build fast web
+                  apps, REST APIs and admin dashboards with Next.js, React,
+                  FastAPI and PostgreSQL.
                 </p>
 
-                {/* 3 Bold White Stats — Centered 3-Col Row on Mobile, Sawad Scale on Desktop */}
-                <div className="mt-10 grid grid-cols-3 gap-3 text-center sm:mt-12 sm:flex sm:flex-wrap sm:gap-14 sm:text-left">
+                <div className="mt-5 flex flex-wrap items-center gap-3.5">
+                  <SectionLink
+                    sectionId="projects"
+                    className="btn-sweep-primary px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
+                  >
+                    <span>View my work</span>
+                  </SectionLink>
+                  <SectionLink
+                    sectionId="contact"
+                    className="btn-sweep-outline px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
+                  >
+                    <span>Hire me for a project</span>
+                  </SectionLink>
+                </div>
+
+                {/* 3 Bold White Stats — Aligned with Left Profile Card */}
+                <div className="mt-7 grid grid-cols-3 gap-3 text-center sm:mt-8 sm:flex sm:flex-wrap sm:gap-14 sm:text-left">
                   <div>
                     <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-[3.75rem]">
-                      06+
+                      <AnimatedCounter target={projectsData.length} />
                     </p>
                     <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 sm:mt-2 sm:text-xs">
                       Shipped
@@ -90,7 +121,7 @@ export default function HomePage() {
 
                   <div>
                     <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-[3.75rem]">
-                      03
+                      <AnimatedCounter target={aboutData.certifications.length} />
                     </p>
                     <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 sm:mt-2 sm:text-xs">
                       Verified
@@ -101,12 +132,10 @@ export default function HomePage() {
 
                   <div>
                     <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-[3.75rem]">
-                      UTC+5
+                      <AnimatedCounter target={5} padZero={0} prefix="UTC+" />
                     </p>
                     <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 sm:mt-2 sm:text-xs">
-                      Working
-                      <br />
-                      Worldwide
+                      Lahore, Pakistan
                     </p>
                   </div>
                 </div>
@@ -149,6 +178,11 @@ export default function HomePage() {
                         <p className="mt-1 truncate text-xs text-zinc-400 sm:text-sm">
                           {project.category}
                         </p>
+                        {project.benefitLine && (
+                          <p className="mt-1.5 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                            {project.benefitLine}
+                          </p>
+                        )}
                       </div>
 
                       <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#9CE231] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -198,8 +232,7 @@ export default function HomePage() {
                 {/* Overview — Crisp & Scannable */}
                 <div className="mt-8 border-l-2 border-[#9CE231] pl-4">
                   <p className="text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
-                    {aboutData.bioParagraphs[0]}{' '}
-                    Also known online as Mahtab Hussain / Mahtab Buttar.
+                    {aboutData.bioParagraphs[0]}
                   </p>
                 </div>
 
@@ -211,17 +244,57 @@ export default function HomePage() {
               </section>
             </ScrollReveal>
 
-            {/* 6. Let's Work Together — Direct Working Form */}
+            {/* 6. How I work with clients + FAQ */}
+            <ScrollReveal>
+              <section id="process" className="scroll-mt-24">
+                <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
+                  <span className="block text-white">How I Work </span>
+                  <span className="block text-[#9CE231]">With Clients</span>
+                </h2>
+
+                <div className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                  {workflowSteps.map((phase) => (
+                    <div
+                      key={phase.step}
+                      className="group overflow-hidden px-2 py-5 transition-colors duration-300 hover:bg-white/[0.03] sm:px-3"
+                    >
+                      <div className="grid gap-2 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 sm:grid-cols-[180px_1fr] sm:gap-4">
+                        <div className="flex items-baseline gap-2.5">
+                          <span className="text-xs font-bold text-[#9CE231]">
+                            {phase.step}
+                          </span>
+                          <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-[#9CE231]">
+                            {phase.title}
+                          </h3>
+                        </div>
+                        <p className="text-sm leading-relaxed text-zinc-400">
+                          {phase.description}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-12">
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-white">
+                    Frequently Asked Questions
+                  </h3>
+                  <ServiceFaqs faqs={homeFaqs} />
+                </div>
+              </section>
+            </ScrollReveal>
+
+            {/* 7. Let's build your project — Direct Working Form */}
             <ScrollReveal>
               <section id="contact" className="scroll-mt-24">
                 <h2 className="font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] sm:text-6xl lg:text-[5rem] xl:text-[5.5rem]">
-                  <span className="block text-white">Let&apos;s Work </span>
-                  <span className="block text-[#9CE231]">Together</span>
+                  <span className="block text-white">Let&apos;s build </span>
+                  <span className="block text-[#9CE231]">your project</span>
                 </h2>
 
+                {/* TODO: Confirm 24 hours response time */}
                 <p className="mt-4 mb-8 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
-                  Have a web product, API, or automation project in mind? Send your
-                  details below and I&apos;ll get back to you promptly.
+                  Tell me what you need and I&apos;ll reply within 24 hours.
                 </p>
 
                 <ContactSection embedded />

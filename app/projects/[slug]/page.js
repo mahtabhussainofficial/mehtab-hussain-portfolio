@@ -7,6 +7,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import CaseStudyNav from '@/components/CaseStudyNav';
+import SectionLink from '@/components/SectionLink';
 import { SITE_URL, profileData, projectsData } from '@/data/portfolioData';
 
 export function generateStaticParams() {
@@ -24,24 +25,29 @@ export async function generateMetadata({ params }) {
   }
 
   const pageUrl = `${SITE_URL}/projects/${project.slug}`;
+  const seoTitle = project.seoTitle || project.title;
+  const fullTitle = `${seoTitle} — Case Study | ${profileData.name}`;
+  const description = project.metaDescription || project.shortDesc;
 
   return {
-    title: `${project.title} — Case Study`,
-    description: project.shortDesc,
+    title: `${seoTitle} — Case Study`,
+    description,
     alternates: {
       canonical: pageUrl,
     },
     openGraph: {
       type: 'article',
       url: pageUrl,
-      title: `${project.title} — Case Study | Mehtab Hussain`,
-      description: project.shortDesc,
-      images: project.image ? [{ url: project.image, alt: project.title }] : [],
+      title: fullTitle,
+      description,
+      images: project.image
+        ? [{ url: project.image, alt: `${project.title} — ${project.category}` }]
+        : [],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${project.title} — Case Study | Mehtab Hussain`,
-      description: project.shortDesc,
+      title: fullTitle,
+      description,
       images: project.image ? [project.image] : [],
     },
   };
@@ -49,9 +55,10 @@ export async function generateMetadata({ params }) {
 
 const sectionAnchors = [
   { id: 'overview', label: 'Overview' },
-  { id: 'challenge', label: 'The Challenge' },
-  { id: 'features', label: 'Key Features' },
-  { id: 'more-projects', label: 'More Projects' },
+  { id: 'problem', label: 'Problem Solved' },
+  { id: 'built', label: 'What I Built' },
+  { id: 'tech-stack', label: 'Tech Stack' },
+  { id: 'related-projects', label: 'Related Projects' },
 ];
 
 export default async function ProjectDetailPage({ params }) {
@@ -65,7 +72,7 @@ export default async function ProjectDetailPage({ params }) {
 
   const otherProjects = projectsData
     .filter((p) => p.slug !== project.slug)
-    .slice(0, 3);
+    .slice(0, 2);
 
   const statusLabel = project.status || 'Completed';
   const isInProgress = statusLabel.toLowerCase() === 'in progress';
@@ -75,13 +82,7 @@ export default async function ProjectDetailPage({ params }) {
   const challengeParagraphs = Array.isArray(project.problemSolved)
     ? project.problemSolved
     : [project.problemSolved];
-  const navSections = project.architectureNotes
-    ? [
-        ...sectionAnchors.slice(0, 3),
-        { id: 'architecture', label: 'Architecture' },
-        sectionAnchors[3],
-      ]
-    : sectionAnchors;
+  const navSections = sectionAnchors;
 
   const projectJsonLd = {
     '@context': 'https://schema.org',
@@ -105,7 +106,7 @@ export default async function ProjectDetailPage({ params }) {
             '@type': 'ListItem',
             position: 2,
             name: 'Projects',
-            item: `${SITE_URL}/#projects`,
+            item: SITE_URL,
           },
           {
             '@type': 'ListItem',
@@ -134,13 +135,13 @@ export default async function ProjectDetailPage({ params }) {
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
             {/* Top Breadcrumb */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-              <Link
-                href="/#projects"
+              <SectionLink
+                sectionId="projects"
                 className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Back to Projects</span>
-              </Link>
+              </SectionLink>
 
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
                 <span>{project.filterGroup}</span>
@@ -174,24 +175,37 @@ export default async function ProjectDetailPage({ params }) {
                 {project.techStack.join(' · ')}
               </p>
 
-              {project.liveUrl && (
-                <div className="mt-6">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-sweep-primary group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
-                  >
-                    <span>Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
+              {(project.liveUrl || project.githubUrl) && (
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-sweep-primary group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
+                    >
+                      <span>Live Demo</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-sweep-outline group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
+                    >
+                      <span>View GitHub Repo</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </a>
+                  )}
                 </div>
               )}
 
               <div className="relative mt-7 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11100f]">
                 <Image
                   src={project.image}
-                  alt={project.title}
+                  alt={`${project.title} — ${project.category}`}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 720px"
@@ -212,11 +226,11 @@ export default async function ProjectDetailPage({ params }) {
             </section>
 
             <section
-              id="challenge"
+              id="problem"
               className="scroll-mt-24 border-t border-white/[0.08] pt-10"
             >
               <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                The Challenge
+                The Problem It Solves
               </h2>
               <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
                 {challengeParagraphs.map((paragraph, idx) => (
@@ -226,11 +240,11 @@ export default async function ProjectDetailPage({ params }) {
             </section>
 
             <section
-              id="features"
+              id="built"
               className="scroll-mt-24 border-t border-white/[0.08] pt-10"
             >
               <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                Key Features
+                What I Built
               </h2>
               <ul className="mt-5 space-y-3">
                 {project.keyFeatures.map((feature) => (
@@ -245,27 +259,47 @@ export default async function ProjectDetailPage({ params }) {
               </ul>
             </section>
 
-            {project.architectureNotes && (
-              <section
-                id="architecture"
-                className="scroll-mt-24 border-t border-white/[0.08] pt-10"
-              >
-                <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                  How It&apos;s Built
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
-                  {project.architectureNotes}
-                </p>
-              </section>
-            )}
-
-            {/* More Projects */}
             <section
-              id="more-projects"
+              id="tech-stack"
               className="scroll-mt-24 border-t border-white/[0.08] pt-10"
             >
               <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                More Projects
+                Tech Stack
+              </h2>
+              <ul className="mt-5 flex flex-wrap gap-2.5">
+                {project.techStack.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-xl border border-white/[0.08] bg-[#1e1c1a] px-3.5 py-2 text-xs font-medium text-zinc-200 sm:text-sm"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#1e1c1a]/60 p-6">
+                <p className="text-base font-semibold text-white">
+                  Need something similar? Let&apos;s talk
+                </p>
+                <div className="mt-4">
+                  <SectionLink
+                    sectionId="contact"
+                    className="btn-sweep-primary group px-6 py-3 text-xs uppercase tracking-wider sm:text-sm"
+                  >
+                    <span>Need something similar? Let&apos;s talk</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </SectionLink>
+                </div>
+              </div>
+            </section>
+
+            {/* Related Projects */}
+            <section
+              id="related-projects"
+              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+            >
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                Related Projects
               </h2>
               <div className="mt-6 space-y-3 sm:space-y-2">
                 {otherProjects.map((other) => (
@@ -277,7 +311,7 @@ export default async function ProjectDetailPage({ params }) {
                     <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#11100f] sm:aspect-[16/10]">
                       <Image
                         src={other.image}
-                        alt={other.title}
+                        alt={`${other.title} — ${other.category}`}
                         fill
                         sizes="(max-width: 640px) 100vw, 128px"
                         className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"

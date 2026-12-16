@@ -1,6 +1,6 @@
-# Mehtab Hussain — Full-Stack Web Developer
+# Mahtab Hussain — Full-Stack Web Developer
 
-> Official portfolio of Mehtab Hussain, a Full-Stack Web Developer based in Lahore, Pakistan (UTC+5), building scalable web applications, RESTful APIs, and data-driven software.
+> Official portfolio of Mahtab Hussain, a Full-Stack Web Developer based in Lahore, Pakistan (UTC+5), building web applications, RESTful APIs, and admin dashboards.
 
 ## Core Expertise
 - Frontend: Next.js 15, React 19, JavaScript, Tailwind CSS, Framer Motion
@@ -8,7 +8,7 @@
 - Database, Analytics & DevOps: PostgreSQL 16, Supabase RLS, Pandas, NumPy, Matplotlib, Pytest, Docker, GitHub Actions, Microsoft Azure, Vercel
 
 ## Experience & Credentials
-- Web Developer Intern @ AbramSoft (Pvt) Ltd (Aug 2026 – Present): React UI components, RESTful APIs, database schemas & SQL queries, Docker & CI/CD automation.
+- Web Developer Intern @ AbramSoft (Pvt) Ltd (Aug 2026 – Present): React UI components, RESTful APIs, database schemas & SQL queries.
 - BS in Computer Science (Artificial Intelligence) — Virtual University of Pakistan (In Progress).
 - Certified: CS50P (Harvard University), Responsive Web Design (freeCodeCamp), Introduction to Data Science (Cisco Networking Academy).
 
@@ -21,15 +21,27 @@
 - Business & Data Analytics (`/services/business-analytics`) — 1–3 Weeks
 
 ## Featured Projects
-- Mehtab Hussain Portfolio (`/projects/mehtab-hussain-portfolio`) — Next.js 15 SSG personal portfolio & case study platform (Live: https://mahtabhussain.vercel.app/)
+- Mahtab Hussain Portfolio (`/projects/mehtab-hussain-portfolio`) — Next.js 15 SSG personal portfolio with case studies, client workflow, and FAQs (Live: https://mahtabhussain.vercel.app/)
 - Gupshup Community (`/projects/gupshup-community`) — FastAPI, PostgreSQL 16, Jinja2, Docker, Azure Container Apps community Q&A platform (Live: https://gupshup.blacktree-a2b26761.centralindia.azurecontainerapps.io/)
 - LokVirsa (`/projects/lokvirsa`) — Multi-script Punjabi learning platform (Shahmukhi RTL, Gurmukhi LTR, Roman) with Next.js, FastAPI, Supabase RLS
 - Pakistan Real Estate Analysis (`/projects/real-estate-analysis`) — Python, Pandas, NumPy, Matplotlib, ReportLab exploratory analysis across 5 Pakistani cities
 - Dispatch — Bulk Email Tool (`/projects/dispatch-email-automation`) — Multi-user FastAPI + Pandas CSV emailer deployed on Vercel (Live: https://dispatch-ashy-alpha.vercel.app/)
 - ServeFlow — Restaurant POS & Ops (`/projects/serveflow-restaurant-pos`) — Multi-tenant Flask Restaurant POS, KDS, Inventory, Z-Report & 5-role RBAC admin panel (Live: https://serveflow-restaurant.vercel.app/)
 
+## How I Work With Clients
+1. Discuss — Review project goals, user workflows, and timeline before writing code.
+2. Plan — Map out the database schema, API endpoints, page structure, and milestones.
+3. Build — Develop frontend, backend API, and automated tests with regular updates.
+4. Deliver — Deploy to production with clean source code, documentation, and handover.
+
+## Frequently Asked Questions
+- Services offered: Web Design & Development, Full-Stack Application Development, Backend & API Development, API Integration & Automation, Dashboard & Admin Panel Development, and Business & Data Analytics.
+- Location & remote availability: Based in Lahore, Pakistan (UTC+5); available remotely worldwide and locally in Lahore.
+- Typical timelines: 1–3 weeks (websites, automation, analytics), 2–4 weeks (backend APIs), 2–5 weeks (admin panels), 3–6 weeks (full-stack apps).
+- Core stack: Next.js, React, Tailwind CSS, Python, FastAPI, Flask, SQLAlchemy, PostgreSQL, Docker, Azure, and Vercel.
+
 ## Contact
-- Contact Section: `/#contact`
+- Website: https://mahtabhussain.vercel.app
 - Email: `mahtabhussainofficial@gmail.com`
 - GitHub: https://github.com/mahtabhussainofficial
 - LinkedIn: https://www.linkedin.com/in/mahtabhussainofficial/

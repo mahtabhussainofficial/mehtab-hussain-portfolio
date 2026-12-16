@@ -7,25 +7,35 @@ import { aboutData } from '@/data/portfolioData';
 export default function ExperienceList() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const canHover = () =>
-    typeof window !== 'undefined' &&
-    window.matchMedia('(hover: hover)').matches;
-
   return (
-    <div
-      onMouseLeave={() => {
-        if (canHover()) setActiveIndex(null);
-      }}
-      className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08] sm:mt-8"
-    >
+    <div className="mt-6 divide-y divide-white/[0.08] border-y border-white/[0.08] sm:mt-8">
       {aboutData.experience.map((exp, index) => {
-        const isOpen = activeIndex === index;
+        const hasHighlights = Array.isArray(exp.highlights) && exp.highlights.length > 0;
+        const isOpen = hasHighlights && activeIndex === index;
+
+        if (!hasHighlights) {
+          return (
+            <div
+              key={`${exp.company}-${exp.role}`}
+              className="px-2 py-5 sm:px-4 sm:py-6"
+            >
+              <div className="min-w-0">
+                <h3 className="font-display text-lg font-bold tracking-tight text-white sm:text-2xl">
+                  {exp.company}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-zinc-300 sm:text-sm">
+                  {exp.role}, {exp.period}
+                </p>
+              </div>
+            </div>
+          );
+        }
 
         return (
           <div
             key={`${exp.company}-${exp.role}`}
-            onMouseEnter={() => {
-              if (canHover()) setActiveIndex(index);
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setActiveIndex(index);
             }}
             onClick={() => setActiveIndex(isOpen ? null : index)}
             role="button"
