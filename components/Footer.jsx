@@ -1,4 +1,5 @@
-import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
+import BackToTopButton from '@/components/BackToTopButton';
 import SectionLink from '@/components/SectionLink';
 import { profileData } from '@/data/portfolioData';
 
@@ -85,13 +86,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] pt-6 text-sm text-zinc-400">
           <p>© 2026 {profileData.name}. All rights reserved.</p>
-          <SectionLink
-            sectionId="home"
-            className="inline-flex items-center gap-1.5 font-medium text-zinc-400 transition-colors hover:text-[#9CE231]"
-          >
-            <span>Back to top</span>
-            <ArrowUp className="h-3.5 w-3.5" />
-          </SectionLink>
+          <BackToTopButton />
         </div>
       </div>
     </footer>

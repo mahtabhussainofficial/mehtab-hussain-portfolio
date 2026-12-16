@@ -98,7 +98,7 @@ export default function ProfileCard() {
               alt="Mahtab Hussain — Full-Stack Web Developer in Lahore"
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 300px"
+              sizes="(max-width: 768px) 100vw, 600px"
               className="object-cover object-[50%_35%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
             />
           </div>

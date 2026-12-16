@@ -92,7 +92,7 @@ export default async function ServiceDetailPage({ params }) {
             '@type': 'ListItem',
             position: 2,
             name: 'Services',
-            item: SITE_URL,
+            item: `${SITE_URL}/#services`,
           },
           {
             '@type': 'ListItem',
@@ -144,13 +144,26 @@ export default async function ServiceDetailPage({ params }) {
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
             {/* Top Breadcrumb */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
-              <SectionLink
-                sectionId="services"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span>Back to Services</span>
-              </SectionLink>
+              <div className="space-y-1.5">
+                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+                  <Link href="/" className="transition-colors hover:text-[#9CE231]">
+                    Home
+                  </Link>
+                  <span aria-hidden="true">/</span>
+                  <SectionLink sectionId="services" className="transition-colors hover:text-[#9CE231]">
+                    Services
+                  </SectionLink>
+                  <span aria-hidden="true">/</span>
+                  <span className="text-zinc-200">{service.title}</span>
+                </nav>
+                <SectionLink
+                  sectionId="services"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Back to Services</span>
+                </SectionLink>
+              </div>
 
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CE231]">
                 <Clock className="h-3.5 w-3.5" />
@@ -168,7 +181,13 @@ export default async function ServiceDetailPage({ params }) {
                 {service.title}
               </h1>
 
-              <p className="mt-4 text-sm leading-7 text-zinc-300 sm:text-base">
+              {service.clientIntro && (
+                <p className="mt-4 text-sm font-medium leading-7 text-zinc-200 sm:text-base">
+                  {service.clientIntro}
+                </p>
+              )}
+
+              <p className="mt-3 text-sm leading-7 text-zinc-400 sm:text-base">
                 {service.fullDesc}
               </p>
 
@@ -261,7 +280,7 @@ export default async function ServiceDetailPage({ params }) {
                           src={proj.image}
                           alt={`${proj.title} — ${proj.category}`}
                           fill
-                          sizes="(max-width: 640px) 100vw, 128px"
+                          sizes="(max-width: 768px) 100vw, 800px"
                           className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
                         />
                       </div>

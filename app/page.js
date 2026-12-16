@@ -165,7 +165,7 @@ export default function HomePage() {
                         src={project.image}
                         alt={`${project.title} — ${project.category}`}
                         fill
-                        sizes="(max-width: 640px) 100vw, 176px"
+                        sizes="(max-width: 768px) 100vw, 800px"
                         className="object-contain p-1 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                       />
                     </div>

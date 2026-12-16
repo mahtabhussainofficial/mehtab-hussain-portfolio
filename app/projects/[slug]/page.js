@@ -106,7 +106,7 @@ export default async function ProjectDetailPage({ params }) {
             '@type': 'ListItem',
             position: 2,
             name: 'Projects',
-            item: SITE_URL,
+            item: `${SITE_URL}/#projects`,
           },
           {
             '@type': 'ListItem',
@@ -135,13 +135,26 @@ export default async function ProjectDetailPage({ params }) {
           <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
             {/* Top Breadcrumb */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-              <SectionLink
-                sectionId="projects"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
-              >
-                <ArrowLeft className="h-4 w-4" />
-                <span>Back to Projects</span>
-              </SectionLink>
+              <div className="space-y-1.5">
+                <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
+                  <Link href="/" className="transition-colors hover:text-[#9CE231]">
+                    Home
+                  </Link>
+                  <span aria-hidden="true">/</span>
+                  <SectionLink sectionId="projects" className="transition-colors hover:text-[#9CE231]">
+                    Projects
+                  </SectionLink>
+                  <span aria-hidden="true">/</span>
+                  <span className="text-zinc-200">{project.title}</span>
+                </nav>
+                <SectionLink
+                  sectionId="projects"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  <span>Back to Projects</span>
+                </SectionLink>
+              </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-400">
                 <span>{project.filterGroup}</span>
@@ -208,7 +221,7 @@ export default async function ProjectDetailPage({ params }) {
                   alt={`${project.title} — ${project.category}`}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 720px"
+                  sizes="(max-width: 768px) 100vw, 800px"
                   className="object-contain p-1.5"
                 />
               </div>
@@ -313,7 +326,7 @@ export default async function ProjectDetailPage({ params }) {
                         src={other.image}
                         alt={`${other.title} — ${other.category}`}
                         fill
-                        sizes="(max-width: 640px) 100vw, 128px"
+                        sizes="(max-width: 768px) 100vw, 800px"
                         className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>

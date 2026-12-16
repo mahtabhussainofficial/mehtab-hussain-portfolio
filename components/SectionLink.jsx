@@ -22,19 +22,18 @@ export default function SectionLink({
   ...props
 }) {
   const pathname = usePathname();
+  const targetHref = sectionId === 'home' ? '/' : `/#${sectionId}`;
 
   const handleClick = (e) => {
     if (onClick) onClick(e);
     if (pathname === '/') {
       e.preventDefault();
       scrollToSectionId(sectionId);
-    } else if (typeof window !== 'undefined') {
-      window.sessionStorage.setItem('scrollToSection', sectionId);
     }
   };
 
   return (
-    <Link href="/" onClick={handleClick} {...props}>
+    <Link href={targetHref} onClick={handleClick} {...props}>
       {children}
     </Link>
   );

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Briefcase, Folder, Home, Layers, Mail, User } from 'lucide-react';
-import SectionLink, { scrollToSectionId } from '@/components/SectionLink';
+import SectionLink from '@/components/SectionLink';
 
 const navItems = [
   { id: 'home', label: 'Home', icon: Home },
@@ -20,13 +20,6 @@ export default function Navbar() {
 
   useEffect(() => {
     if (pathname !== '/') return;
-
-    const pendingSection = window.sessionStorage.getItem('scrollToSection');
-    if (pendingSection) {
-      window.sessionStorage.removeItem('scrollToSection');
-      setActiveId(pendingSection);
-      window.requestAnimationFrame(() => scrollToSectionId(pendingSection));
-    }
 
     const sectionIds = ['home', 'projects', 'experience', 'services', 'about', 'contact'];
     let ticking = false;

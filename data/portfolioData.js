@@ -48,11 +48,9 @@ export const aboutData = {
       role: 'Web Developer Intern',
       company: 'AbramSoft (Pvt) Ltd',
       type: 'Internship',
-      // TODO: Confirm start date (Aug 2026 or Oct 2026)
-      period: 'Aug 2026 – Present',
+      period: 'Oct 2026 – Present',
       location: 'Lahore, Punjab, Pakistan · On-site',
       current: true,
-      // TODO: Replace these 3 bullets with your exact AbramSoft work if needed
       highlights: [
         'Implemented responsive UI components using React to enhance user engagement and accessibility across devices.',
         'Collaborated with backend developers to design RESTful API endpoints and integrated third-party APIs to streamline data exchange.',
@@ -63,7 +61,7 @@ export const aboutData = {
       role: 'Customer Service Representative',
       company: 'The Lead Matrix',
       type: 'Full-time',
-      period: 'May 2026 – Jul 2026',
+      period: 'Jul 2026 – Oct 2026',
       location: 'Lahore, Punjab, Pakistan · On-site',
       current: false,
       highlights: [
@@ -122,6 +120,8 @@ export const servicesData = [
       'Fast, responsive websites, portfolios, and landing pages built with Next.js and Tailwind CSS for Core Web Vitals, SEO, and clear conversion.',
     metaDescription:
       'Hire Mahtab Hussain in Lahore for fast, responsive Next.js websites and landing pages built for SEO, Core Web Vitals, and clear client conversions.',
+    clientIntro:
+      'You get a fast, mobile-friendly website designed to clearly present your business and turn visitors into inquiries. It loads quickly on phones and laptops, looks clean in search results, and is easy to keep updated as your business grows.',
     fullDesc:
       'Based in Lahore, Pakistan, I take on freelance projects to design and build fast, responsive websites from layout to deployment using Next.js, React, and Tailwind CSS. Every page is built for clean mobile usability, semantic HTML, structured JSON-LD metadata, and clear client conversions.',
     problemsSolved: [
@@ -155,6 +155,18 @@ export const servicesData = [
         q: 'Can I update text and projects without a heavy CMS?',
         a: 'Yes. Content can be centralized in a single structured data module so updates take one edit and a git push.',
       },
+      {
+        q: 'How long does a website project usually take?',
+        a: 'Most websites and landing pages take 1–3 weeks depending on the number of pages and how quickly content and feedback are shared.',
+      },
+      {
+        q: 'How do payments and project milestones work?',
+        a: 'We agree on the scope, timeline, and payment schedule before starting, and work through clear milestones from design to launch.',
+      },
+      {
+        q: 'Are revisions and post-launch support included?',
+        a: 'Yes, feedback and revisions are handled during the build, and post-launch fixes or updates can be arranged when we confirm your project scope.',
+      },
     ],
   },
   {
@@ -166,6 +178,8 @@ export const servicesData = [
       'End-to-end web products from relational PostgreSQL schemas and secure APIs to responsive frontends and Dockerized cloud hosting.',
     metaDescription:
       'Full-stack web application development in Lahore by Mahtab Hussain using Next.js, FastAPI, PostgreSQL, and Docker for reliable production systems.',
+    clientIntro:
+      'You get a complete, ready-to-use web application where your user interface, accounts, and database all work together smoothly. This saves you from managing separate developers and gives your business a reliable product ready for real customers.',
     fullDesc:
       'Working from Lahore, Pakistan, I partner with startups and businesses on freelance projects to build complete web applications. I connect React or Next.js frontends with FastAPI backends, PostgreSQL databases, and Docker deployments so everything works together reliably.',
     problemsSolved: [
@@ -199,6 +213,18 @@ export const servicesData = [
         q: 'How do you prevent data leaks between public and private content?',
         a: 'Visibility rules are enforced at the API and database layer (such as PostgreSQL Row Level Security or owner-scoped queries), never only in frontend code.',
       },
+      {
+        q: 'What is the typical timeline for a full-stack application?',
+        a: 'A typical full-stack application takes 3–6 weeks from planning and database design to testing and cloud deployment.',
+      },
+      {
+        q: 'How do payments and milestones work?',
+        a: 'We confirm the scope, timeline, and milestone-based payment terms before starting so you can review progress at each stage.',
+      },
+      {
+        q: 'What about revisions and ongoing support after launch?',
+        a: 'Revisions are included at each milestone, and ongoing support or maintenance terms are agreed upon before handover.',
+      },
     ],
   },
   {
@@ -210,6 +236,8 @@ export const servicesData = [
       'Type-safe RESTful APIs in Python and FastAPI with Pydantic validation, JWT auth, rate limiting, and real PostgreSQL Pytest suites.',
     metaDescription:
       'Backend and REST API development in Lahore with Python, FastAPI, PostgreSQL, JWT authentication, and automated Pytest suites by Mahtab Hussain.',
+    clientIntro:
+      'You get a secure, dependable backend that powers your website or mobile app and keeps your customer data safe. Clear structure and automated checks help prevent costly bugs and make it easier for your team to add new features later.',
     fullDesc:
       'From Lahore, Pakistan, I build reliable backend services and REST APIs for freelance projects and product teams using FastAPI, Flask, SQLAlchemy 2, and PostgreSQL. Every endpoint includes strict Pydantic validation, password hashing, throttling, and automated Pytest coverage.',
     problemsSolved: [
@@ -243,6 +271,18 @@ export const servicesData = [
         q: 'Are APIs documented for mobile or third-party clients?',
         a: 'Yes. FastAPI generates live OpenAPI and ReDoc documentation automatically from Pydantic schemas.',
       },
+      {
+        q: 'How long does backend and API development take?',
+        a: 'Most backend and API projects take 2–4 weeks depending on the number of endpoints, auth rules, and database complexity.',
+      },
+      {
+        q: 'How are payments and delivery milestones structured?',
+        a: 'We agree on a clear milestone plan and payment terms upfront before development begins.',
+      },
+      {
+        q: 'Do you provide revisions and post-delivery support?',
+        a: 'Yes, endpoint adjustments during development are included, and post-delivery support terms are confirmed as part of your project agreement.',
+      },
     ],
   },
   {
@@ -254,6 +294,8 @@ export const servicesData = [
       'Custom Python tools, CSV processing pipelines, SMTP dispatchers, and workflow automation that eliminate repetitive manual tasks.',
     metaDescription:
       'Custom Python automation, CSV pipelines, SMTP dispatchers, and API integrations built by Mahtab Hussain in Lahore to replace manual team workflows.',
+    clientIntro:
+      'You get simple, reliable tools that automate repetitive tasks like sending bulk emails, cleaning spreadsheets, and connecting your existing software. Your team saves hours every week and avoids costly manual copy-paste mistakes.',
     fullDesc:
       'Based in Lahore, Pakistan, I take on freelance projects to build custom Python automation tools and API integrations that connect spreadsheets, email servers, and external APIs—replacing repetitive manual work with validated, retry-safe workflows.',
     problemsSolved: [
@@ -287,6 +329,18 @@ export const servicesData = [
         q: 'How are sender credentials protected in multi-user tools?',
         a: 'Credentials are passed per request over HTTPS and never stored in databases or server logs.',
       },
+      {
+        q: 'How long does an automation or integration project take?',
+        a: 'Most automation tools and API integrations take 1–3 weeks from workflow review to live deployment.',
+      },
+      {
+        q: 'How do payments and the work process work?',
+        a: 'We review your workflow first, confirm the scope, timeline, and payment schedule, and then build and test with a dry-run preview.',
+      },
+      {
+        q: 'Are revisions and support included after handover?',
+        a: 'Yes, adjustments during testing are included, and post-launch support terms are agreed upon before we start.',
+      },
     ],
   },
   {
@@ -298,6 +352,8 @@ export const servicesData = [
       'Operational admin portals, POS billing terminals, inventory controls, and multi-role RBAC systems built for real business workflows.',
     metaDescription:
       'Custom admin panels, POS billing systems, inventory controls, and multi-role RBAC dashboards built by Mahtab Hussain in Lahore for growing businesses.',
+    clientIntro:
+      'You get a central admin dashboard tailored to how your business actually runs, so you can track sales, inventory, and staff actions in one place. Clear staff permissions and daily closing reports help prevent billing errors and cash shortages.',
     fullDesc:
       'From Lahore, Pakistan, I build custom admin panels and business dashboards for freelance projects—combining POS billing workflows, team queues, stock alerts, shift cash reconciliation, role-based access control, and activity audit logs.',
     problemsSolved: [
@@ -331,6 +387,18 @@ export const servicesData = [
         q: 'Can reports be exported for accounting?',
         a: 'Yes. Dashboards include sanitized CSV exports and printable shift summaries.',
       },
+      {
+        q: 'How long does it take to build a custom admin panel?',
+        a: 'A custom dashboard or admin panel typically takes 2–5 weeks depending on the number of user roles, workflows, and reports needed.',
+      },
+      {
+        q: 'How are payments and milestones handled?',
+        a: 'We define the required features, timeline, and milestone-based payment terms upfront before starting development.',
+      },
+      {
+        q: 'Do you provide revisions and team support?',
+        a: 'Workflow revisions during the build are included, and ongoing support or training terms are confirmed before launch.',
+      },
     ],
   },
   {
@@ -342,6 +410,8 @@ export const servicesData = [
       'Structured data cleaning, exploratory analysis, statistical trend charts, and executive PDF reporting that turn raw data into decisions.',
     metaDescription:
       'Business and data analytics in Lahore by Mahtab Hussain using Python, Pandas, and Matplotlib to turn raw datasets into clean charts and PDF reports.',
+    clientIntro:
+      'You get clean spreadsheets, easy-to-read charts, and a clear summary report that show what is really happening in your business data. Instead of guessing from messy files, you can spot pricing trends and problem areas quickly.',
     fullDesc:
       'Available in Lahore, Pakistan and remotely for freelance projects, I build reproducible Python and Jupyter analysis pipelines that clean messy datasets, calculate normalized business metrics, and output clear charts and PDF reports.',
     problemsSolved: [
@@ -375,6 +445,18 @@ export const servicesData = [
         q: 'What outputs do stakeholders receive?',
         a: 'You receive the cleaned dataset, summary CSV tables, PNG charts, and an executive PDF report.',
       },
+      {
+        q: 'How long does a data analytics project take?',
+        a: 'Most data cleaning, analysis, and reporting projects take 1–3 weeks depending on dataset size and reporting requirements.',
+      },
+      {
+        q: 'How do payments and project steps work?',
+        a: 'We review your dataset and questions first, then confirm the deliverables, timeline, and payment terms before starting analysis.',
+      },
+      {
+        q: 'Can I request revisions to charts or reports?',
+        a: 'Yes, revisions to charts, metrics, and report formatting during delivery are included, and ongoing support terms are confirmed upfront.',
+      },
     ],
   },
 ];
@@ -392,12 +474,11 @@ export const projectsData = [
       'My personal portfolio built with Next.js 15, React 19, Tailwind CSS, and Framer Motion, featuring project case studies, service pages, workflow steps, and FAQs.',
     metaDescription:
       "Case study of Mahtab Hussain's portfolio built with Next.js 15, React 19, Tailwind CSS, and static generation for fast load times and clean SEO.",
-    // TODO: Add 2-3 lines on client goals or outcomes if needed
     fullOverview: [
       'This is my personal portfolio website for clients, recruiters, and teams looking for a Full-Stack Web Developer in Lahore. Every project and service has its own dedicated page under /projects/[slug] and /services/[slug], alongside a clear client workflow and FAQ section on the homepage.',
     ],
     problemSolved: [
-      'I wanted a fast site that I could update without running a separate CMS or database. Keeping all project, service, experience, and FAQ content in one structured file (data/portfolioData.js) lets me update details in one edit and deploy via GitHub and Vercel.',
+      'Clients and recruiters visiting a simple one-page portfolio often cannot see how projects were actually built or what each service includes, while maintaining a separate CMS slows down simple content updates. To solve this, I structured all project, service, experience, and FAQ data in one module (data/portfolioData.js) that statically generates dedicated /projects/[slug] and /services/[slug] pages at build time.',
     ],
     keyFeatures: [
       'Static pages generated at build time for /projects/[slug] and /services/[slug] using generateStaticParams',
@@ -425,12 +506,11 @@ export const projectsData = [
       'A community platform for students and developers to ask questions, share project showcases, and help each other—built with FastAPI, PostgreSQL 16, Jinja2, Docker, and Azure Container Apps.',
     metaDescription:
       'Case study of Gupshup Community, a full-stack Q&A and project showcase platform built with FastAPI, PostgreSQL 16, Jinja2, Docker, and Azure.',
-    // TODO: Add 2-3 lines on usage or community feedback if needed
     fullOverview: [
       'Gupshup Community is a full-stack discussion and Q&A platform built for students and developers. Members can ask coding questions, mark an accepted answer, and share project showcases with live demo or GitHub links across five topic areas.',
     ],
     problemSolved: [
-      'Many web apps duplicate validation and permission checks between server-rendered pages and JSON APIs. Here, thin Jinja2 templates and client-side JavaScript call the same FastAPI endpoints, while a 65-test Pytest suite runs against real PostgreSQL 16 in CI to enforce database rules.',
+      'Students and new developers often struggle to find a focused place to ask coding questions, track accepted answers, and share project demos without noisy social feeds. To keep the app consistent and reliable, thin Jinja2 templates and client-side JavaScript share the exact same FastAPI endpoints, backed by a 65-test Pytest suite running against real PostgreSQL 16 in CI.',
     ],
     keyFeatures: [
       'Discussions, Q&A with a single accepted answer per question, and project showcases',
@@ -458,12 +538,11 @@ export const projectsData = [
       'A Punjabi learning platform for kids supporting Shahmukhi (RTL), Gurmukhi (LTR), and Roman Punjabi, built with Next.js, FastAPI, PostgreSQL, and Supabase RLS.',
     metaDescription:
       'Case study of LokVirsa, a multi-script Punjabi learning platform for kids built with Next.js, TypeScript, FastAPI, PostgreSQL, and Supabase RLS.',
-    // TODO: Add 2-3 lines on current milestone or release plan when ready
     fullOverview: [
       'LokVirsa is a Punjabi learning platform I am building at AbramSoft, starting with a Kids Zone for children and diaspora families. It teaches Punjabi alphabets, everyday words, and short guided lessons in one place.',
     ],
     problemSolved: [
-      'Punjabi is written in multiple scripts—Shahmukhi (right-to-left), Gurmukhi (left-to-right), and Roman Punjabi. Every letter, word, and lesson is modeled to store all three scripts accurately, while PostgreSQL Row Level Security ensures public endpoints only return published content.',
+      'Children and diaspora families learning Punjabi often read different scripts depending on where they live, and public learning tools must never show unfinished draft lessons. Every letter, word, and lesson is modeled to store Shahmukhi (RTL), Gurmukhi (LTR), and Roman Punjabi together, while PostgreSQL Row Level Security ensures public API routes only return published content.',
     ],
     keyFeatures: [
       'Multi-script data model for Shahmukhi (RTL), Gurmukhi (LTR), and Roman Punjabi',
@@ -491,12 +570,11 @@ export const projectsData = [
       'End-to-end exploratory data analysis of 500 property listings across five Pakistani cities using Python, Pandas, NumPy, Matplotlib, and ReportLab.',
     metaDescription:
       'Case study of Pakistan Real Estate Analysis using Python, Pandas, NumPy, Matplotlib, and ReportLab to clean 500 listings and uncover city price trends.',
-    // TODO: Add 2-3 lines on additional takeaways if needed
     fullOverview: [
       'An end-to-end Python and Jupyter data analysis project built for decision-makers and analysts exploring what drives property prices across Lahore, Karachi, Islamabad, Faisalabad, and Multan.',
     ],
     problemSolved: [
-      'Raw property listings often contain missing prices, missing room counts, and duplicate entries, while total prices are skewed by plot size. I applied group-wise median imputation and normalized prices to PKR per Marla to reveal true city and segment premiums.',
+      'Property buyers and analysts comparing raw listings across cities can be misled by missing prices, duplicate entries, and huge plot-size differences. I used group-wise median imputation by property type and city, removed ID-agnostic duplicates, and normalized prices to PKR per Marla so city and segment trends could be compared accurately.',
     ],
     keyFeatures: [
       'Reproducible 500-row dataset pipeline (NumPy seed 42) cleaned to 495 verified records',
@@ -524,12 +602,11 @@ export const projectsData = [
       'A multi-user bulk CSV emailer built with FastAPI, Pandas, SMTP TLS, and Tailwind CSS—featuring live per-recipient previews, dry-run testing, attachments, and delivery reports.',
     metaDescription:
       'Case study of Dispatch, a multi-user bulk CSV email automation tool built with FastAPI, Pandas, SMTP TLS, and Tailwind CSS deployed on Vercel.',
-    // TODO: Add 2-3 lines on team usage or campaign results if available
     fullOverview: [
       'Dispatch is a lightweight browser-based bulk email tool for small teams and operations staff. Users upload a CSV contact list, customize the subject and HTML body with {name} placeholders, preview each email, and send through their own SMTP account.',
     ],
     problemSolved: [
-      'Manual outreach from spreadsheets is slow, while CLI scripts are hard for non-technical staff to run safely. Dispatch wraps a validated Python SMTP engine in a clean web UI with a Dry Run mode and passes credentials per request without storing passwords on disk.',
+      'Small teams sending personalized updates from spreadsheets waste hours doing it manually, while command-line scripts are risky and intimidating for non-technical staff. Dispatch wraps a validated Python SMTP engine in a browser UI with a Dry Run simulation mode and passes credentials per request over HTTPS without storing passwords on disk.',
     ],
     keyFeatures: [
       'Per-request SMTP sender settings (Gmail App Password or custom SMTP) with zero storage',
@@ -557,12 +634,11 @@ export const projectsData = [
       'A multi-tenant restaurant POS, Kitchen Display System (KDS), inventory control, and daily cash closing (Z-Report) admin panel built with Flask, SQLAlchemy, and Chart.js.',
     metaDescription:
       'Case study of ServeFlow, a multi-tenant restaurant POS, Kitchen Display System, inventory control, and Z-Report admin panel built with Flask and SQLAlchemy.',
-    // TODO: Add 2-3 lines on restaurant feedback or deployment details if available
     fullOverview: [
       'ServeFlow is a multi-tenant restaurant operations and finance admin panel built for restaurant owners, managers, cashiers, waiters, and kitchen staff to manage orders, stock, and daily cash closing in one system.',
     ],
     problemSolved: [
-      'Basic expense trackers miss kitchen wastage, unpaid supplier credit (udhaar), and cashier cash variances. ServeFlow locks menu prices on the server, restricts high discounts and voids to managers, and reconciles expected drawer cash against actual counted cash.',
+      'Restaurants using basic expense apps or paper logs still lose money to unverified waiter discounts, mid-rush ingredient stockouts, unpaid supplier credit (udhaar), and end-of-shift cash shortages. ServeFlow locks menu prices on the server, restricts high discounts and voids to managers via 5-role RBAC, and reconciles expected drawer cash against actual counted cash in daily Z-Reports.',
     ],
     keyFeatures: [
       '8-table floor POS terminal with server-locked menu prices and printable 80mm thermal receipts',
