@@ -112,8 +112,8 @@ export default function ProfileCard() {
               {profileData.role}
             </p>
             <p className="mt-2.5 text-[13px] leading-relaxed text-zinc-600">
-              Full-Stack Web Developer in Lahore building web apps, REST APIs,
-              and admin dashboards.
+              Building reliable web products from frontend to backend, from idea
+              to production.
             </p>
           </div>
 

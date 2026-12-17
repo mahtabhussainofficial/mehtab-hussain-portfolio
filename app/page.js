@@ -86,9 +86,9 @@ export default function HomePage() {
                 </h1>
 
                 <p className="mt-4 max-w-lg text-base leading-relaxed text-zinc-400 sm:text-[17px] sm:leading-7">
-                  Full-Stack Web Developer in Lahore, Pakistan. I build fast web
-                  apps, REST APIs and admin dashboards with Next.js, React,
-                  FastAPI and PostgreSQL.
+                  Full-Stack Web Developer based in Lahore, Pakistan. I build
+                  reliable, end-to-end web products using Next.js, React,
+                  FastAPI, and PostgreSQL.
                 </p>
 
                 <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
@@ -202,8 +202,8 @@ export default function HomePage() {
                 </h2>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  {servicesData.map((service) => (
-                    <ServicePatternCard key={service.slug} service={service} />
+                  {servicesData.map((service, index) => (
+                    <ServicePatternCard key={service.slug} service={service} index={index} />
                   ))}
                 </div>
               </section>

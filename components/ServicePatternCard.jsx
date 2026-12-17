@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BarChart3,
@@ -173,43 +176,51 @@ const cardThemes = {
   },
 };
 
-export default function ServicePatternCard({ service, compact = false }) {
+export default function ServicePatternCard({ service, compact = false, index = 0 }) {
   const Icon = slugIconMap[service.slug] || Layers;
   const theme =
     cardThemes[service.slug] || cardThemes['web-design-development'];
 
   return (
-    <Link
-      href={`/services/${service.slug}`}
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1 ${
-        compact ? 'min-h-[165px] p-5' : 'min-h-[195px] p-6'
-      } ${theme.container}`}
+    <motion.div
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.42, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      className="h-full"
     >
-      {theme.pattern}
+      <Link
+        href={`/services/${service.slug}`}
+        className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl transition-transform duration-300 hover:-translate-y-1 ${
+          compact ? 'min-h-[165px] p-5' : 'min-h-[195px] p-6'
+        } ${theme.container}`}
+      >
+        {theme.pattern}
 
-      <div className="relative z-10 flex items-center justify-between gap-3">
-        <Icon className={`h-7 w-7 ${theme.iconClass}`} strokeWidth={1.75} />
-        <span
-          className={`text-[11px] font-semibold uppercase tracking-wider ${theme.timelineClass}`}
-        >
-          {service.timeline}
-        </span>
-      </div>
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <Icon className={`h-7 w-7 ${theme.iconClass}`} strokeWidth={1.75} />
+          <span
+            className={`text-[11px] font-semibold uppercase tracking-wider ${theme.timelineClass}`}
+          >
+            {service.timeline}
+          </span>
+        </div>
 
-      <div className="relative z-10 mt-6 flex items-end justify-between gap-3">
-        <h3
-          className={`font-display font-bold uppercase leading-snug tracking-tight ${
-            compact ? 'text-base' : 'text-lg'
-          }`}
-        >
-          {service.title}
-        </h3>
-        <span
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:translate-x-0.5 ${theme.arrowClass}`}
-        >
-          <ArrowRight className="h-4 w-4" />
-        </span>
-      </div>
-    </Link>
+        <div className="relative z-10 mt-6 flex items-end justify-between gap-3">
+          <h3
+            className={`font-display font-bold uppercase leading-snug tracking-tight ${
+              compact ? 'text-base' : 'text-lg'
+            }`}
+          >
+            {service.title}
+          </h3>
+          <span
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform duration-300 group-hover:translate-x-0.5 ${theme.arrowClass}`}
+          >
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </div>
+      </Link>
+    </motion.div>
   );
 }

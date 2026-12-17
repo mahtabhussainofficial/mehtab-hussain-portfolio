@@ -66,7 +66,7 @@ export default function HeroActionCards() {
 
       {/* Right Card: Lime Green with Geometric Zigzag Line Art */}
       <SectionLink
-        sectionId="skills"
+        sectionId="about"
         className="group relative flex min-h-[205px] flex-col justify-between overflow-hidden rounded-2xl bg-[#9CE231] p-6 text-[#151312] transition-transform duration-300 hover:-translate-y-1"
       >
         <svg
@@ -94,9 +94,9 @@ export default function HeroActionCards() {
 
         <div className="relative z-10 mt-8">
           <p className="font-display text-lg font-semibold uppercase leading-snug tracking-tight text-[#151312]">
-            Next.js, React,
+            The Story
             <br />
-            FastAPI, PostgreSQL
+            Behind The Build
           </p>
 
           <div className="mt-4 flex justify-end">

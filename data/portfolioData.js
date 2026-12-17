@@ -11,7 +11,7 @@ export const profileData = {
   email: 'mahtabhussainofficial@gmail.com',
   avatar: '/images/mehtab-portrait.jpg',
   tagline:
-    'Full-Stack Web Developer in Lahore, Pakistan. I build fast web apps, REST APIs and admin dashboards with Next.js, React, FastAPI and PostgreSQL.',
+    'Full-Stack Web Developer based in Lahore, Pakistan. I build reliable, end-to-end web products using Next.js, React, FastAPI, and PostgreSQL.',
 };
 
 export const aboutData = {
@@ -111,64 +111,6 @@ export const aboutData = {
 };
 
 export const servicesData = [
-  {
-    slug: 'web-design-development',
-    title: 'Web Design & Development',
-    seoTitle: 'Web Design & Development',
-    audience: 'Founders, agencies & service businesses',
-    shortDesc:
-      'Fast, responsive websites, portfolios, and landing pages built with Next.js and Tailwind CSS for Core Web Vitals, SEO, and clear conversion.',
-    metaDescription:
-      'Hire Mahtab Hussain in Lahore for fast, responsive Next.js websites and landing pages built for SEO, Core Web Vitals, and clear client conversions.',
-    clientIntro:
-      'You get a fast, mobile-friendly website designed to clearly present your business and turn visitors into inquiries. It loads quickly on phones and laptops, looks clean in search results, and is easy to keep updated as your business grows.',
-    fullDesc:
-      'Based in Lahore, Pakistan, I take on freelance projects to design and build fast, responsive websites from layout to deployment using Next.js, React, and Tailwind CSS. Every page is built for clean mobile usability, semantic HTML, structured JSON-LD metadata, and clear client conversions.',
-    problemsSolved: [
-      'Slow, bloated templates or heavy CMS themes that hurt Google rankings and lose mobile visitors before the page finishes loading.',
-      'Desktop-first cards with hover-only text that break or hide key information on phones and tablets.',
-      'Inconsistent link previews, missing canonical URLs, and weak structured data for search and AI answer engines.',
-    ],
-    processSteps: [
-      { step: '01', title: 'Discuss', desc: 'Review your website goals, target audience, pages needed, and content.' },
-      { step: '02', title: 'Plan', desc: 'Map page hierarchy, mobile-first breakpoints, and clear calls to action.' },
-      { step: '03', title: 'Build', desc: 'Develop responsive Next.js and Tailwind CSS pages with SEO and Open Graph tags.' },
-      { step: '04', title: 'Deliver', desc: 'Optimize fonts and images, test on mobile and desktop, and launch on Vercel.' },
-    ],
-    deliverables: [
-      'Responsive desktop, tablet, and mobile UI layouts with separate touch-friendly card behavior',
-      'Next.js App Router static generation (SSG) for sub-second page loads',
-      'Technical SEO, Open Graph link previews, dynamic sitemap.xml, and JSON-LD schema',
-      'Accessible dark/light theme support without initial load flicker',
-    ],
-    techUsed: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
-    relatedProjects: ['mehtab-hussain-portfolio'],
-    timeline: '1–3 Weeks',
-    icon: 'Palette',
-    image: '/images/services/web-design-development.jpg',
-    faqs: [
-      {
-        q: 'How fast do Next.js static sites load?',
-        a: 'Pages are pre-rendered as static HTML at build time with optimized next/image assets and self-hosted fonts, eliminating server-render wait times.',
-      },
-      {
-        q: 'Can I update text and projects without a heavy CMS?',
-        a: 'Yes. Content can be centralized in a single structured data module so updates take one edit and a git push.',
-      },
-      {
-        q: 'How long does a website project usually take?',
-        a: 'Most websites and landing pages take 1–3 weeks depending on the number of pages and how quickly content and feedback are shared.',
-      },
-      {
-        q: 'How do payments and project milestones work?',
-        a: 'We agree on the scope, timeline, and payment schedule before starting, and work through clear milestones from design to launch.',
-      },
-      {
-        q: 'Are revisions and post-launch support included?',
-        a: 'Yes, feedback and revisions are handled during the build, and post-launch fixes or updates can be arranged when we confirm your project scope.',
-      },
-    ],
-  },
   {
     slug: 'full-stack-application-development',
     title: 'Full-Stack Application Development',
@@ -286,64 +228,6 @@ export const servicesData = [
     ],
   },
   {
-    slug: 'api-integration-automation',
-    title: 'API Integration & Automation',
-    seoTitle: 'API Integration & Automation',
-    audience: 'Operations teams & growing businesses',
-    shortDesc:
-      'Custom Python tools, CSV processing pipelines, SMTP dispatchers, and workflow automation that eliminate repetitive manual tasks.',
-    metaDescription:
-      'Custom Python automation, CSV pipelines, SMTP dispatchers, and API integrations built by Mahtab Hussain in Lahore to replace manual team workflows.',
-    clientIntro:
-      'You get simple, reliable tools that automate repetitive tasks like sending bulk emails, cleaning spreadsheets, and connecting your existing software. Your team saves hours every week and avoids costly manual copy-paste mistakes.',
-    fullDesc:
-      'Based in Lahore, Pakistan, I take on freelance projects to build custom Python automation tools and API integrations that connect spreadsheets, email servers, and external APIs—replacing repetitive manual work with validated, retry-safe workflows.',
-    problemsSolved: [
-      'Hours wasted on manual spreadsheet processing, personalized outreach, and repetitive file formatting.',
-      'CLI-only scripts that non-technical staff are afraid to run without a safe preview or dry-run mode.',
-      'Security risks from hardcoded passwords or shared server logs in multi-user internal tools.',
-    ],
-    processSteps: [
-      { step: '01', title: 'Discuss', desc: 'Identify manual bottlenecks, CSV/API inputs, and edge cases.' },
-      { step: '02', title: 'Plan', desc: 'Map validation rules, retry behavior, and safe credential handling.' },
-      { step: '03', title: 'Build', desc: 'Develop the Python/Pandas engine and wrap it in a clean FastAPI browser UI.' },
-      { step: '04', title: 'Deliver', desc: 'Test with dry-run simulation and deploy on Vercel or Docker.' },
-    ],
-    deliverables: [
-      'CSV/Excel ingestion, validation, and personalized template rendering',
-      'SMTP TLS email automation with attachments, dry-run simulation, and retry logic',
-      'Per-request credential handling with zero sensitive data persisted on disk',
-      'Clean browser workspace or CLI runner deployed on Vercel or Docker',
-    ],
-    techUsed: ['Python', 'FastAPI', 'Pandas', 'SMTP TLS', 'Vercel'],
-    relatedProjects: ['dispatch-email-automation'],
-    timeline: '1–3 Weeks',
-    icon: 'Cpu',
-    image: '/images/services/api-integration-automation.jpg',
-    faqs: [
-      {
-        q: 'Can non-technical staff run these automation tools?',
-        a: 'Yes. I wrap Python automation engines in clean browser dashboards with dry-run testing and live previews so teams can operate them safely.',
-      },
-      {
-        q: 'How are sender credentials protected in multi-user tools?',
-        a: 'Credentials are passed per request over HTTPS and never stored in databases or server logs.',
-      },
-      {
-        q: 'How long does an automation or integration project take?',
-        a: 'Most automation tools and API integrations take 1–3 weeks from workflow review to live deployment.',
-      },
-      {
-        q: 'How do payments and the work process work?',
-        a: 'We review your workflow first, confirm the scope, timeline, and payment schedule, and then build and test with a dry-run preview.',
-      },
-      {
-        q: 'Are revisions and support included after handover?',
-        a: 'Yes, adjustments during testing are included, and post-launch support terms are agreed upon before we start.',
-      },
-    ],
-  },
-  {
     slug: 'dashboard-admin-panel-development',
     title: 'Dashboard & Admin Panel Development',
     seoTitle: 'Dashboard & Admin Panels',
@@ -398,6 +282,122 @@ export const servicesData = [
       {
         q: 'Do you provide revisions and team support?',
         a: 'Workflow revisions during the build are included, and ongoing support or training terms are confirmed before launch.',
+      },
+    ],
+  },
+  {
+    slug: 'web-design-development',
+    title: 'Web Design & Development',
+    seoTitle: 'Web Design & Development',
+    audience: 'Founders, agencies & service businesses',
+    shortDesc:
+      'Fast, responsive websites, portfolios, and landing pages built with Next.js and Tailwind CSS for Core Web Vitals, SEO, and clear conversion.',
+    metaDescription:
+      'Hire Mahtab Hussain in Lahore for fast, responsive Next.js websites and landing pages built for SEO, Core Web Vitals, and clear client conversions.',
+    clientIntro:
+      'You get a fast, mobile-friendly website designed to clearly present your business and turn visitors into inquiries. It loads quickly on phones and laptops, looks clean in search results, and is easy to keep updated as your business grows.',
+    fullDesc:
+      'Based in Lahore, Pakistan, I take on freelance projects to design and build fast, responsive websites from layout to deployment using Next.js, React, and Tailwind CSS. Every page is built for clean mobile usability, semantic HTML, structured JSON-LD metadata, and clear client conversions.',
+    problemsSolved: [
+      'Slow, bloated templates or heavy CMS themes that hurt Google rankings and lose mobile visitors before the page finishes loading.',
+      'Desktop-first cards with hover-only text that break or hide key information on phones and tablets.',
+      'Inconsistent link previews, missing canonical URLs, and weak structured data for search and AI answer engines.',
+    ],
+    processSteps: [
+      { step: '01', title: 'Discuss', desc: 'Review your website goals, target audience, pages needed, and content.' },
+      { step: '02', title: 'Plan', desc: 'Map page hierarchy, mobile-first breakpoints, and clear calls to action.' },
+      { step: '03', title: 'Build', desc: 'Develop responsive Next.js and Tailwind CSS pages with SEO and Open Graph tags.' },
+      { step: '04', title: 'Deliver', desc: 'Optimize fonts and images, test on mobile and desktop, and launch on Vercel.' },
+    ],
+    deliverables: [
+      'Responsive desktop, tablet, and mobile UI layouts with separate touch-friendly card behavior',
+      'Next.js App Router static generation (SSG) for sub-second page loads',
+      'Technical SEO, Open Graph link previews, dynamic sitemap.xml, and JSON-LD schema',
+      'Accessible dark/light theme support without initial load flicker',
+    ],
+    techUsed: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    relatedProjects: ['mehtab-hussain-portfolio'],
+    timeline: '1–3 Weeks',
+    icon: 'Palette',
+    image: '/images/services/web-design-development.jpg',
+    faqs: [
+      {
+        q: 'How fast do Next.js static sites load?',
+        a: 'Pages are pre-rendered as static HTML at build time with optimized next/image assets and self-hosted fonts, eliminating server-render wait times.',
+      },
+      {
+        q: 'Can I update text and projects without a heavy CMS?',
+        a: 'Yes. Content can be centralized in a single structured data module so updates take one edit and a git push.',
+      },
+      {
+        q: 'How long does a website project usually take?',
+        a: 'Most websites and landing pages take 1–3 weeks depending on the number of pages and how quickly content and feedback are shared.',
+      },
+      {
+        q: 'How do payments and project milestones work?',
+        a: 'We agree on the scope, timeline, and payment schedule before starting, and work through clear milestones from design to launch.',
+      },
+      {
+        q: 'Are revisions and post-launch support included?',
+        a: 'Yes, feedback and revisions are handled during the build, and post-launch fixes or updates can be arranged when we confirm your project scope.',
+      },
+    ],
+  },
+  {
+    slug: 'api-integration-automation',
+    title: 'API Integration & Automation',
+    seoTitle: 'API Integration & Automation',
+    audience: 'Operations teams & growing businesses',
+    shortDesc:
+      'Custom Python tools, CSV processing pipelines, SMTP dispatchers, and workflow automation that eliminate repetitive manual tasks.',
+    metaDescription:
+      'Custom Python automation, CSV pipelines, SMTP dispatchers, and API integrations built by Mahtab Hussain in Lahore to replace manual team workflows.',
+    clientIntro:
+      'You get simple, reliable tools that automate repetitive tasks like sending bulk emails, cleaning spreadsheets, and connecting your existing software. Your team saves hours every week and avoids costly manual copy-paste mistakes.',
+    fullDesc:
+      'Based in Lahore, Pakistan, I take on freelance projects to build custom Python automation tools and API integrations that connect spreadsheets, email servers, and external APIs—replacing repetitive manual work with validated, retry-safe workflows.',
+    problemsSolved: [
+      'Hours wasted on manual spreadsheet processing, personalized outreach, and repetitive file formatting.',
+      'CLI-only scripts that non-technical staff are afraid to run without a safe preview or dry-run mode.',
+      'Security risks from hardcoded passwords or shared server logs in multi-user internal tools.',
+    ],
+    processSteps: [
+      { step: '01', title: 'Discuss', desc: 'Identify manual bottlenecks, CSV/API inputs, and edge cases.' },
+      { step: '02', title: 'Plan', desc: 'Map validation rules, retry behavior, and safe credential handling.' },
+      { step: '03', title: 'Build', desc: 'Develop the Python/Pandas engine and wrap it in a clean FastAPI browser UI.' },
+      { step: '04', title: 'Deliver', desc: 'Test with dry-run simulation and deploy on Vercel or Docker.' },
+    ],
+    deliverables: [
+      'CSV/Excel ingestion, validation, and personalized template rendering',
+      'SMTP TLS email automation with attachments, dry-run simulation, and retry logic',
+      'Per-request credential handling with zero sensitive data persisted on disk',
+      'Clean browser workspace or CLI runner deployed on Vercel or Docker',
+    ],
+    techUsed: ['Python', 'FastAPI', 'Pandas', 'SMTP TLS', 'Vercel'],
+    relatedProjects: ['dispatch-email-automation'],
+    timeline: '1–3 Weeks',
+    icon: 'Cpu',
+    image: '/images/services/api-integration-automation.jpg',
+    faqs: [
+      {
+        q: 'Can non-technical staff run these automation tools?',
+        a: 'Yes. I wrap Python automation engines in clean browser dashboards with dry-run testing and live previews so teams can operate them safely.',
+      },
+      {
+        q: 'How are sender credentials protected in multi-user tools?',
+        a: 'Credentials are passed per request over HTTPS and never stored in databases or server logs.',
+      },
+      {
+        q: 'How long does an automation or integration project take?',
+        a: 'Most automation tools and API integrations take 1–3 weeks from workflow review to live deployment.',
+      },
+      {
+        q: 'How do payments and the work process work?',
+        a: 'We review your workflow first, confirm the scope, timeline, and payment schedule, and then build and test with a dry-run preview.',
+      },
+      {
+        q: 'Are revisions and support included after handover?',
+        a: 'Yes, adjustments during testing are included, and post-launch support terms are agreed upon before we start.',
       },
     ],
   },
@@ -463,36 +463,36 @@ export const servicesData = [
 
 export const projectsData = [
   {
-    slug: 'mehtab-hussain-portfolio',
-    title: 'Mahtab Hussain Portfolio',
-    seoTitle: 'Mahtab Hussain Portfolio',
-    category: 'Personal brand · Web application',
+    slug: 'serveflow-restaurant-pos',
+    title: 'ServeFlow — Restaurant POS & Ops',
+    seoTitle: 'ServeFlow — Restaurant POS',
+    category: 'Admin Panel · Restaurant ERP',
     status: 'Completed',
     benefitLine:
-      'Static Next.js 15 portfolio with case studies, client workflow & FAQ, and built-in SEO.',
+      'Multi-tenant restaurant POS, kitchen display, stock alerts, and daily cash closing admin panel.',
     shortDesc:
-      'My personal portfolio built with Next.js 15, React 19, Tailwind CSS, and Framer Motion, featuring project case studies, service pages, workflow steps, and FAQs.',
+      'A multi-tenant restaurant POS, Kitchen Display System (KDS), inventory control, and daily cash closing (Z-Report) admin panel built with Flask, SQLAlchemy, and Chart.js.',
     metaDescription:
-      "Case study of Mahtab Hussain's portfolio built with Next.js 15, React 19, Tailwind CSS, and static generation for fast load times and clean SEO.",
+      'Case study of ServeFlow, a multi-tenant restaurant POS, Kitchen Display System, inventory control, and Z-Report admin panel built with Flask and SQLAlchemy.',
     fullOverview: [
-      'This is my personal portfolio website for clients, recruiters, and teams looking for a Full-Stack Web Developer in Lahore. Every project and service has its own dedicated page under /projects/[slug] and /services/[slug], alongside a clear client workflow and FAQ section on the homepage.',
+      'ServeFlow is a multi-tenant restaurant operations and finance admin panel built for restaurant owners, managers, cashiers, waiters, and kitchen staff to manage orders, stock, and daily cash closing in one system.',
     ],
     problemSolved: [
-      'Clients and recruiters visiting a simple one-page portfolio often cannot see how projects were actually built or what each service includes, while maintaining a separate CMS slows down simple content updates. To solve this, I structured all project, service, experience, and FAQ data in one module (data/portfolioData.js) that statically generates dedicated /projects/[slug] and /services/[slug] pages at build time.',
+      'Restaurants using basic expense apps or paper logs still lose money to unverified waiter discounts, mid-rush ingredient stockouts, unpaid supplier credit (udhaar), and end-of-shift cash shortages. ServeFlow locks menu prices on the server, restricts high discounts and voids to managers via 5-role RBAC, and reconciles expected drawer cash against actual counted cash in daily Z-Reports.',
     ],
     keyFeatures: [
-      'Static pages generated at build time for /projects/[slug] and /services/[slug] using generateStaticParams',
-      'Clean section-link navigation with instant hover tooltips on the floating icon navbar',
-      'Interactive hover-and-tap Experience and FAQ accordions plus animated hero counters',
-      'Client workflow section (Discuss, Plan, Build, Deliver) and direct project inquiry form',
-      'Dynamic sitemap.xml, robots.txt, Open Graph tags, and JSON-LD schema per page',
+      '8-table floor POS terminal with server-locked menu prices and printable 80mm thermal receipts',
+      'Price-free Kitchen Display System (KDS) showing active KOT tickets and spice notes',
+      'Inventory tracking with low-stock alerts and Paid or Pending (Udhaar) supplier restocks',
+      'Daily Shift Closing (Z-Report) surfacing expected vs. actual cash variances',
+      '5-role RBAC permissions, activity audit trail, CSRF protection, and sanitized CSV exports',
     ],
-    techStack: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
-    liveUrl: 'https://mahtabhussain.vercel.app/',
-    githubUrl: 'https://github.com/mahtabhussainofficial/mehtab-hussain-portfolio',
+    techStack: ['Flask', 'Python', 'SQLAlchemy', 'Chart.js', 'Tailwind CSS'],
+    liveUrl: 'https://serveflow-restaurant.vercel.app/',
+    githubUrl: 'https://github.com/mahtabhussainofficial/business-expense-tracker',
     featured: true,
-    filterGroup: 'Web Apps',
-    image: '/images/projects/mahtab-portfolio.jpg',
+    filterGroup: 'Admin Panels',
+    image: '/images/projects/serveflow.png',
   },
   {
     slug: 'gupshup-community',
@@ -559,38 +559,6 @@ export const projectsData = [
     image: '/images/projects/lokvirsa.png',
   },
   {
-    slug: 'real-estate-analysis',
-    title: 'Pakistan Real Estate Analysis',
-    seoTitle: 'Pakistan Real Estate Analysis',
-    category: 'Data Analysis · Python & Pandas',
-    status: 'Completed',
-    benefitLine:
-      'Python & Pandas analysis of 500 Pakistani property listings with 12 charts and a 5-page PDF report.',
-    shortDesc:
-      'End-to-end exploratory data analysis of 500 property listings across five Pakistani cities using Python, Pandas, NumPy, Matplotlib, and ReportLab.',
-    metaDescription:
-      'Case study of Pakistan Real Estate Analysis using Python, Pandas, NumPy, Matplotlib, and ReportLab to clean 500 listings and uncover city price trends.',
-    fullOverview: [
-      'An end-to-end Python and Jupyter data analysis project built for decision-makers and analysts exploring what drives property prices across Lahore, Karachi, Islamabad, Faisalabad, and Multan.',
-    ],
-    problemSolved: [
-      'Property buyers and analysts comparing raw listings across cities can be misled by missing prices, duplicate entries, and huge plot-size differences. I used group-wise median imputation by property type and city, removed ID-agnostic duplicates, and normalized prices to PKR per Marla so city and segment trends could be compared accurately.',
-    ],
-    keyFeatures: [
-      'Reproducible 500-row dataset pipeline (NumPy seed 42) cleaned to 495 verified records',
-      'Group-wise imputation by property type and city plus ID-agnostic duplicate detection',
-      'Feature engineering for price per Marla, property age, and price-band segments',
-      '12 Matplotlib charts, 10 exported CSV summary tables, and correlation heatmaps',
-      'Automated 5-page ReportLab PDF report with clear findings and limitations',
-    ],
-    techStack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
-    liveUrl: null,
-    githubUrl: 'https://github.com/mahtabhussainofficial/Real-Estate-Analysis',
-    featured: true,
-    filterGroup: 'Data Analysis',
-    image: '/images/projects/real-estate-analysis.png',
-  },
-  {
     slug: 'dispatch-email-automation',
     title: 'Dispatch — Bulk Email Tool',
     seoTitle: 'Dispatch — Bulk Email Tool',
@@ -623,36 +591,68 @@ export const projectsData = [
     image: '/images/projects/dispatch.png',
   },
   {
-    slug: 'serveflow-restaurant-pos',
-    title: 'ServeFlow — Restaurant POS & Ops',
-    seoTitle: 'ServeFlow — Restaurant POS',
-    category: 'Admin Panel · Restaurant ERP',
+    slug: 'mehtab-hussain-portfolio',
+    title: 'Mahtab Hussain Portfolio',
+    seoTitle: 'Mahtab Hussain Portfolio',
+    category: 'Personal brand · Web application',
     status: 'Completed',
     benefitLine:
-      'Multi-tenant restaurant POS, kitchen display, stock alerts, and daily cash closing admin panel.',
+      'Static Next.js 15 portfolio with case studies, client workflow & FAQ, and built-in SEO.',
     shortDesc:
-      'A multi-tenant restaurant POS, Kitchen Display System (KDS), inventory control, and daily cash closing (Z-Report) admin panel built with Flask, SQLAlchemy, and Chart.js.',
+      'My personal portfolio built with Next.js 15, React 19, Tailwind CSS, and Framer Motion, featuring project case studies, service pages, workflow steps, and FAQs.',
     metaDescription:
-      'Case study of ServeFlow, a multi-tenant restaurant POS, Kitchen Display System, inventory control, and Z-Report admin panel built with Flask and SQLAlchemy.',
+      "Case study of Mahtab Hussain's portfolio built with Next.js 15, React 19, Tailwind CSS, and static generation for fast load times and clean SEO.",
     fullOverview: [
-      'ServeFlow is a multi-tenant restaurant operations and finance admin panel built for restaurant owners, managers, cashiers, waiters, and kitchen staff to manage orders, stock, and daily cash closing in one system.',
+      'This is my personal portfolio website for clients, recruiters, and teams looking for a Full-Stack Web Developer in Lahore. Every project and service has its own dedicated page under /projects/[slug] and /services/[slug], alongside a clear client workflow and FAQ section on the homepage.',
     ],
     problemSolved: [
-      'Restaurants using basic expense apps or paper logs still lose money to unverified waiter discounts, mid-rush ingredient stockouts, unpaid supplier credit (udhaar), and end-of-shift cash shortages. ServeFlow locks menu prices on the server, restricts high discounts and voids to managers via 5-role RBAC, and reconciles expected drawer cash against actual counted cash in daily Z-Reports.',
+      'Clients and recruiters visiting a simple one-page portfolio often cannot see how projects were actually built or what each service includes, while maintaining a separate CMS slows down simple content updates. To solve this, I structured all project, service, experience, and FAQ data in one module (data/portfolioData.js) that statically generates dedicated /projects/[slug] and /services/[slug] pages at build time.',
     ],
     keyFeatures: [
-      '8-table floor POS terminal with server-locked menu prices and printable 80mm thermal receipts',
-      'Price-free Kitchen Display System (KDS) showing active KOT tickets and spice notes',
-      'Inventory tracking with low-stock alerts and Paid or Pending (Udhaar) supplier restocks',
-      'Daily Shift Closing (Z-Report) surfacing expected vs. actual cash variances',
-      '5-role RBAC permissions, activity audit trail, CSRF protection, and sanitized CSV exports',
+      'Static pages generated at build time for /projects/[slug] and /services/[slug] using generateStaticParams',
+      'Clean section-link navigation with instant hover tooltips on the floating icon navbar',
+      'Interactive hover-and-tap Experience and FAQ accordions plus animated hero counters',
+      'Client workflow section (Discuss, Plan, Build, Deliver) and direct project inquiry form',
+      'Dynamic sitemap.xml, robots.txt, Open Graph tags, and JSON-LD schema per page',
     ],
-    techStack: ['Flask', 'Python', 'SQLAlchemy', 'Chart.js', 'Tailwind CSS'],
-    liveUrl: 'https://serveflow-restaurant.vercel.app/',
-    githubUrl: 'https://github.com/mahtabhussainofficial/business-expense-tracker',
+    techStack: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    liveUrl: 'https://mahtabhussain.vercel.app/',
+    githubUrl: 'https://github.com/mahtabhussainofficial/mehtab-hussain-portfolio',
     featured: true,
-    filterGroup: 'Admin Panels',
-    image: '/images/projects/serveflow.png',
+    filterGroup: 'Web Apps',
+    image: '/images/projects/mahtab-portfolio.jpg',
+  },
+  {
+    slug: 'real-estate-analysis',
+    title: 'Pakistan Real Estate Analysis',
+    seoTitle: 'Pakistan Real Estate Analysis',
+    category: 'Data Analysis · Python & Pandas',
+    status: 'Completed',
+    benefitLine:
+      'Python & Pandas analysis of 500 Pakistani property listings with 12 charts and a 5-page PDF report.',
+    shortDesc:
+      'End-to-end exploratory data analysis of 500 property listings across five Pakistani cities using Python, Pandas, NumPy, Matplotlib, and ReportLab.',
+    metaDescription:
+      'Case study of Pakistan Real Estate Analysis using Python, Pandas, NumPy, Matplotlib, and ReportLab to clean 500 listings and uncover city price trends.',
+    fullOverview: [
+      'An end-to-end Python and Jupyter data analysis project built for decision-makers and analysts exploring what drives property prices across Lahore, Karachi, Islamabad, Faisalabad, and Multan.',
+    ],
+    problemSolved: [
+      'Property buyers and analysts comparing raw listings across cities can be misled by missing prices, duplicate entries, and huge plot-size differences. I used group-wise median imputation by property type and city, removed ID-agnostic duplicates, and normalized prices to PKR per Marla so city and segment trends could be compared accurately.',
+    ],
+    keyFeatures: [
+      'Reproducible 500-row dataset pipeline (NumPy seed 42) cleaned to 495 verified records',
+      'Group-wise imputation by property type and city plus ID-agnostic duplicate detection',
+      'Feature engineering for price per Marla, property age, and price-band segments',
+      '12 Matplotlib charts, 10 exported CSV summary tables, and correlation heatmaps',
+      'Automated 5-page ReportLab PDF report with clear findings and limitations',
+    ],
+    techStack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
+    liveUrl: null,
+    githubUrl: 'https://github.com/mahtabhussainofficial/Real-Estate-Analysis',
+    featured: true,
+    filterGroup: 'Data Analysis',
+    image: '/images/projects/real-estate-analysis.png',
   },
 ];
 
