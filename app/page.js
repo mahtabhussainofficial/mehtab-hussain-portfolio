@@ -107,7 +107,7 @@ export default function HomePage() {
                 </div>
 
                 {/* 3 Bold White Stats — Aligned with Left Profile Card */}
-                <div className="mt-7 grid grid-cols-3 gap-3 text-center sm:mt-8 sm:flex sm:flex-wrap sm:gap-14 sm:text-left">
+                <div className="mt-7 grid grid-cols-2 gap-3 text-center sm:mt-8 sm:flex sm:flex-wrap sm:gap-14 sm:text-left">
                   <div>
                     <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-[3.75rem]">
                       <AnimatedCounter target={projectsData.length} />
@@ -116,17 +116,6 @@ export default function HomePage() {
                       Shipped
                       <br />
                       Projects
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="font-display text-3xl font-bold tracking-tight text-white sm:text-[3.75rem]">
-                      <AnimatedCounter target={aboutData.certifications.length} />
-                    </p>
-                    <p className="mt-1.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 sm:mt-2 sm:text-xs">
-                      Verified
-                      <br />
-                      Certifications
                     </p>
                   </div>
 
