@@ -80,6 +80,10 @@ export default function ProfileCard() {
   }, []);
 
   const handlePointerDown = (e) => {
+    // Disable drag/swing on touch & mobile so vertical scrolling is never blocked
+    if (e.pointerType === 'touch' || !window.matchMedia('(pointer: fine)').matches) {
+      return;
+    }
     // Allow social links or buttons inside the card to work normally
     if (e.target.closest('a, button')) return;
 
@@ -174,8 +178,8 @@ export default function ProfileCard() {
             marginTop: '-6px',
             willChange: 'transform',
           }}
-          className={`flex w-full flex-col items-center select-none touch-none ${
-            isDragging ? 'cursor-grabbing' : 'cursor-grab'
+          className={`flex w-full flex-col items-center touch-pan-y lg:select-none lg:touch-none ${
+            isDragging ? 'lg:cursor-grabbing' : 'lg:cursor-grab'
           }`}
         >
           {/* Woven Lanyard Strap + Metal Clamp & Swivel Hook */}
@@ -378,8 +382,8 @@ export default function ProfileCard() {
           </div>
         </div>
 
-        {/* Subtle interactive hint */}
-        <p className="mt-2.5 text-center text-[11px] font-medium tracking-wide text-zinc-500">
+        {/* Subtle interactive hint (desktop only) */}
+        <p className="mt-2.5 hidden text-center text-[11px] font-medium tracking-wide text-zinc-500 lg:block">
           Drag or click the card
         </p>
       </div>
