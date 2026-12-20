@@ -162,26 +162,26 @@ export default function GitHubHeatmap() {
       </div>
 
       {/* Footer Row — Clean 2x2 Grid on Mobile, Single Row on Desktop */}
-      <div className="mt-[18px] grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-dashed border-[var(--line2)] pt-[16px] font-mono text-[11px] text-[var(--fg2)] sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
-        <span>
+      <div className="mt-[18px] grid grid-cols-2 gap-x-3 gap-y-2.5 border-t border-dashed border-[var(--line2)] pt-[16px] font-mono text-[10.5px] text-[var(--fg2)] sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:text-[11px]">
+        <span className="whitespace-nowrap">
           Busiest ·{' '}
           <b className="font-medium text-[var(--fg)]">
             {data ? `${data.busiestDay.count} (${formatShortDate(data.busiestDay.date)})` : '—'}
           </b>
         </span>
-        <span>
+        <span className="whitespace-nowrap">
           Streak ·{' '}
           <b className="font-medium text-[var(--fg)]">
             {data ? `${data.longestStreak} days` : '—'}
           </b>
         </span>
-        <span>
+        <span className="whitespace-nowrap">
           Active ·{' '}
           <b className="font-medium text-[var(--fg)]">
             {data ? `${data.activeDays} days` : '—'}
           </b>
         </span>
-        <span className="text-[var(--fg3)]">
+        <span className="whitespace-nowrap text-[var(--fg3)]">
           {data?.live ? 'Live from GitHub' : 'GitHub Activity'}
         </span>
       </div>

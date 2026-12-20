@@ -97,7 +97,7 @@ export default function Navbar() {
       <div className="fixed left-1/2 top-[14px] z-[80] flex -translate-x-1/2 flex-col items-center">
         <nav
           aria-label="Sections"
-          className="flex items-center gap-0.5 rounded-full border border-[var(--line2)] bg-[var(--nav)] p-[5px] shadow-[0_10px_40px_-14px_rgba(0,0,0,0.35)] backdrop-blur-[18px] backdrop-saturate-[1.3] sm:gap-1 sm:p-[6px]"
+          className="flex w-[calc(100vw-48px)] max-w-[320px] items-center justify-between gap-1 rounded-full border border-[var(--line2)] bg-[var(--nav)] p-[6px] shadow-[0_10px_40px_-14px_rgba(0,0,0,0.35)] backdrop-blur-[18px] backdrop-saturate-[1.3] md:w-auto md:max-w-none md:justify-start"
         >
           {/* Left Circular Monogram Badge */}
           <SectionLink
@@ -134,24 +134,40 @@ export default function Navbar() {
             );
           })}
 
-          {/* Mobile Menu Toggle (< md) */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            className="ml-0.5 grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:hidden"
-          >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          {/* Mobile Controls (< md): Menu + Theme grouped on right */}
+          <div className="flex items-center gap-1.5 md:hidden">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={menuOpen}
+              className="grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
 
-          {/* Right Circular Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-all duration-300 hover:rotate-[30deg] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
+            >
+              {isDark ? (
+                <Sun className="h-[15px] w-[15px]" strokeWidth={1.75} />
+              ) : (
+                <Moon className="h-[15px] w-[15px]" strokeWidth={1.75} />
+              )}
+            </button>
+          </div>
+
+          {/* Desktop Theme Toggle (>= md) */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="ml-[2px] grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-all duration-300 hover:rotate-[30deg] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] sm:ml-[6px] sm:h-[38px] sm:w-[38px]"
+            className="ml-[6px] hidden h-[38px] w-[38px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-all duration-300 hover:rotate-[30deg] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] md:grid"
           >
             {isDark ? (
               <Sun className="h-[15px] w-[15px]" strokeWidth={1.75} />
