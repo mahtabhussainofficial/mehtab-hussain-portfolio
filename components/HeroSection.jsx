@@ -89,7 +89,7 @@ export default function HeroSection() {
               className="h-[7px] w-[7px] shrink-0 rounded-full bg-[var(--leaf)]"
             />
             <span className="truncate sm:whitespace-nowrap">
-              AI/ML @ AbramSoft <span className="text-[var(--accent)]">✦</span> Web Dev @ Atek Pakistan
+              AI/ML Intern @ AbramSoft <span className="text-[var(--accent)]">✦</span> CS Undergrad
             </span>
           </motion.span>
 
