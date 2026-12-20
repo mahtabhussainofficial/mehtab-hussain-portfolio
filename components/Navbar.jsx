@@ -112,7 +112,7 @@ export default function Navbar() {
             m
           </SectionLink>
 
-          {/* Center Links */}
+          {/* Center Links (Desktop >= md only; mobile uses menu toggle) */}
           {navItems.map((item) => {
             const active = isItemActive(item);
             return (
@@ -123,9 +123,7 @@ export default function Navbar() {
                   setActiveId(item.id);
                   setMenuOpen(false);
                 }}
-                className={`${
-                  item.keep ? 'inline-block' : 'hidden md:inline-block'
-                } whitespace-nowrap rounded-full px-[10px] py-[7px] text-[12.5px] transition-[background,color] duration-300 sm:px-[14px] sm:py-[9px] sm:text-[13px] ${
+                className={`hidden md:inline-block whitespace-nowrap rounded-full px-[14px] py-[9px] text-[13px] transition-[background,color] duration-300 ${
                   active
                     ? 'bg-[var(--fg)] text-[var(--bg)]'
                     : 'text-[var(--fg2)] hover:text-[var(--fg)]'

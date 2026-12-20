@@ -9,8 +9,8 @@ const NAME_CHARS = 'Mahtab Hussain'.split('');
 export default function HeroSection() {
   return (
     <header id="home" className="hero-exact">
-      {/* Above-the-fold Centered Hero Block (full-height on desktop; compact on mobile so buttons show right away) */}
-      <div className="flex flex-col items-center justify-center pb-6 pt-4 text-center md:min-h-[calc(100svh-96px)] md:pb-12 md:pt-0">
+      {/* Above-the-fold Hero Block: Buttons visible on mobile fold, GitHub heatmap below */}
+      <div className="flex min-h-[calc(100svh-110px)] flex-col items-center justify-center pb-8 pt-2 text-center md:min-h-[calc(100svh-96px)] md:pb-12 md:pt-0">
         <div className="flex flex-col items-center text-center">
           <h1 className="hero-name-exact" aria-label="Mahtab Hussain">
             <span aria-hidden="true" className="inline-flex items-baseline justify-center">
@@ -101,15 +101,30 @@ export default function HeroSection() {
           >
             I build software that serves people, and communities that help more people build it.
           </motion.p>
+
+          {/* CTA Buttons inside mobile fold */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-[28px] flex flex-wrap justify-center gap-[10px] md:hidden"
+          >
+            <SectionLink sectionId="projects" className="hero-btn amber">
+              See my work ↓
+            </SectionLink>
+            <SectionLink sectionId="contact" className="hero-btn">
+              Get in touch
+            </SectionLink>
+          </motion.div>
         </div>
       </div>
 
-      {/* Below-the-fold CTA Buttons + GitHub Heatmap */}
+      {/* Desktop CTA Buttons (below desktop fold) */}
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-[16px] flex flex-wrap justify-center gap-[10px]"
+        className="mt-[16px] hidden flex-wrap justify-center gap-[10px] md:flex"
       >
         <SectionLink sectionId="projects" className="hero-btn amber">
           See my work ↓
