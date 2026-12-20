@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
-import { Moon, Sun } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import SectionLink from '@/components/SectionLink';
 
 const navItems = [
@@ -19,6 +19,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -92,57 +93,102 @@ export default function Navbar() {
         }}
       />
 
-      {/* Exact Floating Frosted-Glass Pill Navbar */}
-      <nav
-        aria-label="Sections"
-        className="fixed left-1/2 top-[14px] z-[80] flex -translate-x-1/2 items-center gap-0 rounded-full border border-[var(--line2)] bg-[var(--nav)] p-[5px] shadow-[0_10px_40px_-14px_rgba(0,0,0,0.35)] backdrop-blur-[18px] backdrop-saturate-[1.3] sm:gap-1 sm:p-[6px]"
-      >
-        {/* Left Circular Monogram Badge */}
-        <SectionLink
-          sectionId="home"
-          onClick={() => setActiveId('')}
-          aria-label="Mahtab Hussain — Back to top"
-          className="mr-[2px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--accent)] font-serif text-[18px] italic text-[var(--on-accent)] sm:mr-[6px] sm:h-[38px] sm:w-[38px] sm:text-[20px]"
+      {/* Floating Frosted-Glass Pill Navbar */}
+      <div className="fixed left-1/2 top-[14px] z-[80] flex -translate-x-1/2 flex-col items-center">
+        <nav
+          aria-label="Sections"
+          className="flex items-center gap-0.5 rounded-full border border-[var(--line2)] bg-[var(--nav)] p-[5px] shadow-[0_10px_40px_-14px_rgba(0,0,0,0.35)] backdrop-blur-[18px] backdrop-saturate-[1.3] sm:gap-1 sm:p-[6px]"
         >
-          m
-        </SectionLink>
+          {/* Left Circular Monogram Badge */}
+          <SectionLink
+            sectionId="home"
+            onClick={() => {
+              setActiveId('');
+              setMenuOpen(false);
+            }}
+            aria-label="Mahtab Hussain — Back to top"
+            className="mr-[2px] grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[var(--accent)] font-serif text-[18px] italic text-[var(--on-accent)] sm:mr-[6px] sm:h-[38px] sm:w-[38px] sm:text-[20px]"
+          >
+            m
+          </SectionLink>
 
-        {/* Center Links */}
-        {navItems.map((item) => {
-          const active = isItemActive(item);
-          return (
-            <SectionLink
-              key={item.id}
-              sectionId={item.id}
-              onClick={() => setActiveId(item.id)}
-              className={`${
-                item.keep ? 'inline-block' : 'hidden md:inline-block'
-              } whitespace-nowrap rounded-full px-[9px] py-[8px] text-[12.5px] transition-[background,color] duration-300 sm:px-[14px] sm:py-[9px] sm:text-[13px] ${
-                active
-                  ? 'bg-[var(--fg)] text-[var(--bg)]'
-                  : 'text-[var(--fg2)] hover:text-[var(--fg)]'
-              }`}
-            >
-              {item.label}
-            </SectionLink>
-          );
-        })}
+          {/* Center Links */}
+          {navItems.map((item) => {
+            const active = isItemActive(item);
+            return (
+              <SectionLink
+                key={item.id}
+                sectionId={item.id}
+                onClick={() => {
+                  setActiveId(item.id);
+                  setMenuOpen(false);
+                }}
+                className={`${
+                  item.keep ? 'inline-block' : 'hidden md:inline-block'
+                } whitespace-nowrap rounded-full px-[10px] py-[7px] text-[12.5px] transition-[background,color] duration-300 sm:px-[14px] sm:py-[9px] sm:text-[13px] ${
+                  active
+                    ? 'bg-[var(--fg)] text-[var(--bg)]'
+                    : 'text-[var(--fg2)] hover:text-[var(--fg)]'
+                }`}
+              >
+                {item.label}
+              </SectionLink>
+            );
+          })}
 
-        {/* Right Circular Theme Toggle */}
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          className="ml-[2px] grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-all duration-300 hover:rotate-[30deg] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] sm:ml-[6px] sm:h-[38px] sm:w-[38px]"
-        >
-          {isDark ? (
-            <Sun className="h-[15px] w-[15px]" strokeWidth={1.75} />
-          ) : (
-            <Moon className="h-[15px] w-[15px]" strokeWidth={1.75} />
-          )}
-        </button>
-      </nav>
+          {/* Mobile Menu Toggle (< md) */}
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            className="ml-0.5 grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] md:hidden"
+          >
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+
+          {/* Right Circular Theme Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="ml-[2px] grid h-[34px] w-[34px] shrink-0 cursor-pointer place-items-center rounded-full border border-[var(--line2)] bg-transparent text-[var(--fg)] transition-all duration-300 hover:rotate-[30deg] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] sm:ml-[6px] sm:h-[38px] sm:w-[38px]"
+          >
+            {isDark ? (
+              <Sun className="h-[15px] w-[15px]" strokeWidth={1.75} />
+            ) : (
+              <Moon className="h-[15px] w-[15px]" strokeWidth={1.75} />
+            )}
+          </button>
+        </nav>
+
+        {/* Mobile Dropdown Drawer with All Sections */}
+        {menuOpen && (
+          <div className="mt-2 flex flex-wrap justify-center gap-1.5 rounded-2xl border border-[var(--line2)] bg-[var(--nav)] p-2.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.45)] backdrop-blur-[18px] backdrop-saturate-[1.3] md:hidden">
+            {navItems.map((item) => {
+              const active = isItemActive(item);
+              return (
+                <SectionLink
+                  key={item.id}
+                  sectionId={item.id}
+                  onClick={() => {
+                    setActiveId(item.id);
+                    setMenuOpen(false);
+                  }}
+                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    active
+                      ? 'bg-[var(--fg)] text-[var(--bg)]'
+                      : 'bg-[var(--card)]/70 text-[var(--fg2)] hover:text-[var(--fg)]'
+                  }`}
+                >
+                  {item.label}
+                </SectionLink>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </>
   );
 }

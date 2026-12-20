@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { profileData } from '@/data/portfolioData';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -20,6 +20,7 @@ function formatFullDate(iso) {
 export default function GitHubHeatmap() {
   const [data, setData] = useState(null);
   const [tooltip, setTooltip] = useState(null);
+  const scrollRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -38,6 +39,12 @@ export default function GitHubHeatmap() {
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (data && scrollRef.current) {
+      scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
+    }
+  }, [data]);
 
   const monthLabels = useMemo(() => {
     if (!data?.weeks) return [];
@@ -94,7 +101,11 @@ export default function GitHubHeatmap() {
       </div>
 
       {/* Scrollable Heatmap Grid */}
-      <div className="heat-scroll overflow-x-auto" style={{ scrollbarWidth: 'none' }}>
+      <div
+        ref={scrollRef}
+        className="heat-scroll overflow-x-auto"
+        style={{ scrollbarWidth: 'none' }}
+      >
         <div style={{ width: 'max-content' }} className="mx-auto">
           {/* Month Labels */}
           <div className="heat-months-exact">
@@ -150,27 +161,29 @@ export default function GitHubHeatmap() {
         </div>
       </div>
 
-      {/* Footer Row */}
-      <div className="mt-[18px] flex flex-wrap justify-between gap-[16px] border-t border-dashed border-[var(--line2)] pt-[16px] font-mono text-[11px] text-[var(--fg2)]">
+      {/* Footer Row — Clean 2x2 Grid on Mobile, Single Row on Desktop */}
+      <div className="mt-[18px] grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-dashed border-[var(--line2)] pt-[16px] font-mono text-[11px] text-[var(--fg2)] sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4">
         <span>
-          Busiest day ·{' '}
+          Busiest ·{' '}
           <b className="font-medium text-[var(--fg)]">
-            {data ? `${data.busiestDay.count} on ${formatShortDate(data.busiestDay.date)}` : '—'}
+            {data ? `${data.busiestDay.count} (${formatShortDate(data.busiestDay.date)})` : '—'}
           </b>
         </span>
         <span>
-          Longest streak ·{' '}
+          Streak ·{' '}
           <b className="font-medium text-[var(--fg)]">
             {data ? `${data.longestStreak} days` : '—'}
           </b>
         </span>
         <span>
-          Active days ·{' '}
+          Active ·{' '}
           <b className="font-medium text-[var(--fg)]">
-            {data ? data.activeDays : '—'}
+            {data ? `${data.activeDays} days` : '—'}
           </b>
         </span>
-        <span>{data?.live ? 'Live from GitHub' : 'GitHub Activity'}</span>
+        <span className="text-[var(--fg3)]">
+          {data?.live ? 'Live from GitHub' : 'GitHub Activity'}
+        </span>
       </div>
 
       {/* Floating Tooltip */}

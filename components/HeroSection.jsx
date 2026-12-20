@@ -9,8 +9,8 @@ const NAME_CHARS = 'Mahtab Hussain'.split('');
 export default function HeroSection() {
   return (
     <header id="home" className="hero-exact">
-      {/* Above-the-fold Centered Hero Block (occupies full initial viewport so buttons stay below fold) */}
-      <div className="flex min-h-[calc(100svh-96px)] flex-col items-center justify-center pb-12 text-center">
+      {/* Above-the-fold Centered Hero Block (full-height on desktop; compact on mobile so buttons show right away) */}
+      <div className="flex flex-col items-center justify-center pb-6 pt-4 text-center md:min-h-[calc(100svh-96px)] md:pb-12 md:pt-0">
         <div className="flex flex-col items-center text-center">
           <h1 className="hero-name-exact" aria-label="Mahtab Hussain">
             <span aria-hidden="true" className="inline-flex items-baseline justify-center">
@@ -82,10 +82,15 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.25, ease: [0.16, 1, 0.3, 1] }}
-            className="hero-status-exact max-w-full flex-wrap justify-center"
+            className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--line2)] px-3.5 py-1.5 font-mono text-[10.5px] leading-snug text-[var(--fg2)] sm:gap-2.5 sm:px-4 sm:py-2 sm:text-xs"
           >
-            <i aria-hidden="true" className="shrink-0" />
-            <span>AI/ML intern @ AbramSoft ✦ prev Web Dev @ Atek Pakistan</span>
+            <span
+              aria-hidden="true"
+              className="h-[7px] w-[7px] shrink-0 rounded-full bg-[var(--leaf)]"
+            />
+            <span className="truncate sm:whitespace-nowrap">
+              AI/ML @ AbramSoft <span className="text-[var(--accent)]">✦</span> Web Dev @ Atek Pakistan
+            </span>
           </motion.span>
 
           <motion.p
