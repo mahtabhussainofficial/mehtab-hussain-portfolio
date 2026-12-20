@@ -3,23 +3,23 @@ export const SITE_URL =
 
 export const profileData = {
   name: 'Mahtab Hussain',
-  role: 'Full-Stack Web Developer',
+  role: 'AI Engineer & Full-Stack Developer',
   location: 'Lahore, Pakistan (UTC+5)',
-  availability: 'Available for Freelance & Contract Projects',
+  availability: 'Available for AI & Full-Stack Engineering',
   github: 'https://github.com/mahtabhussainofficial',
   linkedin: 'https://www.linkedin.com/in/mahtabhussainofficial/',
   email: 'mahtabhussainofficial@gmail.com',
   avatar: '/images/mehtab-portrait.jpg',
   tagline:
-    'Full-Stack Web Developer based in Lahore, Pakistan. I build reliable, end-to-end web products using Next.js, React, FastAPI, and PostgreSQL.',
+    'AI Engineer & Computer Science student in Lahore. I build intelligent, end-to-end software with Python, FastAPI, LLMs, Next.js, and PostgreSQL.',
 };
 
 export const aboutData = {
   eyebrow: 'About Me',
-  heading: 'Full-stack web development, built end to end.',
-  // TODO: Add a personal sentence on how you got started if you want more detail
+  heading: 'AI engineering & full-stack systems, built end to end.',
   bioParagraphs: [
-    "I'm Mahtab Hussain, a Full-Stack Web Developer based in Lahore, Pakistan. I started by learning Python and web fundamentals, and now build complete web applications, REST APIs, and admin dashboards with Next.js, React, FastAPI, and PostgreSQL. Currently, I'm studying BS Computer Science at Virtual University of Pakistan while working as a Web Developer Intern at AbramSoft. I'm open to freelance projects and enjoy helping businesses turn ideas into fast, reliable software.",
+    "I'm a Computer Science student at Virtual University of Pakistan and currently an AI/ML Intern at AbramSoft in Lahore. My journey started with Python and core web fundamentals, and quickly grew into a passion for building software that isn't just functional — it's intelligent, fast, and reliable.",
+    "Before AbramSoft, I spent three months as a Full-Stack Web Developer Intern at Atek Pakistan shipping production web applications with React, Next.js, and relational databases. Today, I'm focused on bridging AI engineering with full-stack architecture — combining Python, FastAPI, LLM workflows, and PostgreSQL to turn complex ideas into clean, real-world products.",
   ],
   stats: [
     {
@@ -45,29 +45,33 @@ export const aboutData = {
   ],
   experience: [
     {
-      role: 'Web Developer Intern',
+      role: 'AI/ML Intern',
       company: 'AbramSoft (Pvt) Ltd',
       type: 'Internship',
-      period: 'Oct 2026 – Present',
+      year: '2026',
+      period: 'Nov 2026 – Present',
       location: 'Lahore, Punjab, Pakistan · On-site',
       current: true,
+      skills: ['Python', 'FastAPI', 'LLMs', 'RAG', 'PyTorch', 'PostgreSQL'],
       highlights: [
-        'Implemented responsive UI components using React to enhance user engagement and accessibility across devices.',
-        'Collaborated with backend developers to design RESTful API endpoints and integrated third-party APIs to streamline data exchange.',
-        'Assisted in designing database schemas and writing SQL queries to support dynamic content rendering and data management.',
+        'Building and integrating AI/ML pipelines, LLM-powered workflows, and Python/FastAPI inference services.',
+        'Developing data preprocessing scripts, prompt evaluation utilities, and structured API endpoints for production apps.',
+        'Collaborating with engineering teams to connect intelligent backend services with responsive React/Next.js interfaces.',
       ],
     },
     {
-      role: 'Customer Service Representative',
-      company: 'The Lead Matrix',
-      type: 'Full-time',
-      period: 'Jul 2026 – Oct 2026',
+      role: 'Full-Stack Web Developer',
+      company: 'Atek Pakistan',
+      type: '3 Months · Internship',
+      year: '2026',
+      period: 'Aug 2026 – Oct 2026 (3 months)',
       location: 'Lahore, Punjab, Pakistan · On-site',
       current: false,
+      skills: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL'],
       highlights: [
-        'Resolved client issues by coordinating with technical support.',
-        'Collaborated with sales and marketing teams to streamline lead qualification processes.',
-        'Documented recurring service issues and authored knowledge base articles for the team.',
+        'Built and shipped full-stack web features using React, Next.js, and RESTful backend APIs.',
+        'Designed relational database schemas and optimized SQL queries for fast, reliable data workflows.',
+        'Delivered responsive, accessible UI components and collaborated closely across frontend and backend tasks.',
       ],
     },
   ],
@@ -316,7 +320,7 @@ export const servicesData = [
       'Accessible dark/light theme support without initial load flicker',
     ],
     techUsed: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
-    relatedProjects: ['mehtab-hussain-portfolio'],
+    relatedProjects: ['lokvirsa'],
     timeline: '1–3 Weeks',
     icon: 'Palette',
     image: '/images/services/web-design-development.jpg',
@@ -592,38 +596,6 @@ export const projectsData = [
     featured: true,
     filterGroup: 'Automation',
     image: '/images/projects/dispatch.png',
-  },
-  {
-    slug: 'mehtab-hussain-portfolio',
-    title: 'Mahtab Hussain Portfolio',
-    seoTitle: 'Mahtab Hussain Portfolio',
-    category: 'Personal brand · Web application',
-    status: 'Completed',
-    benefitLine:
-      'Static Next.js 15 portfolio with case studies, client workflow & FAQ, and built-in SEO.',
-    shortDesc:
-      'My personal portfolio built with Next.js 15, React 19, Tailwind CSS, and Framer Motion, featuring project case studies, service pages, workflow steps, and FAQs.',
-    metaDescription:
-      "Case study of Mahtab Hussain's portfolio built with Next.js 15, React 19, Tailwind CSS, and static generation for fast load times and clean SEO.",
-    fullOverview: [
-      'This is my personal portfolio website for clients, recruiters, and teams looking for a Full-Stack Web Developer in Lahore. Every project and service has its own dedicated page under /projects/[slug] and /services/[slug], alongside a clear client workflow and FAQ section on the homepage.',
-    ],
-    problemSolved: [
-      'Clients and recruiters visiting a simple one-page portfolio often cannot see how projects were actually built or what each service includes, while maintaining a separate CMS slows down simple content updates. To solve this, I structured all project, service, experience, and FAQ data in one module (data/portfolioData.js) that statically generates dedicated /projects/[slug] and /services/[slug] pages at build time.',
-    ],
-    keyFeatures: [
-      'Static pages generated at build time for /projects/[slug] and /services/[slug] using generateStaticParams',
-      'Clean section-link navigation with instant hover tooltips on the floating icon navbar',
-      'Interactive hover-and-tap Experience and FAQ accordions plus animated hero counters',
-      'Client workflow section (Discuss, Plan, Build, Deliver) and direct project inquiry form',
-      'Dynamic sitemap.xml, robots.txt, Open Graph tags, and JSON-LD schema per page',
-    ],
-    techStack: ['Next.js 15', 'React 19', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
-    liveUrl: 'https://mahtabhussain.vercel.app/',
-    githubUrl: 'https://github.com/mahtabhussainofficial/mehtab-hussain-portfolio',
-    featured: true,
-    filterGroup: 'Web Apps',
-    image: '/images/projects/mahtab-portfolio.jpg',
   },
   {
     slug: 'real-estate-analysis',

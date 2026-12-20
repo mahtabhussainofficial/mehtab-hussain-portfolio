@@ -1,56 +1,70 @@
-import { GraduationCap } from 'lucide-react';
 import { aboutData } from '@/data/portfolioData';
 
 export default function CredentialsShowcase() {
   return (
-    <div className="mt-8 space-y-10 border-b border-white/[0.08] pb-10">
-      {/* Education — Contained Inner Hover Lift (Never Crosses Dividers) */}
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#9CE231]">
-          Education
-        </p>
-        <ul className="mt-4 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {aboutData.education.map((edu) => (
-            <li
-              key={edu.institution}
-              className="group overflow-hidden px-2 py-5 transition-colors duration-300 hover:bg-white/[0.03] sm:px-3"
-            >
-              <div className="flex items-start gap-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#1e1c1a] text-[#9CE231] transition-colors duration-300 group-hover:bg-[#9CE231] group-hover:text-[#151312]">
-                  <GraduationCap className="h-4 w-4" />
+    <div className="mt-12 space-y-10">
+      {/* Education Cards Grid */}
+      <div className="grid gap-5 md:grid-cols-3">
+        {aboutData.education.map((edu) => (
+          <article
+            key={edu.institution}
+            className="flex flex-col justify-between rounded-2xl border border-[var(--line2)] bg-[var(--card)] p-6 transition-colors duration-300 hover:border-[var(--accent)]/50"
+          >
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] text-[var(--fg3)]">
+                  {edu.period}
                 </span>
-
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="text-sm font-semibold text-white transition-colors group-hover:text-[#9CE231] sm:text-base">
-                      {edu.degree}
-                    </p>
-                    <span className="shrink-0 text-xs font-medium text-zinc-400">
-                      {edu.period}
+                {edu.inProgress ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line2)] bg-[var(--chip)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--fg2)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--leaf)]" />
+                    In Progress
+                  </span>
+                ) : (
+                  edu.grade && (
+                    <span className="rounded-full border border-[var(--line)] bg-[var(--card2)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--fg2)]">
+                      {edu.grade}
                     </span>
-                  </div>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-zinc-400 sm:text-sm">
-                    <span>{edu.institution}</span>
-                    {edu.grade && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span
-                          className={`whitespace-nowrap ${
-                            edu.inProgress ? 'font-semibold text-[#9CE231]' : ''
-                          }`}
-                        >
-                          {edu.grade}
-                        </span>
-                      </>
-                    )}
-                  </p>
-                </div>
+                  )
+                )}
               </div>
+
+              <h3 className="mt-4 font-sans text-lg font-medium leading-snug tracking-[-0.015em] text-[var(--fg)]">
+                {edu.institution}
+              </h3>
+
+              <p className="mt-1.5 font-serif text-base italic text-[var(--accent)]">
+                {edu.degree}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Collapsible Certifications Accordion */}
+      <details className="group rounded-2xl border border-[var(--line)] bg-[var(--card)]/50 px-6 py-4 transition-colors open:border-[var(--line2)] open:bg-[var(--card)]">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em] text-[var(--fg2)]">
+          <span>Certifications ({aboutData.certifications.length})</span>
+          <span
+            aria-hidden="true"
+            className="text-base leading-none text-[var(--accent)] transition-transform duration-300 group-open:rotate-45"
+          >
+            +
+          </span>
+        </summary>
+
+        <ul className="mt-5 divide-y divide-[var(--line)] border-t border-[var(--line)]">
+          {aboutData.certifications.map((cert) => (
+            <li
+              key={cert.title}
+              className="flex flex-wrap items-baseline justify-between gap-2 py-3.5 text-sm"
+            >
+              <span className="font-medium text-[var(--fg)]">{cert.title}</span>
+              <span className="font-mono text-xs text-[var(--fg3)]">{cert.issuer}</span>
             </li>
           ))}
         </ul>
-      </div>
-
+      </details>
     </div>
   );
 }

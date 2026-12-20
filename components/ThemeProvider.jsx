@@ -7,7 +7,7 @@ export default function ThemeProvider({ children }) {
   return (
     <NextThemesProvider
       attribute="class"
-      forcedTheme="dark"
+      defaultTheme="dark"
       enableSystem={false}
       storageKey="mehtab-portfolio-theme"
     >

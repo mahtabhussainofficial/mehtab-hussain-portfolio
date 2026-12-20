@@ -120,8 +120,8 @@ export default async function ProjectDetailPage({ params }) {
   };
 
   return (
-    <div className="text-white">
-      <div className="mx-auto max-w-6xl px-5 pb-24 pt-4 sm:px-6 lg:px-8 lg:pt-6">
+    <div className="text-[var(--fg)]">
+      <div className="mx-auto max-w-6xl px-5 pb-24 pt-24 sm:px-6 sm:pt-28 lg:px-8">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd) }}
@@ -132,24 +132,24 @@ export default async function ProjectDetailPage({ params }) {
           <CaseStudyNav sections={navSections} />
 
           {/* Right Column: Editorial Project Case Study */}
-          <div className="min-w-0 space-y-8 pt-1 sm:space-y-12 lg:pt-2">
+          <div className="min-w-0 space-y-8 sm:space-y-12">
             {/* Top Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
               <SectionLink
                 sectionId="projects"
-                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-semibold text-zinc-400 transition-colors hover:text-[#9CE231] sm:text-sm"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-xs text-[var(--fg2)] transition-colors hover:text-[var(--accent)] sm:text-sm"
               >
                 <ArrowLeft className="h-4 w-4 shrink-0" />
                 <span>Back to Projects</span>
               </SectionLink>
 
-              <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium text-zinc-400">
+              <div className="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-xs text-[var(--fg3)]">
                 <span className="hidden sm:inline">{project.filterGroup}</span>
-                <span className="hidden text-zinc-700 sm:inline">·</span>
-                <span className="inline-flex items-center gap-1.5 text-zinc-200">
+                <span className="hidden text-[var(--line2)] sm:inline">·</span>
+                <span className="inline-flex items-center gap-1.5 text-[var(--fg2)]">
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      isInProgress ? 'bg-amber-400' : 'bg-[#9CE231]'
+                      isInProgress ? 'bg-[var(--accent)]' : 'bg-[var(--leaf)]'
                     }`}
                   />
                   {statusLabel}
@@ -159,30 +159,30 @@ export default async function ProjectDetailPage({ params }) {
 
             {/* Project Header */}
             <header>
-              <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
-                <Link href="/" className="transition-colors hover:text-[#9CE231]">
+              <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 font-mono text-xs text-[var(--fg3)]">
+                <Link href="/" className="transition-colors hover:text-[var(--accent)]">
                   Home
                 </Link>
                 <span aria-hidden="true">/</span>
-                <SectionLink sectionId="projects" className="transition-colors hover:text-[#9CE231]">
+                <SectionLink sectionId="projects" className="transition-colors hover:text-[var(--accent)]">
                   Projects
                 </SectionLink>
                 <span aria-hidden="true">/</span>
-                <span className="text-zinc-200">{project.title}</span>
+                <span className="text-[var(--fg2)]">{project.title}</span>
               </nav>
-              <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#9CE231] sm:text-xs">
+              <p className="truncate font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)] sm:text-xs">
                 {project.category}
               </p>
 
-              <h1 className="mt-2 font-display text-2xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1 className="mt-2 font-sans text-3xl font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fg)] sm:text-4xl lg:text-5xl">
                 {project.title}
               </h1>
 
-              <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base sm:leading-7">
+              <p className="mt-4 text-sm leading-relaxed text-[var(--fg2)] sm:text-base sm:leading-7">
                 {project.shortDesc}
               </p>
 
-              <p className="mt-4 text-xs font-medium text-zinc-400">
+              <p className="mt-4 font-mono text-xs text-[var(--fg3)]">
                 {project.techStack.join(' · ')}
               </p>
 
@@ -192,31 +192,32 @@ export default async function ProjectDetailPage({ params }) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-sweep-primary group px-5 py-2.5 text-xs uppercase tracking-wider sm:px-6 sm:py-3 sm:text-sm"
+                    className="hero-btn amber"
                   >
                     <span>Live Demo</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
               )}
 
-              <div className="relative mt-7 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#11100f]">
+              <div className="mt-7 overflow-hidden rounded-2xl border border-[var(--line2)] bg-[var(--card)] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.6)]">
                 <Image
                   src={project.image}
                   alt={`${project.title} — ${project.category}`}
-                  fill
+                  width={1200}
+                  height={750}
                   priority
                   sizes="(max-width: 768px) 100vw, 800px"
-                  className="object-contain p-1.5"
+                  className="block h-auto w-full"
                 />
               </div>
             </header>
 
-            <section id="overview" className="scroll-mt-24 border-t border-white/[0.08] pt-10">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+            <section id="overview" className="scroll-mt-28 border-t border-[var(--line)] pt-10">
+              <h2 className="font-sans text-2xl font-medium tracking-[-0.02em] text-[var(--fg)]">
                 Overview
               </h2>
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--fg2)] sm:text-base sm:leading-7">
                 {overviewParagraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -225,12 +226,13 @@ export default async function ProjectDetailPage({ params }) {
 
             <section
               id="problem"
-              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+              className="scroll-mt-28 border-t border-[var(--line)] pt-10"
             >
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                The Problem It Solves
+              <h2 className="font-sans text-2xl font-medium tracking-[-0.02em] text-[var(--fg)]">
+                The Problem It{' '}
+                <span className="font-serif italic font-normal text-[var(--accent)]">Solves</span>
               </h2>
-              <div className="mt-4 space-y-4 text-sm leading-relaxed text-zinc-300 sm:text-base sm:leading-7">
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-[var(--fg2)] sm:text-base sm:leading-7">
                 {challengeParagraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -239,18 +241,19 @@ export default async function ProjectDetailPage({ params }) {
 
             <section
               id="built"
-              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+              className="scroll-mt-28 border-t border-[var(--line)] pt-10"
             >
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                What I Built
+              <h2 className="font-sans text-2xl font-medium tracking-[-0.02em] text-[var(--fg)]">
+                What I{' '}
+                <span className="font-serif italic font-normal text-[var(--accent)]">Built</span>
               </h2>
               <ul className="mt-5 space-y-3">
                 {project.keyFeatures.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-3 text-sm leading-relaxed text-zinc-300 sm:text-base"
+                    className="flex items-start gap-3 text-sm leading-relaxed text-[var(--fg2)] sm:text-base"
                   >
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#9CE231]" />
+                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[var(--accent)]" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -259,32 +262,32 @@ export default async function ProjectDetailPage({ params }) {
 
             <section
               id="tech-stack"
-              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+              className="scroll-mt-28 border-t border-[var(--line)] pt-10"
             >
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+              <h2 className="font-sans text-2xl font-medium tracking-[-0.02em] text-[var(--fg)]">
                 Tech Stack
               </h2>
               <ul className="mt-5 flex flex-wrap gap-2.5">
                 {project.techStack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-xl border border-white/[0.08] bg-[#1e1c1a] px-3.5 py-2 text-xs font-medium text-zinc-200 sm:text-sm"
+                    className="rounded-lg border border-[var(--line2)] bg-[var(--card)] px-3.5 py-2 font-mono text-xs text-[var(--fg2)] sm:text-sm"
                   >
                     {tech}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#1e1c1a]/60 p-5 sm:p-6">
-                <p className="text-sm font-semibold text-white sm:text-base">
-                  Need something similar? Let&apos;s talk
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--line2)] bg-[var(--card)] p-5 sm:p-6">
+                <p className="text-sm font-medium text-[var(--fg)] sm:text-base">
+                  Want to discuss a similar system?
                 </p>
                 <SectionLink
                   sectionId="contact"
-                  className="btn-sweep-primary group shrink-0 px-5 py-2.5 text-xs uppercase tracking-wider"
+                  className="hero-btn amber shrink-0"
                 >
-                  <span>Let&apos;s talk</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <span>Get in touch</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </SectionLink>
               </div>
             </section>
@@ -292,37 +295,38 @@ export default async function ProjectDetailPage({ params }) {
             {/* Related Projects */}
             <section
               id="related-projects"
-              className="scroll-mt-24 border-t border-white/[0.08] pt-10"
+              className="scroll-mt-28 border-t border-[var(--line)] pt-10"
             >
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                Related Projects
+              <h2 className="font-sans text-2xl font-medium tracking-[-0.02em] text-[var(--fg)]">
+                Related{' '}
+                <span className="font-serif italic font-normal text-[var(--accent)]">Projects</span>
               </h2>
               <div className="mt-6 space-y-3 sm:space-y-2">
                 {otherProjects.map((other) => (
                   <Link
                     key={other.slug}
                     href={`/projects/${other.slug}`}
-                    className="group grid gap-3 rounded-2xl bg-[#1e1c1a]/50 p-3.5 transition-colors duration-200 hover:bg-white/[0.04] sm:grid-cols-[128px_1fr] sm:items-center sm:gap-4 sm:bg-transparent sm:p-3"
+                    className="group grid gap-3 rounded-2xl border border-transparent bg-[var(--card)]/50 p-3.5 transition-colors duration-200 hover:border-[var(--line2)] hover:bg-[var(--card)] sm:grid-cols-[128px_1fr] sm:items-center sm:gap-4 sm:bg-transparent sm:p-3"
                   >
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#11100f] sm:aspect-[16/10]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--bg2)]">
                       <Image
                         src={other.image}
                         alt={`${other.title} — ${other.category}`}
                         fill
                         sizes="(max-width: 768px) 100vw, 800px"
-                        className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
                     <div className="flex min-w-0 items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-[#9CE231]">
+                        <h3 className="font-sans text-base font-medium text-[var(--fg)] transition-colors group-hover:text-[var(--accent)]">
                           {other.title}
                         </h3>
-                        <p className="mt-0.5 truncate text-xs text-zinc-400">
+                        <p className="mt-0.5 truncate font-mono text-xs text-[var(--fg3)]">
                           {other.category}
                         </p>
                       </div>
-                      <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#9CE231] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </div>
                   </Link>
                 ))}

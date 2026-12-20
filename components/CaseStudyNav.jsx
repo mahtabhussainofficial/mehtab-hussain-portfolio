@@ -36,8 +36,8 @@ export default function CaseStudyNav({ sections }) {
   }, [sections]);
 
   return (
-    <aside className="hidden rounded-2xl border border-white/[0.08] bg-[#1e1c1a] p-5 lg:sticky lg:top-24 lg:block">
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-zinc-400">
+    <aside className="hidden rounded-2xl border border-[var(--line2)] bg-[var(--card)] p-5 lg:sticky lg:top-28 lg:block">
+      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[var(--fg3)]">
         On this page
       </p>
       <nav className="mt-4 flex flex-col gap-1.5" aria-label="Case Study Navigation">
@@ -50,13 +50,13 @@ export default function CaseStudyNav({ sections }) {
               onClick={() => setActiveId(item.id)}
               className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs transition-all duration-200 ${
                 isActive
-                  ? 'bg-[#9CE231] font-bold text-[#151312]'
-                  : 'font-medium text-zinc-400 hover:bg-white/[0.05] hover:text-white'
+                  ? 'bg-[var(--accent)] font-semibold text-[var(--on-accent)]'
+                  : 'font-medium text-[var(--fg2)] hover:bg-[var(--card2)] hover:text-[var(--fg)]'
               }`}
             >
               <span
                 className={`h-1.5 w-1.5 shrink-0 rounded-full transition-colors ${
-                  isActive ? 'bg-[#151312]' : 'bg-zinc-600'
+                  isActive ? 'bg-[var(--on-accent)]' : 'bg-[var(--fg3)]'
                 }`}
               />
               <span>{item.label}</span>

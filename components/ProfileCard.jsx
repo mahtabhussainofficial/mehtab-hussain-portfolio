@@ -156,7 +156,7 @@ export default function ProfileCard() {
   };
 
   return (
-    <aside className="relative z-20 lg:sticky lg:top-4 lg:-mt-[74px]">
+    <aside className="relative z-20 mx-auto w-full max-w-[330px]">
       <div className="flex flex-col items-center">
         {/* Top Pivot Pin / Rivet aligned with navbar height */}
         <div
@@ -246,54 +246,48 @@ export default function ProfileCard() {
             />
           </svg>
 
-          {/* ID Card Body */}
-          <div className="relative -mt-3.5 w-full overflow-hidden rounded-[24px] bg-[#0d0d0c] text-[#151312] shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
-            {/* Sleek Dark Obsidian Metallic Header + Micro Dots (no green gradient) */}
+          {/* ID Card Body — Unified Seamless Surface */}
+          <div
+            className="relative -mt-3.5 w-full overflow-hidden rounded-[24px] border border-[var(--line2)] bg-[var(--card)] pb-5 pt-10 text-[var(--fg)] shadow-[0_24px_60px_rgba(0,0,0,0.22)]"
+            style={{
+              backgroundImage:
+                'radial-gradient(90% 45% at 50% 0%, var(--glow-soft), transparent 70%)',
+            }}
+          >
+            {/* Subtle micro-dot texture at top */}
             <div
-              className="relative h-36 w-full overflow-hidden"
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-70"
               style={{
-                background:
-                  'linear-gradient(125deg, #2a2927 0%, #1a1918 32%, #0e0d0d 66%, #161514 100%)',
+                backgroundImage:
+                  'radial-gradient(rgba(233, 184, 108, 0.16) 1px, transparent 1px)',
+                backgroundSize: '16px 16px',
+                maskImage: 'linear-gradient(180deg, #000 30%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(180deg, #000 30%, transparent 100%)',
               }}
-            >
-              {/* Crisp uniform micro-dot grid */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px)',
-                  backgroundSize: '16px 16px',
-                }}
-              />
-              {/* Soft diagonal glossy sheen */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(118deg, transparent 28%, rgba(255,255,255,0.09) 46%, transparent 62%)',
-                }}
-              />
+            />
 
-              {/* ID Card Punch Slot */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/2 top-2.5 z-30 flex h-2.5 w-10 -translate-x-1/2 items-center justify-center rounded-full bg-[#09090b] shadow-inner ring-1 ring-white/15"
-              >
-                <span className="h-1 w-7 rounded-full bg-zinc-800" />
-              </div>
+            {/* ID Card Punch Slot */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-3 z-30 flex h-2.5 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-[var(--line2)] bg-[var(--bg2)] shadow-inner"
+            >
+              <span className="h-1 w-7 rounded-full bg-[var(--line2)]" />
             </div>
 
-            {/* White Lower Card Section */}
-            <div className="relative bg-white pb-5 pt-[1px]">
-              {/* Circular Avatar */}
-              <div className="relative z-20 -mt-[73px] flex justify-center">
-              <div className="relative h-36 w-36 rounded-full border-4 border-white bg-[#9CE231] ring-4 ring-[#9CE231]/25 shadow-[0_12px_30px_rgba(21,19,18,0.22)]">
+            {/* Circular Avatar */}
+            <div className="relative z-20 flex justify-center">
+              <div
+                className="relative h-36 w-36 rounded-full border-4 border-[var(--card)] bg-[var(--card2)]"
+                style={{
+                  boxShadow:
+                    '0 0 0 2px var(--line2), 0 12px 30px rgba(0, 0, 0, 0.25)',
+                }}
+              >
                 <div className="relative h-full w-full overflow-hidden rounded-full">
                   <Image
                     src={profileData.avatar}
-                    alt="Mahtab Hussain — Full-Stack Web Developer in Lahore"
+                    alt="Mahtab Hussain — Computer Science Student & Software Engineer"
                     fill
                     priority
                     draggable={false}
@@ -301,50 +295,49 @@ export default function ProfileCard() {
                     className="object-cover object-[50%_26%]"
                   />
                 </div>
-                {/* Orbiting #9CE231 Dot around the Circular Portrait */}
+                {/* Orbiting Accent Dot */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-1 animate-[spin_6s_linear_infinite]"
                 >
-                  <span className="absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#9CE231] shadow-[0_0_10px_rgba(156,226,49,0.85)]" />
+                  <span className="absolute left-1/2 top-0 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--card)] bg-[var(--accent)] shadow-[0_0_10px_var(--glow)]" />
                 </div>
               </div>
             </div>
 
             {/* Identity & Role */}
             <div className="relative z-10 mt-3.5 px-5 text-center">
-              <h2 className="font-display text-xl font-bold tracking-tight text-[#151312] sm:text-2xl">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-[var(--fg)] sm:text-2xl">
                 {profileData.name}
               </h2>
-              <p className="mt-1.5 inline-block rounded-full border border-zinc-200/90 bg-zinc-50 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-zinc-600">
-                {profileData.role}
+              <p className="mt-1.5 inline-block whitespace-nowrap rounded-full border border-[var(--line2)] bg-[var(--card2)] px-3 py-0.5 font-mono text-[10.5px] font-medium text-[var(--fg2)]">
+                AI/ML Engineer · CS Student
               </p>
-              <div className="mt-3 h-px w-full bg-zinc-200/75" />
-              <p className="mt-2.5 text-[13px] leading-relaxed text-zinc-600">
-                Building reliable web products from frontend to backend, from idea
-                to production.
+              <div className="mt-3 h-px w-full bg-[var(--line)]" />
+              <p className="mt-2.5 whitespace-nowrap text-[11px] leading-relaxed text-[var(--fg2)] sm:text-[12px]">
+                AI/ML Intern @ AbramSoft · BS CS @ VU
               </p>
 
               {/* Clean Studio ID Meta Strip */}
-              <div className="mt-3.5 grid grid-cols-2 divide-x divide-zinc-200/80 rounded-2xl border border-zinc-200/80 bg-zinc-50/90 py-2 text-left">
+              <div className="mt-3.5 grid grid-cols-2 divide-x divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-[var(--card2)]/70 py-2 text-left">
                 <div className="px-3">
-                  <p className="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">
+                  <p className="font-mono text-[9px] font-medium uppercase tracking-wider text-[var(--fg3)]">
                     Location
                   </p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#151312]">
+                  <p className="mt-0.5 text-xs font-semibold text-[var(--fg)]">
                     Lahore, PK
                   </p>
                 </div>
                 <div className="px-3">
-                  <p className="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">
-                    Status
+                  <p className="font-mono text-[9px] font-medium uppercase tracking-wider text-[var(--fg3)]">
+                    Focus
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-[#151312]">
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs font-semibold text-[var(--fg)]">
                     <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#9CE231] opacity-75" />
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[#9CE231]" />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--leaf)] opacity-75" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--leaf)]" />
                     </span>
-                    Available
+                    AI / ML
                   </p>
                 </div>
               </div>
@@ -357,7 +350,7 @@ export default function ProfileCard() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50 text-[#151312] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9CE231] hover:bg-[#9CE231] hover:shadow-sm"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line2)] bg-[var(--card2)] text-[var(--fg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
                 >
                   <Github className="h-4 w-4" />
                 </a>
@@ -366,19 +359,18 @@ export default function ProfileCard() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50 text-[#151312] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9CE231] hover:bg-[#9CE231] hover:shadow-sm"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line2)] bg-[var(--card2)] text-[var(--fg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${profileData.email}`}
                   aria-label="Email"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200/80 bg-zinc-50 text-[#151312] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9CE231] hover:bg-[#9CE231] hover:shadow-sm"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line2)] bg-[var(--card2)] text-[var(--fg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)]"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
               </div>
-            </div>
           </div>
         </div>
 

@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-24 text-center">
-      <span className="rounded-full bg-[#9CE231] px-3 py-1 text-xs font-semibold text-[#0A0A0A]">
+      <span className="rounded-full bg-[var(--accent)] px-3 py-1 text-xs font-semibold text-[#0A0A0A]">
         404
       </span>
       <h1 className="mt-4 font-display text-3xl font-bold tracking-tight">
