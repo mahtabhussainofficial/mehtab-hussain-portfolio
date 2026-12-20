@@ -1,8 +1,5 @@
 import './globals.css';
 import ThemeProvider from '@/components/ThemeProvider';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import PageTransition from '@/components/PageTransition';
 import {
   SITE_URL,
   profileData,
@@ -90,15 +87,7 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
 
-        <ThemeProvider>
-          <div className="relative z-10 flex min-h-screen flex-col">
-            <Navbar />
-            <main id="main-content" className="flex-1">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <Footer />
-          </div>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
