@@ -120,7 +120,7 @@ export default function ProjectsShowcase() {
         </div>
 
         {/* Zigzag Alternating Projects with Scroll-Linked Glowing Spine */}
-        <div className="relative space-y-16 pl-7 sm:pl-9 lg:space-y-24 lg:pl-0">
+        <div className="relative space-y-8 pl-6 sm:pl-8 lg:space-y-24 lg:pl-0">
           {/* Spine track bounded so it ends cleanly above section bottom */}
           <div
             ref={spineRef}
@@ -160,12 +160,12 @@ export default function ProjectsShowcase() {
                 ref={(el) => {
                   itemRefs.current[idx] = el;
                 }}
-                className="relative grid items-center gap-8 lg:grid-cols-2 lg:gap-16"
+                className="relative grid items-center gap-5 rounded-2xl border border-[var(--line2)] bg-[var(--card)]/75 p-4 sm:p-5 lg:grid-cols-2 lg:gap-16 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0"
               >
                 {/* Node Dot on the Spine */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[33px] top-6 h-[11px] w-[11px] rounded-full border-2 transition-all duration-300 sm:-left-[41px] lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 ${
+                  className={`absolute -left-[29px] top-6 h-[11px] w-[11px] rounded-full border-2 transition-all duration-300 sm:-left-[37px] lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 ${
                     isReached
                       ? 'border-[var(--bg)] bg-[var(--accent)] shadow-[0_0_12px_var(--glow)]'
                       : 'border-[var(--line2)] bg-[var(--bg2)]'
