@@ -18,8 +18,8 @@ export const aboutData = {
   eyebrow: 'About Me',
   heading: 'AI engineering & full-stack systems, built end to end.',
   bioParagraphs: [
-    "I'm a Computer Science student at Virtual University of Pakistan and currently an AI/ML Intern at AbramSoft in Lahore. My journey started with Python and core web fundamentals, and quickly grew into a passion for building software that isn't just functional — it's intelligent, fast, and reliable.",
-    "Before AbramSoft, I spent three months as a Full-Stack Web Developer Intern at Atek Pakistan shipping production web applications with React, Next.js, and relational databases. Today, I'm focused on bridging AI engineering with full-stack architecture — combining Python, FastAPI, LLM workflows, and PostgreSQL to turn complex ideas into clean, real-world products.",
+    "I'm a Computer Science student at Virtual University of Pakistan and currently a Web Developer Intern at AbramSoft in Lahore. My journey started with Python and core web fundamentals, and quickly grew into a passion for building software that isn't just functional — it's intelligent, fast, and reliable.",
+    "At AbramSoft, I work on production web applications using React, Next.js, and relational databases. Alongside my web development work, I'm actively learning and exploring AI/ML — combining Python, FastAPI, LLM workflows, and PostgreSQL to bridge full-stack architecture with intelligent, real-world products.",
   ],
   stats: [
     {
@@ -45,33 +45,18 @@ export const aboutData = {
   ],
   experience: [
     {
-      role: 'AI/ML Intern',
+      role: 'Web Developer Intern',
       company: 'AbramSoft (Pvt) Ltd',
       type: 'Internship',
       year: '2026',
       period: 'Nov 2026 – Present',
       location: 'Lahore, Punjab, Pakistan · On-site',
       current: true,
-      skills: ['Python', 'FastAPI', 'LLMs', 'RAG', 'PyTorch', 'PostgreSQL'],
-      highlights: [
-        'Building and integrating AI/ML pipelines, LLM-powered workflows, and Python/FastAPI inference services.',
-        'Developing data preprocessing scripts, prompt evaluation utilities, and structured API endpoints for production apps.',
-        'Collaborating with engineering teams to connect intelligent backend services with responsive React/Next.js interfaces.',
-      ],
-    },
-    {
-      role: 'Full-Stack Web Developer',
-      company: 'Atek Pakistan',
-      type: '3 Months · Internship',
-      year: '2026',
-      period: 'Aug 2026 – Oct 2026 (3 months)',
-      location: 'Lahore, Punjab, Pakistan · On-site',
-      current: false,
       skills: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'PostgreSQL'],
       highlights: [
-        'Built and shipped full-stack web features using React, Next.js, and RESTful backend APIs.',
-        'Designed relational database schemas and optimized SQL queries for fast, reliable data workflows.',
-        'Delivered responsive, accessible UI components and collaborated closely across frontend and backend tasks.',
+        'Building and shipping full-stack web features using React, Next.js, and RESTful backend APIs.',
+        'Designing relational database schemas and optimizing SQL queries for fast, reliable data workflows.',
+        'Delivering responsive, accessible UI components and collaborating closely across frontend and backend tasks.',
       ],
     },
   ],

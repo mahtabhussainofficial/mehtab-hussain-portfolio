@@ -13,7 +13,7 @@ export const viewport = {
 
 const SITE_TITLE = 'Mahtab Hussain — AI Engineer & Full-Stack Developer';
 const SITE_DESCRIPTION =
-  'Mahtab Hussain is an AI Engineer, Computer Science student, and AI/ML Intern at AbramSoft in Lahore. Building LLM workflows, Python/FastAPI backends, Next.js apps, and PostgreSQL systems.';
+  'Mahtab Hussain is a Computer Science student and Web Developer Intern at AbramSoft in Lahore, exploring AI/ML and building LLM workflows, Python/FastAPI backends, Next.js apps, and PostgreSQL systems.';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

@@ -315,7 +315,7 @@ export default function ProfileCard() {
               </p>
               <div className="mt-3 h-px w-full bg-[var(--line)]" />
               <p className="mt-2.5 whitespace-nowrap text-[11px] leading-relaxed text-[var(--fg2)] sm:text-[12px]">
-                AI/ML Intern @ AbramSoft · BS CS @ VU
+                Web Developer Intern @ AbramSoft · BS CS @ VU
               </p>
 
               {/* Clean Studio ID Meta Strip */}

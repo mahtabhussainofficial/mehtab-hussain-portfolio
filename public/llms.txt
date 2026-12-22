@@ -1,6 +1,6 @@
-# Mahtab Hussain — Full-Stack Web Developer
+# Mahtab Hussain — AI Engineer & Full-Stack Web Developer
 
-> Official portfolio of Mahtab Hussain, a Full-Stack Web Developer based in Lahore, Pakistan (UTC+5), building web applications, RESTful APIs, and admin dashboards.
+> Official portfolio of Mahtab Hussain, a Computer Science student and Web Developer Intern at AbramSoft in Lahore, Pakistan (UTC+5), exploring AI/ML and building intelligent web applications, LLM workflows, RESTful APIs, and admin dashboards.
 
 ## Core Expertise
 - Frontend: Next.js 15, React 19, JavaScript, Tailwind CSS, Framer Motion
@@ -8,7 +8,7 @@
 - Database, Analytics & DevOps: PostgreSQL 16, Supabase RLS, Pandas, NumPy, Matplotlib, Pytest, Docker, GitHub Actions, Microsoft Azure, Vercel
 
 ## Experience & Credentials
-- Web Developer Intern @ AbramSoft (Pvt) Ltd (Oct 2026 – Present): React UI components, RESTful APIs, database schemas & SQL queries.
+- Web Developer Intern @ AbramSoft (Pvt) Ltd (Nov 2026 – Present): Next.js, React UI components, RESTful APIs, database schemas & SQL queries.
 - BS in Computer Science (Artificial Intelligence) — Virtual University of Pakistan (In Progress).
 - Certified: CS50P (Harvard University), Responsive Web Design (freeCodeCamp), Introduction to Data Science (Cisco Networking Academy).
 
